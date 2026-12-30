@@ -1,0 +1,57 @@
+# Data & raw artifacts
+data/raw/
+data/interim/
+data/cache/
+artifacts/
+reports/
+*.parquet
+*.csv
+*.jsonl
+*.zip
+*.arrow
+*.feather
+*.sqlite
+
+# Models & caches
+models/
+model_cache/
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.gguf
+*.onnx
+.cache/
+.hf/
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+dist/
+build/
+*.egg-info/
+
+# Node
+web/node_modules/
+web/dist/
+web/.vite/
+web/test-results/
+web/playwright-report/
+
+# Env / secrets
+.env
+.env.*
+!.env.example
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
