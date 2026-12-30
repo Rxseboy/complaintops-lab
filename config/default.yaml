@@ -1,0 +1,203 @@
+# ComplaintOps Lab — planned configuration (specification phase).
+# Seeds, paths, split rules, timeboxes, and gate thresholds are frozen inputs for
+# the build. Gates start OPEN and are updated only from saved artifacts.
+
+project:
+  name: ComplaintOps Lab
+  slug: complaintops-lab
+  version_planned: 1.0.0
+  code_license: MIT
+  status: specification
+
+seed: 20251231
+
+data:
+  snapshot_id: novdec2025
+  source_url: https://files.consumerfinance.gov/f/documents/CCDB_Export_14_November_2025_through_December_2025.zip
+  expected_bytes: 63867562
+  expected_uncompressed_bytes: 462623262
+  expected_sha256: 44fd05c01c9e90ae1abd6e0659898ec7362e7a6a53740e6b18a8d0a0ff3749e7
+  expected_rows: 1009132
+  expected_fields: 16
+  date_min: "2025-11-01"
+  date_max: "2025-12-31"
+  cache_dir_env: COMPLAINTOPS_DATA_DIR
+  fallback_url: https://files.consumerfinance.gov/f/documents/CCDB_Export_15_January_2026_through_February_2026.zip
+  fallback_bytes: 36832036
+  fallback_policy: only_after_reaudit_and_explicit_relabel
+  raw_data_committed: false
+  fixture_rows_target: [200, 500]
+  fixture_committed: true
+
+paths:
+  manifests: data/manifests
+  fixtures: data/fixtures
+  python_package: src/complaintops
+  scripts: scripts
+  web: web
+  artifacts: artifacts
+  artifacts_cache: artifacts/cache
+  artifacts_models: artifacts/models
+  demo_json: artifacts/demo
+  docker: docker
+
+target:
+  name: relief
+  positive_values:
+    - Closed with monetary relief
+    - Closed with non-monetary relief
+  negative_value: Closed with explanation
+  excluded_values:
+    - Untimely response
+    - In progress
+  report_excluded_separately: true
+  secondary_targets:
+    - three_class_closed_response
+    - monetary_relief_only
+
+cohorts:
+  all_complaint_binary_rows: 1006550
+  all_complaint_relief_rows: 366985
+  all_complaint_explanation_rows: 639565
+  narrative_rows: 134641
+  narrative_binary_rows: 133948
+  narrative_relief_rows: 45102
+  narrative_explanation_rows: 88846
+
+split:
+  method: chronological_group_disjoint
+  group_key: sha256(nfkc_lowercase_collapsed_whitespace_narrative) else Complaint ID singleton
+  buckets:
+    train: ["2025-11-01", "2025-11-15"]
+    validation: ["2025-11-16", "2025-11-30"]
+    test: ["2025-12-01", "2025-12-31"]
+  assign_by: earliest_date_in_group
+  assert_no_group_overlap: true
+  raw_date_bucket_rows:
+    "2025-11-01..2025-11-15": 244131
+    "2025-11-16..2025-11-30": 252527
+    "2025-12-01..2025-12-31": 512474
+  final_group_disjoint_counts: to_be_measured_in_w1
+  secondary_evaluation: temporal_all_december
+  test_scored_once: true
+  calibration_and_thresholds: validation_only
+
+features:
+  allowed_intake:
+    - Date received
+    - Product
+    - Sub-product
+    - Issue
+    - Sub-issue
+    - Company
+    - State
+    - ZIP code
+    - Tags
+    - Submitted via
+    - Consumer complaint narrative
+  excluded_post_outcome:
+    - Company response to consumer
+    - Timely response?
+    - Date sent to company
+    - Company public response
+    - Complaint ID
+  variants:
+    - company_aware
+    - company_agnostic
+
+models:
+  embedding: sentence-transformers/all-MiniLM-L6-v2
+  embedding_license: Apache-2.0
+  transformer: distilbert/distilbert-base-uncased
+  transformer_license: Apache-2.0
+  transformer_fallback: minilm_embeddings_plus_head
+  extractor: Qwen/Qwen2.5-1.5B-Instruct
+  extractor_license: Apache-2.0
+  extractor_quantized: true
+  optional_embedding: BAAI/bge-small-en-v1.5
+  optional_embedding_license: MIT
+  gbdt_options: [lightgbm, sklearn_hist_gradient_boosting]
+  gbdt_license: MIT or BSD-3-Clause
+  revisions_pinned_at_build: true
+
+evaluation:
+  bootstrap_resamples: 1000
+  bootstrap_seed: 20251231
+  bootstrap_unit: narrative_hash_group_for_narrative_complaint_row_for_structured
+  confidence_level: 0.95
+  holm_family_size: 4
+  holm_alpha: 0.05
+  top_k_fraction: 0.10
+  ece_bins_equal_width: 10
+  ece_bins_equal_mass: 10
+  selective_coverage: 0.80
+  slice_min_n: 30
+  metric_definitions_ref: docs/evaluation-plan.md
+
+timeboxes:
+  transformer_max_seq_len: 256
+  transformer_cpu_bounded: true
+  llm_gold_set_size: [150, 200]
+  llm_extraction_scope: gold_set_demo_api_only
+  llm_api_max_tokens: 1500
+  api_max_narrative_chars: 8000
+  score_p95_seconds: 2
+  extract_p95_seconds: 30
+  static_demo_target_cases: [80, 120]
+  static_site_max_gzip_mb: 20
+  api_image_target_gb: 6
+
+gates:
+  G1:
+    status: OPEN
+    requirement: pinned S7 size/SHA; exact audit counts; zero group overlap; no post-outcome features; no raw data committed
+  G2:
+    status: OPEN
+    requirement: saved selection-bias/duplicate/PII/slice audit artifacts; reproduce verified counts
+  G3:
+    status: OPEN
+    requirement: best non-AI ML >= +0.03 PR-AUC vs prevalence and rule baselines; CI > 0; Holm p < 0.05; >= +10% relative recall@top10% where defined
+    min_pr_auc_delta: 0.03
+    min_recall_top10_rel_improvement: 0.10
+  G4:
+    status: OPEN
+    requirement: narrative PR-AUC >= +0.02 vs TF-IDF+logistic (CI > 0) OR structured PR-AUC >= +0.01 with LLM fields (CI > 0); ablations reported
+    min_narrative_pr_auc_delta: 0.02
+    min_structured_llm_pr_auc_delta: 0.01
+  G5:
+    status: OPEN
+    requirement: hybrid exact+MiniLM pair F1 >= +0.10 vs exact-hash-only with precision >= 0.85; threshold from validation pairs
+    min_f1_delta: 0.10
+    min_precision: 0.85
+  G6:
+    status: OPEN
+    requirement: gold set 150-200; JSON schema validity >= 99%; field micro-F1 >= 0.80; span grounding >= 95%; unsupported <= 5%; latency recorded
+    min_schema_valid_rate: 0.99
+    min_field_micro_f1: 0.80
+    min_span_grounding_rate: 0.95
+    max_unsupported_rate: 0.05
+  G7:
+    status: OPEN
+    requirement: ECE <= 0.05 or >= 30% relative ECE reduction; Brier skill > 0; >= 15% relative selective-error improvement at 80% coverage
+    max_ece: 0.05
+    min_relative_ece_reduction: 0.30
+    min_brier_skill: 0.0
+    min_relative_selective_error_improvement: 0.15
+  G8:
+    status: OPEN
+    requirement: static < 20 MB gz, offline, Playwright; compose healthy; endpoints pass; score p95 <= 2 s; extract p95 <= 30 s; no secrets; non-root
+  G9:
+    status: OPEN
+    requirement: cards, license audit, PII redaction, no secrets/raw data, no company wrongdoing/ranking/automated decisions, negative results and vintage documented
+
+api:
+  web_port: 8080
+  api_port: 8000
+  cors_origins: ["http://localhost:8080"]
+  body_limit_kb: 64
+  offline_flags:
+    HF_HUB_OFFLINE: "1"
+    TRANSFORMERS_OFFLINE: "1"
+    TOKENIZERS_PARALLELISM: "false"
+  logging_policy: request_id_length_hash_status_latency_only_no_raw_narrative
+  persistence: none
