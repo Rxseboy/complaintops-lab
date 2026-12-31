@@ -64,7 +64,7 @@ Commands were run from the repo root with the existing `.venv` and Node 26 toolc
 | Static Playwright | `cd web && npx playwright test --project=static` | **10 passed** (45.8 s) |
 | Compose config | `docker compose config -q` | exit 0 |
 | QA report integrity | `git diff --exit-code cbb7d60 -- docs/qa-report.md` | exit 0 (byte-identical) |
-| Raw/model history scan | `git log --all --name-only --pretty=format: \| sort -u \| rg -i ...` | clean; 157 tracked files; no raw/model/binary/secret paths |
+| Raw/model history scan | `git log --all --name-only --pretty=format: \| sort -u \| rg -i ...` | clean; 158 tracked files; no raw/model/binary/secret paths |
 | Secret scan | `gitleaks detect --source .` | 5,885 `generic-api-key` hits, all in `data/gold/reviewed_pairs.json` (`key_a`/`key_b` SHA-256 narrative hashes; false positives; no other file hit) — see §6 |
 
 The same local checks were re-run after the final SHIP docs edits before commit/push; outcomes and counts were unchanged (docs-only changes).
