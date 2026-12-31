@@ -25,13 +25,13 @@ flowchart LR
     DS --> AI["AI Layer<br/>MiniLM embeddings + near-dup clusters<br/>MiniLM+logistic fallback risk head<br/>local quantized Qwen2.5-1.5B extraction<br/>schema + exact-span verification"]
     ML --> EV["Evaluation<br/>PR-AUC/ROC-AUC · recall@top10%<br/>ECE/Brier · risk-coverage · slices<br/>group bootstrap + Holm · ablations"]
     AI --> EV
-    EV --> S["Static workbench<br/>100 redacted precomputed cases<br/>no backend/network · 0.82% of 20 MB gz budget"]
+    EV --> S["Static workbench<br/>100 redacted precomputed cases<br/>no backend/network · 0.91% of 20 MB gz budget"]
     EV --> K["Docker Compose CPU stack<br/>web Nginx :8080 · api FastAPI :8000<br/>offline · mounted verified assets · bounded API"]
 ```
 
 - **Data Science:** allowlisted fetch + SHA-256 manifest; exact audit; selection-bias analysis (**10.66% credit reporting → 56.53% debt or credit management**; money transfer 55.13%, prepaid card 56.00%); top-3 company concentration 86.4%; exact/normalized duplicate analysis; PII/redaction scan; chronological splits keeping each normalized narrative-hash group in one split; slice and calibration diagnostics.
 - **Machine Learning:** prevalence, empirical-rule, exact-hash, logistic, TF-IDF+logistic, LightGBM GBDT (company-aware primary plus agnostic/no-ZIP/no-Tags variants), and structured+text fusion; validation-only calibration/threshold; risk-coverage/selective error; paired group bootstrap with Holm correction; pre-registered ablations.
-- **AI:** `all-MiniLM-L6-v2` embeddings for near-duplicate clustering, `/similar`, and a disclosed MiniLM+logistic fallback risk head (DistilBERT fine-tune was not run — CPU timebox); local quantized `Qwen2.5-1.5B-Instruct` GGUF Q4_K_M schema-constrained evidence extraction with exact-span verification, evaluated on a 150-narrative gold set against a regex baseline and exposed via bounded `/extract`. No component makes automated decisions.
+- **AI:** `all-MiniLM-L6-v2` embeddings for near-duplicate clustering, `/similar`, and a disclosed MiniLM+logistic fallback risk head (DistilBERT fine-tune was not run — CPU timebox); local quantized `Qwen2.5-1.5B-Instruct` GGUF Q4_K_M schema-constrained evidence extraction with exact-span verification, evaluated on a 150-narrative gold set against a regex baseline and exposed via bounded `/extract`. **`/extract` is experimental/unreliable for real-model requests in the current CPU Docker environment** (valid requests can exceed the 30 s bound, returning structured 503 `extract_timeout` or a late 200 (latest smoke: 1/3 503 at 192.10 s, 2/3 200 schema-valid metadata at 38.60 s and 32.47 s (grounding 0.6)); D-006). No component makes automated decisions.
 
 ## What It Does
 
@@ -46,7 +46,7 @@ Six-view static workbench (hash-routed, bundled `web/public/data/*.json`, zero e
 
 **Two delivery tiers:**
 
-- **Static workbench** — Vite + TypeScript + React; committed precomputed redacted JSON; **100** fixed test-cohort demo cases; no backend, no network requests, no API keys; **190,240 bytes gzipped total (0.91% of the 20 MB budget)**; all inference labeled precomputed historical snapshot.
+- **Static workbench** — Vite + TypeScript + React; committed precomputed redacted JSON; **100** fixed test-cohort demo cases; no backend, no network requests, no API keys; **190,834 bytes gzipped total (0.91% of the 20 MB budget)**; all inference labeled precomputed historical snapshot.
 - **Local Docker CPU stack** — Nginx `web` on `:8080`, FastAPI `api` on `:8000`; offline flags (`HF_HUB_OFFLINE=1`, `TRANSFORMERS_OFFLINE=1`, `TOKENIZERS_PARALLELISM=false`), verified local assets mounted read-only, non-root/read-only containers, 64 KB body cap; endpoints `/health`, `/model-info`, `/complaints`, `/complaint/{id}`, `/score`, `/similar`, `/extract`, `/metrics`, `/audit`; narrative cap 8,000 chars, `/extract` ≤1,500 tokens and 45 s internal timeout.
 
 ## Dataset and Pinned Snapshot
@@ -112,12 +112,12 @@ Primary calibrated (`M1_gbdt_company_aware` + isotonic, validation-only threshol
 | Model | PR-AUC | ROC-AUC | Recall@top10% | Precision@top10% | Brier skill | ECE (eq-width) |
 |---|---:|---:|---:|---:|---:|---:|
 | B0 prevalence / B1 rule (narrative) | 0.2900 / 0.3706 | 0.500 / 0.639 | 9.8% / 13.1% | 28.4% / 37.9% | −0.030 / 0.054 | 0.0789 / 0.0302 |
-| B4 TF-IDF + logistic | **0.4880** | 0.721 | 19.9% | 57.7% | 0.120 | 0.0188 |
+| B4 TF-IDF + logistic (raw; calibrated model not stored) | **0.4880 raw** | 0.721 | 19.9% | 57.7% | 0.120 | 0.0188 |
 | M1 structured GBDT (company-aware, narrative) | 0.6386 | 0.846 | 23.7% | 68.7% | 0.288 | 0.0547 |
 | **A1 MiniLM + logistic head (AI fallback)** | **0.4443 calibrated / 0.4522 raw** | **0.684** | **18.8%** | **54.5%** | **0.081** | **0.0194** |
 | A2 DistilBERT fine-tune | not run | — | — | — | — | — |
 
-**G4 FAIL (negative result):** G4a MiniLM+head raw PR-AUC 0.4522 vs TF-IDF 0.4880 → Δ **−0.0361**, 95% CI **[−0.0433, −0.0289]**, p 0.001998 (significant negative). G4b (+LLM fields) **not evaluated** (150-row gold set underpowered vs 1,000 required; no full-cohort LLM extraction). DistilBERT was not downloaded/run. AI remains assistive/experimental tooling only; no narrative predictive AI advantage is claimed.
+**G4 FAIL (negative result):** G4a MiniLM+head **raw/uncalibrated** PR-AUC 0.4521727 (paired-bootstrap resample mean 0.4522764) vs TF-IDF+logistic **raw/uncalibrated** 0.4880176 (resample mean 0.4883915) → raw Δ **−0.0361**, 95% CI **[−0.0433, −0.0289]**, p 0.001998 (significant negative). Calibrated MiniLM PR-AUC is 0.4442559; no calibrated TF-IDF artifact is stored (same validation-selected isotonic calibration recomputed from saved scores gives 0.4808980; not used for the gate). G4b (+LLM fields) **not evaluated** (150-row gold set underpowered vs 1,000 required; no full-cohort LLM extraction). DistilBERT was not downloaded/run. AI remains assistive/experimental tooling only; no narrative predictive AI advantage is claimed.
 
 ### Duplicate/template detection — G5 PASS
 
@@ -135,9 +135,9 @@ Full gold extraction completed on 150 held-out narratives (`Qwen2.5-1.5B-Instruc
 
 ## Demo and Deployment
 
-- **Static workbench (verified locally):** `cd web && npm ci && npm run build && npm run preview` (port 4174); Playwright static suite **10/10 passed** including all six views, filters, evidence card, duplicate inspector, metrics/calibration, error gallery, keyboard navigation, mobile 375 px, no console errors, no external requests, and route-failure retry. Bundled gzip total **190,240 bytes** (0.91% of 20 MB; JS 91.27 kB + CSS 6.84 kB + data/assets; final build). Screenshots: [`01-triage`](docs/screenshots/01-triage-workbench.png), [`02-evidence`](docs/screenshots/02-evidence-card.png), [`03-duplicates`](docs/screenshots/03-duplicate-inspector.png), [`04-metrics`](docs/screenshots/04-metrics-calibration.png), [`05-errors`](docs/screenshots/05-error-gallery.png), [`06-cards`](docs/screenshots/06-data-model-cards.png), [`07-mobile-375`](docs/screenshots/07-mobile-triage-375.png).
+- **Static workbench (verified locally):** `cd web && npm ci && npm run build && npm run preview` (port 4174); Playwright static suite **10/10 passed** including all six views, filters, evidence card, duplicate inspector, metrics/calibration, error gallery, keyboard navigation, mobile 375 px, no console errors, no external requests, and route-failure retry. Bundled gzip total **190,834 bytes** (0.91% of 20 MB; JS 91.31 kB + CSS 6.84 kB + data/assets; final build). Screenshots: [`01-triage`](docs/screenshots/01-triage-workbench.png), [`02-evidence`](docs/screenshots/02-evidence-card.png), [`03-duplicates`](docs/screenshots/03-duplicate-inspector.png), [`04-metrics`](docs/screenshots/04-metrics-calibration.png), [`05-errors`](docs/screenshots/05-error-gallery.png), [`06-cards`](docs/screenshots/06-data-model-cards.png), [`07-mobile-375`](docs/screenshots/07-mobile-triage-375.png).
 - **GitHub Pages workflow:** `.github/workflows/pages.yml` builds and uploads `web/dist` on push to `main`/manual dispatch. **No public Pages URL or CI run URL is claimed as verified here** — repository publishing and Pages enablement are ship-phase actions; local static verification is the verified tier.
-- **Docker CPU stack (verified locally):** `docker compose up -d --build`; API <http://localhost:8000>, UI <http://localhost:8080> (on this Windows host 127.0.0.1:8080 is shadowed by an unrelated wslrelay listener; the published compose mapping was verified via `http://[::1]:8080`). Final local verification: both containers healthy; API image 1.83 GB, web 64.4 MB; uid 10001 API / uid 101 web; read-only rootfs, cap_drop ALL, no-new-privileges, read-only assets; 25/26 smoke checks true (only `extract_schema_flag_present` false because valid `/extract` calls returned 503 `extract_timeout` after 51.6–67.2 s, missing the 30 s target → **G8 PARTIAL**, 8/9 gate checks true); `/score` p95 28.9 ms (n=30, Windows host); offline `--network none` container proof passed (`Network is unreachable` while `/health`, `/model-info`, `/score` succeeded); secret scan 143 files/0 hits; demo redaction 0 violations; 31 pytest tests pass; Playwright static 10/10; bundle 190,240 gzip bytes. See `artifacts/metrics/verification.json` and `docs/build-report.md` §9–§10.
+- **Docker CPU stack (verified locally):** `docker compose up -d --build`; API <http://localhost:8000>, UI <http://localhost:8080> (on this Windows host 127.0.0.1:8080 is shadowed by an unrelated wslrelay listener; the published compose mapping was verified via `http://[::1]:8080`). Final local verification: both containers healthy; API image 1.83 GB, web 64.4 MB; uid 10001 API / uid 101 web; read-only rootfs, cap_drop ALL, no-new-privileges, read-only assets; 25/26 smoke checks true (only `extract_schema_flag_present` false because the first valid `/extract` call returned 503 `extract_timeout`; 1/3 calls 503 at 192.10 s and 2/3 returned slow 200 schema-valid metadata at 38.60 s and 32.47 s, all above the 30 s target → **G8 PARTIAL**, 8/9 gate checks true); `/score` p95 10.2 ms (n=30, Windows host); offline `--network none` container proof passed (`Network is unreachable` while `/health`, `/model-info`, `/score` succeeded); secret scan 143 files/0 hits; demo redaction 0 violations; 35 pytest tests pass (including new R1/R5/R7 regression tests); Playwright static 10/10; bundle 190,834 gzip bytes (authoritative final; embedded aggregate fields are pre-write 190,822 with disclosure). See `artifacts/metrics/verification.json` and `docs/build-report.md` §9–§10.
 - **Offline / security:** runtime assets are staged locally into ignored `artifacts/docker_assets/` and mounted read-only; no runtime downloads; no secrets/API keys; non-root containers with read-only root filesystem and dropped capabilities; metadata-only request logs. See [`docs/deployment-plan.md`](docs/deployment-plan.md).
 
 ## Quickstart
@@ -166,7 +166,7 @@ python scripts/prepare_docker_assets.py
 
 # Tests and static workbench
 python -m pytest tests -q
-ruff check . && ruff format --check . && mypy src
+ruff check . && ruff format --check . && mypy src scripts
 cd web && npm ci && npm run lint && npm run typecheck && npm run build && npm run test:bundle-size
 npx playwright test --project=static
 

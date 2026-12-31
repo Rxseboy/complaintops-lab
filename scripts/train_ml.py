@@ -139,7 +139,7 @@ def _fit_gbdt(
 
 def _fit_logistic_sparse(
     X: np.ndarray,
-    cat_cols_present: list[str],
+    cat_cols_present: list[int],
     numeric_idx: list[int],
     y: np.ndarray,
     train_mask: np.ndarray,
@@ -361,8 +361,8 @@ def main() -> int:
         if args.skip_gbdt:
             continue
         model, secs = _fit_gbdt(X, cat_idx, y, struct_tr, struct_va, cols_idx)
-        pv = model.predict_proba(X[struct_va][:, cols_idx])[:, 1]
-        pt = model.predict_proba(X[struct_te][:, cols_idx])[:, 1]
+        pv = np.asarray(model.predict_proba(np.asarray(X[struct_va])[:, cols_idx]))[:, 1]
+        pt = np.asarray(model.predict_proba(np.asarray(X[struct_te])[:, cols_idx]))[:, 1]
         th = choose_threshold_on_validation(y[struct_va], pv)
         all_metrics[name] = record(name, cohort, pv, pt, th)
         all_metrics[name]["fit_seconds"] = round(secs, 2)
@@ -378,8 +378,8 @@ def main() -> int:
             ("narrative_gbdt_company_agnostic", agnostic_cols),
         ):
             model, secs = _fit_gbdt(X, cat_idx, y, narr_tr, narr_va, cols_idx)
-            pv = model.predict_proba(X[narr_va][:, cols_idx])[:, 1]
-            pt = model.predict_proba(X[narr_te][:, cols_idx])[:, 1]
+            pv = np.asarray(model.predict_proba(np.asarray(X[narr_va])[:, cols_idx]))[:, 1]
+            pt = np.asarray(model.predict_proba(np.asarray(X[narr_te])[:, cols_idx]))[:, 1]
             th = choose_threshold_on_validation(y[narr_va], pv)
             all_metrics[name] = record(name, "narrative", pv, pt, th)
             all_metrics[name]["fit_seconds"] = round(secs, 2)

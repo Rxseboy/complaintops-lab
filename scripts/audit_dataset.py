@@ -136,7 +136,7 @@ def export_fixture(df: pd.DataFrame, out_dir: Path, n_rows: int = 300) -> dict[s
     sample = pd.concat([_stratified(narr, n_narr), _stratified(non_narr, n_non)], axis=0)
     sample = sample.sample(frac=1.0, random_state=seed()).reset_index(drop=True)
     rows: list[dict[str, Any]] = []
-    for i, r in sample.iterrows():
+    for pos, (_, r) in enumerate(sample.iterrows()):
         narrative = str(r[NARRATIVE_COLUMN])
         excerpt = redact_for_demo(narrative, 300) if r["has_narrative"] else ""
         zip_raw = str(r["ZIP code"]).strip()
@@ -144,7 +144,7 @@ def export_fixture(df: pd.DataFrame, out_dir: Path, n_rows: int = 300) -> dict[s
         relief_val = int(r["y"]) if int(r["y"]) >= 0 else ""
         rows.append(
             {
-                "row_id": f"fx-{i + 1:04d}",
+                "row_id": f"fx-{pos + 1:04d}",
                 "date_received": r["Date received"],
                 "product": r["Product"],
                 "sub_product": r["Sub-product"],

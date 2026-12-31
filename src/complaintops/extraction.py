@@ -9,6 +9,7 @@ from typing import Any
 from pydantic import ValidationError
 
 from .normalize import normalize_narrative
+from .redaction import scrub_text
 from .schemas import Extraction
 from .spaneval import (
     CATEGORIES,
@@ -103,6 +104,23 @@ def canonicalize_extraction(extraction: dict[str, Any], narrative: str) -> dict[
             items.append(it)
         out[field] = items
     return verify_extraction(out, narrative)
+
+
+def scrub_gold(extraction: dict[str, Any]) -> dict[str, Any]:
+    """Scrub PII patterns from gold string fields before persisting gold labels."""
+    out = dict(extraction)
+    out["alleged_issue_summary"] = scrub_text(str(out.get("alleged_issue_summary", "")))
+    for field in ("dates", "amounts", "companies_mentioned", "relief_requested", "chronology"):
+        items = []
+        for item in out.get(field) or []:
+            it = dict(item)
+            for key, val in it.items():
+                if isinstance(val, str):
+                    it[key] = scrub_text(val)
+            items.append(it)
+        out[field] = items
+    out["evidence_spans"] = [scrub_text(str(s)) for s in (out.get("evidence_spans") or [])]
+    return out
 
 
 # ---------------------------------------------------------------------------
@@ -306,7 +324,7 @@ def annotate_reference(narrative: str) -> dict[str, Any]:
                 break
         if len(relief) >= 5:
             break
-    summary = " ".join(text.split())[:160]
+    summary = scrub_text(" ".join(text.split())[:160])
     return {
         "alleged_issue_summary": summary,
         "alleged_issue_category": best_cat,

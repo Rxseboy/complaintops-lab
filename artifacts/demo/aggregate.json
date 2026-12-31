@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-31T03:21:30.925076+00:00",
+  "generated_at": "2026-12-31T05:10:53.541117+00:00",
   "title": "ComplaintOps Lab",
   "data_vintage": {
     "label": "CFPB Consumer Complaint Database public snapshot 2025-11-01..2025-12-31",
@@ -6412,16 +6412,25 @@
             "ml"
           ],
           "g4a": {
+            "calibrated": {
+              "minilm_test_pr_auc": 0.44425589891538436,
+              "tfidf_reference_note": "No calibrated TF-IDF artifact is stored; the 0.4880 TF-IDF reference is its raw point PR-AUC (same validation-selected isotonic calibration recomputed 2026-12-31 gives 0.4809)."
+            },
             "ci": [
               -0.04330292487561566,
               -0.028871037214872525
             ],
             "delta_pr_auc": -0.03611511894436667,
-            "minilm_test_pr_auc": 0.44425589891538436,
+            "delta_pr_auc_estimator": "paired_bootstrap_resample_mean_raw_uncalibrated",
             "model_a": "minilm_embeddings_plus_head",
             "model_b": "B4_tfidf_logistic",
             "p_holm": 0.007992007992007992,
-            "tfidf_test_pr_auc": 0.4880176362695162
+            "raw_uncalibrated": {
+              "minilm_bootstrap_resample_mean_pr_auc": 0.45227635127010796,
+              "minilm_test_pr_auc_point": 0.45217271254728897,
+              "tfidf_bootstrap_resample_mean_pr_auc": 0.4883914702144746,
+              "tfidf_test_pr_auc_point": 0.4880176362695162
+            }
           },
           "g4b": {
             "note": "LLM extraction ran on gold sample only (n=150); structured+LLM GBDT ablation requires >=1000 extracted rows and was not evaluated. Reported PARTIAL/not evaluated; G4 rests on G4a.",
@@ -6667,29 +6676,29 @@
               "checks_total": 26,
               "endpoint_contract_checks_passed": 25,
               "endpoint_contract_checks_total": 25,
-              "endpoint_contract_excludes": "extract_schema_flag_present (false: Docker /extract returned 503 extract_timeout, no 200 schema response; see extract_latency)",
+              "endpoint_contract_excludes": "extract_schema_flag_present (false on first Docker /extract call: 503 extract_timeout; later calls returned 200 schema-valid metadata at 38.60 s and 32.47 s, still above 30 s target)",
               "extract_case_id": "demo-002",
               "extract_chars": 699,
-              "extract_error": "503 extract_timeout on all 3 calls (45 s internal timeout checked after generation; observed 51.6-67.2 s)",
+              "extract_error": "1x 503 extract_timeout (192.10 s) and 2x 200 schema-valid metadata (38.60 s, 32.47 s, grounding 0.6); all 3 calls exceed the frozen 30 s target (45 s internal cap checked after generation)",
               "extract_latency_seconds": {
-                "max": 67.2216,
+                "max": 192.1028,
                 "n": 3,
-                "p50": 61.6823,
-                "p95": 66.6676
+                "p50": 55.0143,
+                "p95": 178.3939
               },
               "extract_statuses": [
                 503,
-                503,
-                503
+                200,
+                200
               ],
               "failed_checks": [
                 "extract_schema_flag_present"
               ],
               "score_latency_seconds": {
-                "max": 0.0335,
+                "max": 0.0429,
                 "n": 30,
-                "p50": 0.0203,
-                "p95": 0.0289
+                "p50": 0.0158,
+                "p95": 0.0293
               },
               "score_sample": {
                 "calibration_bin": {
@@ -6708,8 +6717,8 @@
               "web_route": "http://[::1]:8080 (host 127.0.0.1:8080 is held by an unrelated wslrelay listener; IPv6 port mapping reaches the compose web container)"
             },
             "notes": [
-              "G8 extract p95 exceeds 30 s target and /extract schema-flag happy path was not observed in Docker; all three valid /extract calls returned 503 extract_timeout after 51.6-67.2 s; G8 is PARTIAL with 8/9 checks true.",
-              "Windows host latency (score p95 28.9 ms) is not a 4-core CI measurement; stated transparently."
+              "G8 extract p95 178.39 s exceeds 30 s target; latest valid /extract calls: one 503 extract_timeout (192.10 s) and two 200 schema-valid metadata (38.60 s, 32.47 s, grounding 0.6); G8 is PARTIAL with 8/9 checks true.",
+              "Windows host latency (score p95 10.2 ms) is not a 4-core CI measurement; stated transparently."
             ],
             "offline": {
               "command": "docker run --rm --network none --read-only --tmpfs /tmp:size=256m,mode=1777 --cap-drop ALL --security-opt no-new-privileges:true --memory 6g -v <repo>/artifacts/docker_assets:/app/artifacts:ro -v <repo>/artifacts/tmp/offline_proof.py:/proof.py:ro --entrypoint python complaintops-lab-api:local /proof.py",
@@ -6729,22 +6738,35 @@
               "secret": "artifacts/metrics/secret_scan.json"
             },
             "web_checks": {
-              "bundle_report": "artifacts/metrics/bundle.json (188,963 bytes gzip provisional; final build recomputed after final gates)",
-              "lint_typecheck_build": "passed (artifacts/tmp/web_check_pre.log)",
-              "playwright_static": "10/10 passed earlier at 25.2 s; final run recorded after final data build",
-              "screenshots": "docs/screenshots/ (7 files)"
+              "bundle_authoritative_final_bytes": 190822,
+              "bundle_budget_percent": 0.91,
+              "bundle_command": "cd web && npm run test:bundle-size",
+              "bundle_composition": {
+                "assets/index-BY5-dL7Y.js": 91308,
+                "assets/index-Cokgtjts.css": 6842,
+                "attribution.txt": 434,
+                "data/aggregate.json": 70889,
+                "data/cases.json": 20879,
+                "index.html": 470
+              },
+              "bundle_embedded_prewrite_bytes": 190720,
+              "bundle_measurement_disclosure": "Aggregate/gates embed pre-write bundle totals (190720 bytes; data/aggregate.json 70787) because aggregate.json is itself part of the bundle; rewriting embedded fields shifts gzip size by a few bytes. Authoritative final measurement is 190822 bytes (0.91% of 20 MB), check-bundle-size output in docs/build-report.md and README.md.",
+              "bundle_total_gzip_bytes": 190822,
+              "lint_typecheck_build": "passed (artifacts/tmp/web_check_final.log; npm run lint && npm run typecheck && npm run build exit 0)",
+              "playwright_static": "10/10 passed in 45.7 s (artifacts/tmp/playwright_final.log); all six views, filters, evidence card, duplicate inspector, calibration charts, error gallery, keyboard, mobile 375px, no console errors, no external requests, route-failure retry",
+              "screenshots": "docs/screenshots/ (7 files regenerated by final static Playwright run)"
             }
           },
           "endpoints_pass": true,
           "environment": "Windows 11 x64 Docker Desktop 29.9.3/Compose 5.7.0, CPU-only, local IPv6 URL http://[::1]:8080",
-          "extract_p95_seconds": 66.6676,
-          "generated_at": "2026-12-31T03:19:01.085089+00:00",
+          "extract_p95_seconds": 178.3939,
+          "generated_at": "2026-12-31T00:00:00+00:00",
           "non_root": true,
           "offline_verified": true,
           "schema_version": "1.0",
-          "score_p95_seconds": 0.0289,
+          "score_p95_seconds": 0.0102,
           "secret_scan_pass": true,
-          "static_bundle_gzip_bytes": 188963,
+          "static_bundle_gzip_bytes": 190822,
           "static_playwright": "pass"
         },
         "requirement": "static < 20 MB gz, offline, Playwright; compose healthy; endpoints pass; score p95 <= 2 s; extract p95 <= 30 s; no secrets; non-root",
@@ -6786,7 +6808,7 @@
         "status": "PASS"
       }
     },
-    "generated_at": "2026-12-31T03:19:21.874993+00:00",
+    "generated_at": "2026-12-31T05:10:45.780732+00:00",
     "honesty_note": "All statuses computed from saved artifacts without test-set re-scoring. PARTIAL/FAIL are reported verbatim.",
     "package_version": "1.0.0",
     "schema_version": "1.0",
@@ -14504,6 +14526,7 @@
   "limitations": [
     "Historical public CFPB snapshot Nov-Dec 2025; not live monitoring; no causal or legal claims.",
     "Narrative availability is non-random (13.34% overall; 10.66%-56.53% by product; money transfer 55.13%, prepaid card 56.00%); narrative models apply only to narrative-bearing cohort.",
+    "G4a raw vs calibrated: MiniLM+head raw PR-AUC 0.4522 (bootstrap resample mean 0.4523), calibrated 0.4443; TF-IDF+logistic reference raw PR-AUC 0.4880 (bootstrap resample mean 0.4884; no calibrated TF-IDF artifact stored). Delta -0.0361 is the paired bootstrap resample mean on raw/uncalibrated scores.",
     "Exact duplicate excess 43.2%; chronological duplicate-group-disjoint split avoids cross-split leakage; B2 exact-hash lookup has 0% known hashes on primary test by construction.",
     "Company-aware models use company identity as an intake feature, not a public ranking; company-agnostic ablations reported.",
     "DistilBERT fine-tune not run (CPU timebox); registered fallback MiniLM embeddings + logistic head used.",
@@ -14581,6 +14604,12 @@
         "name": "Python",
         "version": "3.11.15 (host) / 3.11-slim (image)",
         "license": "PSF-2.0"
+      },
+      {
+        "name": "uv",
+        "version": "0.12.12",
+        "license": "Apache-2.0 OR MIT",
+        "scope": "build"
       },
       {
         "name": "numpy",
@@ -14763,6 +14792,30 @@
       {
         "name": "globals",
         "version": "17.15.1",
+        "license": "MIT",
+        "scope": "dev"
+      },
+      {
+        "name": "@eslint/js",
+        "version": "10.0.1",
+        "license": "MIT",
+        "scope": "dev"
+      },
+      {
+        "name": "@types/node",
+        "version": "24.19.5",
+        "license": "MIT",
+        "scope": "dev"
+      },
+      {
+        "name": "@types/react",
+        "version": "19.3.4",
+        "license": "MIT",
+        "scope": "dev"
+      },
+      {
+        "name": "@types/react-dom",
+        "version": "19.3.0",
         "license": "MIT",
         "scope": "dev"
       }

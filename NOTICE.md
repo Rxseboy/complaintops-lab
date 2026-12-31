@@ -61,6 +61,7 @@ Versions were verified from the host virtual environment, `pyproject.toml`, `uv.
 | React / React DOM | 19.3.1 | MIT | Static workbench |
 | Vite / TypeScript | 8.4.6 / 5.9.3 | MIT / Apache-2.0 | Static build |
 | ESLint / typescript-eslint | 10.17.0 / 8.79.0 | MIT | Frontend lint |
+| `@eslint/js` / `@types/node` / `@types/react` / `@types/react-dom` | 10.0.1 / 24.19.5 / 19.3.4 / 19.3.0 | MIT | Frontend lint/type dev dependencies (ledger updated 2026-12-31) |
 | Playwright (`@playwright/test`) | 1.66.1 | Apache-2.0 | Browser smoke tests (dev) |
 | Nginx (`nginx:1.29-alpine`) | 1.29-alpine | BSD-2-Clause | Static web server |
 

@@ -115,7 +115,7 @@ complaintops-lab/
 ├── NOTICE.md                   # CFPB data + model attribution / license ledger
 ├── .env.example                # no secrets; non-secret runtime config only
 ├── .python-version             # 3.11
-├── .nvmrc                      # 22
+├── .nvmrc                      # 26
 ├── .gitignore
 ├── pyproject.toml              # build phase: package + deps + lint/type/test config
 ├── uv.lock                     # build phase
@@ -268,7 +268,7 @@ A deterministic 200–500-row fixture extracted from the public snapshot (strati
 
 - Model `sentence-transformers/all-MiniLM-L6-v2` (Apache-2.0), pinned revision, normalized embeddings, CPU batch encode over all 134,641 narratives; embeddings cached outside repo (or regenerated deterministically).
 - Clustering: exact hash groups first; candidate cosine-similarity edges via deterministic blocking/nearest-neighbor search; union-find at threshold tuned on validation pairs. Cluster IDs are stable and never used to auto-reject.
-- Evaluation: human-reviewed pair validation set (positives = manually confirmed near/exact duplicates; negatives = random/blocked non-duplicates); compare exact-hash-only vs exact+MiniLM precision/recall/F1; gate G5 requires F1 ≥ +0.10 and precision ≥0.85.
+- Evaluation: rule-assisted single-annotator pair validation set (D-002; positives = deterministic normalized-hash/template/Jaccard rule labels; negatives = random/blocked non-duplicates; no independent human review); compare exact-hash-only vs exact+MiniLM precision/recall/F1; gate G5 requires F1 ≥ +0.10 and precision ≥0.85.
 - Downstream uses: duplicate/template warning UI, cluster-size/duplicate features for ML (train-fold-safe), `/similar` retrieval over redacted demo cases.
 
 ### 6.2 Small transformer risk model
@@ -282,7 +282,7 @@ A deterministic 200–500-row fixture extracted from the public snapshot (strati
 - Model: `Qwen/Qwen2.5-1.5B-Instruct` (Apache-2.0), quantized local GGUF/llama.cpp or CPU transformers path (chosen and recorded); no runtime downloads; bounded to gold set, demo cases, and `/extract` requests. Optional smaller fallback only after license verification and explicit recording.
 - Fixed output schema: `alleged_issue_summary`, `alleged_issue_category` (intake-compatible enum or `other`), `dates[] {value, span_text}`, `amounts[] {value, currency, span_text}`, `companies_mentioned[] {value, span_text}`, `relief_requested[] {value, span_text}`, optional `chronology[]` with spans, and `evidence_spans[]` verbatim substrings.
 - Verification pipeline: JSON parse → schema validation → span check (exact substring after whitespace normalization only; no fuzzy matching) → reject/repair ungrounded fields and record counts → timeout/error handling → no free-form decision/legal text. Schema-invalid and unsupported-span counts are logged for evaluation, never raw narrative content.
-- Gold set: 150–200 narratives sampled from the test cohort stratified by product, length, and duplicate flag; manually annotated by the builder against the schema; single-annotator limitation documented. Field-level micro-F1 (per-field reporting), schema-valid rate ≥99%, span grounding ≥95%, unsupported ≤5%, latency p50/p95 recorded; regex/keyword baseline compared.
+- Gold set: 150–200 narratives sampled from the test cohort stratified by product, length, and duplicate flag; labels produced by a deterministic rule reference annotator (`builder_rule_assisted_single_annotator`) with builder spot-check only — no second independent/human annotator and no human adjudication (D-002); single-annotator limitation documented. Field-level micro-F1 (per-field reporting), schema-valid rate ≥99%, span grounding ≥95%, unsupported ≤5% (computed by the deterministic span verifier), latency p50/p95 recorded; regex/keyword baseline compared. `/extract` is experimental/unreliable for real-model requests in the current CPU Docker environment (D-006); G8 remains PARTIAL.
 - Ablation: add LLM-extracted fields to structured/narrative risk model; if G6 fails, LLM evidence remains experimental and is excluded from decision features; if G4 fails, AI remains assistive duplicate/evidence tooling only.
 
 ### 6.4 Offline model snapshot policy

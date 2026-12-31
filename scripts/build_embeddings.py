@@ -8,6 +8,7 @@ import json
 import os
 import time
 from pathlib import Path
+from typing import Any
 
 import numpy as np
 
@@ -27,7 +28,7 @@ def sha256_file(path: Path) -> str:
     return h.hexdigest()
 
 
-def _update_models_manifest(section: str, data: dict) -> None:
+def _update_models_manifest(section: str, data: dict[str, Any]) -> None:
     p = manifest_dir() / "models.json"
     cur = json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
     cur[section] = data
@@ -95,7 +96,7 @@ def _register(model_path: Path, keys_path: Path, n: int, secs: float) -> None:
     # locate cached snapshot files for hash provenance
     hf_home = Path(os.environ["HF_HOME"])
     snap_dirs = sorted(hf_home.glob("hub/models--sentence-transformers--all-MiniLM-L6-v2/snapshots/*"))
-    files: dict[str, dict] = {}
+    files: dict[str, dict[str, Any]] = {}
     if snap_dirs:
         for f in sorted(snap_dirs[-1].iterdir()):
             if f.is_file():

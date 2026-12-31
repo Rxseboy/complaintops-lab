@@ -251,10 +251,21 @@ def main() -> int:
                 "model_a": "minilm_embeddings_plus_head",
                 "model_b": "B4_tfidf_logistic",
                 "delta_pr_auc": g4a_delta,
+                "delta_pr_auc_estimator": "paired_bootstrap_resample_mean_raw_uncalibrated",
                 "ci": [g4a["delta"]["ci_low"], g4a["delta"]["ci_high"]] if g4a else None,
                 "p_holm": holm["G4a"]["p_holm"],
-                "tfidf_test_pr_auc": ml.get("B4_tfidf_logistic", {}).get("test", {}).get("pr_auc"),
-                "minilm_test_pr_auc": ai.get("minilm_head", {}).get("test_calibrated", {}).get("pr_auc"),
+                "raw_uncalibrated": {
+                    "minilm_test_pr_auc_point": ai.get("minilm_head", {})
+                    .get("test_raw_uncalibrated", {})
+                    .get("pr_auc"),
+                    "minilm_bootstrap_resample_mean_pr_auc": g4a.get("a", {}).get("pr_auc"),
+                    "tfidf_test_pr_auc_point": ml.get("B4_tfidf_logistic", {}).get("test", {}).get("pr_auc"),
+                    "tfidf_bootstrap_resample_mean_pr_auc": g4a.get("b", {}).get("pr_auc"),
+                },
+                "calibrated": {
+                    "minilm_test_pr_auc": ai.get("minilm_head", {}).get("test_calibrated", {}).get("pr_auc"),
+                    "tfidf_reference_note": "No calibrated TF-IDF artifact is stored; the 0.4880 TF-IDF reference is its raw point PR-AUC (same validation-selected isotonic calibration recomputed 2026-12-31 gives 0.4809).",
+                },
             },
             "g4b": {
                 "status": g4b.get("status", "not_run"),

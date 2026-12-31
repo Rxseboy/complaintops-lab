@@ -789,6 +789,8 @@ def create_app() -> FastAPI:
                     "runtime": "llama.cpp CPU, offline",
                     "experimental": True,
                     "used_as_feature": False,
+                    "availability": "experimental_unavailable_current_cpu_docker",
+                    "availability_note": "Valid /extract requests can exceed the frozen 30 s CPU Docker p95 target, returning structured 503 extract_timeout after the 45 s internal cap or a late 200; measured p95 214.42 s; G8 remains PARTIAL (D-006).",
                 },
             },
             "data_card_summary": {

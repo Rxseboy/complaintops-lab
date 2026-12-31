@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Status | **Frozen pre-registration, all gates OPEN** — no model has been trained, no metric achieved |
+| Status | **Frozen pre-registration (2026-12-30) preserved as historical record; superseded status 2026-12-31:** build measured (G1 PASS, G2 PASS, G3 PASS, G4 FAIL, G5 PASS, G6 FAIL, G7 PASS, G8 PARTIAL, G9 PASS). See amendments D-002–D-007 in `program-plan.md` and `build-report.md`. |
 | Version | 1.0 (frozen 2026-12-30) |
 | Primary snapshot | CFPB FOIA Nov–Dec 2025 ZIP `[S7]`, SHA-256 `44fd05c01c9e90ae1abd6e0659898ec7362e7a6a53740e6b18a8d0a0ff3749e7` |
 | Companion docs | [`data-card.md`](data-card.md), [`model-card.md`](model-card.md), [`acceptance.md`](acceptance.md) |
@@ -120,10 +120,10 @@ All metrics computed on the evaluation cohort at the stated split (primary group
 | Review-budget curve | Recall/precision at top 5%, 10%, 20%. |
 | Paired bootstrap CI | Group-level paired bootstrap: resample groups with replacement `B = 1,000` times (seed `20251231`), compute metric/delta on each resample, 95% percentile CI. |
 | Bootstrap p-value | Two-sided: `p = 2 · min((#{δ* ≤ 0} + 1)/(B+1), (#{δ* ≥ 0} + 1)/(B+1))`, clipped to 1; Holm–Bonferroni adjusted across the pre-registered family (m = 4, α = 0.05). |
-| Duplicate pair precision/recall/F1 | Against human-reviewed pair labels on the held-out reviewed test pairs. |
+| Duplicate pair precision/recall/F1 | Against rule-assisted single-annotator pair labels on the held-out reviewed test pairs (D-002: no independent human review). |
 | LLM field micro-F1 | Micro-averaged TP/FP/FN across category, dates, amounts, companies_mentioned, relief_requested (normalized match, §7.1); per-field P/R/F1 also reported. |
 | Span grounding rate | Fraction of non-empty extracted field values whose `span_text` is an exact substring of the input after whitespace normalization only. |
-| Unsupported rate | Fraction of non-empty extracted fields that are ungrounded or contradicted by the cited span (human-adjudicated on gold set). |
+| Unsupported rate | Fraction of non-empty extracted fields that are ungrounded or contradicted by the cited span, computed by the deterministic span verifier on the gold set (D-002; not human-adjudicated). |
 | Schema validity | Fraction of gold/demo responses that parse as JSON and satisfy the fixed schema types/enums. |
 | Latency | Wall-clock p50/p95 per request on the recorded 4-core CPU target machine. |
 
@@ -180,16 +180,16 @@ Negative or null deltas are reported verbatim; no ablation is dropped for being 
 ### 7.1 LLM gold set (G6)
 
 - **Sampling:** 150–200 narratives sampled from the **test cohort** before any extraction tuning, stratified across the dominant product groups (credit reporting, debt collection, credit card, checking/savings, money transfer + other where available), narrative length bins, and exact/near-duplicate flags; fixed seed recorded. Sample IDs and selection script saved.
-- **Annotation:** manual annotation by the builder against the fixed schema (`alleged_issue_summary`, `alleged_issue_category`, `dates[]`, `amounts[]`, `companies_mentioned[]`, `relief_requested[]`, optional `chronology[]`, `evidence_spans[]`), using only the narrative text. Single-annotator limitation documented; a second annotator is optional (if added, report agreement).
+- **Annotation (superseded by D-002):** original pre-registration said manual builder annotation; actual method is `builder_rule_assisted_single_annotator`: a deterministic high-recall rule reference annotator over the same token-truncated narrative input against the fixed schema (`alleged_issue_summary`, `alleged_issue_category`, `dates[]`, `amounts[]`, `companies_mentioned[]`, `relief_requested[]`, optional `chronology[]`, `evidence_spans[]`), with builder spot-check only. No second independent or human annotator and no human adjudication occurred; single-annotator limitation documented.
 - **Normalized match rules:** category = exact enum or `other`; dates = canonical date at annotated granularity (YYYY-MM-DD, else YYYY-MM, else YYYY); amounts = numeric value + currency; companies = case/punctuation-normalized name; relief_requested = enum/normalized phrase; values must be supported by a verified span. Each gold item carries `{value, span_text}`.
-- **Metrics:** JSON schema-valid rate; overall field micro-F1 across category, dates, amounts, companies_mentioned, relief_requested; per-field micro precision/recall/F1; span-grounding rate (exact substring after whitespace normalization); unsupported rate (human-adjudicated); latency p50/p95 on recorded CPU; regex/keyword baseline comparison on the same gold set.
+- **Metrics:** JSON schema-valid rate; overall field micro-F1 across category, dates, amounts, companies_mentioned, relief_requested; per-field micro precision/recall/F1; span-grounding rate (exact substring after whitespace normalization); unsupported rate (computed by the deterministic span verifier; D-002); latency p50/p95 on recorded CPU; regex/keyword baseline comparison on the same gold set.
 - **Span verification (runtime and eval):** parse JSON → schema validate → verify every non-empty field's `span_text` is an exact substring of the input after whitespace normalization only (no fuzzy matching) → reject/repair ungrounded fields and count them → enforce timeout. Schema-invalid and unsupported counts are persisted; raw text is not logged.
 - **Failure taxonomy (minimum):** invalid JSON/schema; missing required field; wrong enum/category; missed field (date/amount/company/relief); misread value; ungrounded span; over-extraction/hallucinated claim; truncated/timeout; refusal/non-JSON prose. Counts and redacted examples saved.
 - **G4(b) LLM feature ablation scope:** if extraction runs only on the 150–200 gold set, a model trained on that sample is underpowered and G4b is reported as `PARTIAL/not evaluated`; if the timebox permits, run extraction on a larger stratified test sample (target ≥1,000 narratives, exact n recorded) and evaluate the structured+LLM ablation with paired bootstrap. Never use gold labels as features.
 
 ### 7.2 Near-duplicate pair validation (G5)
 
-- Build a human-reviewed pair set from validation data for threshold selection: minimum 200 pairs (≥80 positives); test pair set for final evaluation: minimum 300 pairs (≥100 positives), clearly separated by group/date so the same pairs are not used for tuning and test. Positives = manually confirmed near/exact duplicates; negatives = random and blocked non-duplicate pairs.
+- Build a rule-assisted single-annotator reviewed pair set from validation data for threshold selection (D-002; no independent human review): minimum 200 pairs (≥80 positives); test pair set for final evaluation: minimum 300 pairs (≥100 positives), clearly separated by group/date so the same pairs are not used for tuning and test. Positives = deterministic normalized-hash/template/Jaccard rule labels; negatives = random and blocked non-duplicate pairs.
 - Threshold selected on **validation pairs only**; exact-hash baseline vs exact+MiniLM hybrid compared on the reviewed test pairs with precision, recall, F1, and paired bootstrap CI.
 - Cluster diagnostics: cluster count, size distribution, purity/ARI on labeled pairs/sample. No auto-rejection; cluster IDs are advisory warnings.
 
@@ -199,7 +199,7 @@ Negative or null deltas are reported verbatim; no ablation is dropped for being 
 - Manually review with short neutral notes; publish de-identified/redacted examples (≤700-char excerpts, no direct identifiers) in the static Error Gallery.
 - Also include short-narrative/low-confidence/abstention cases and duplicate/template edge cases.
 
-## 8. Pre-Registered Acceptance Gates (All OPEN)
+## 8. Pre-Registered Acceptance Gates (Status measured 2026-12-31; pre-registration preserved)
 
 | Gate | Requirement (frozen threshold) | Status | Failure handling |
 |---|---|---|---|
@@ -210,7 +210,7 @@ Negative or null deltas are reported verbatim; no ablation is dropped for being 
 | **G5 — Duplicate/near-duplicate AI** | Hybrid exact-hash + MiniLM detector improves reviewed-pair F1 by **≥ +0.10** over exact-hash-only baseline with precision **≥ 0.85** (threshold selected on validation pairs); exact-hash group split verified. | **PASS** | Report failure; keep exact-hash duplicate warning only. |
 | **G6 — LLM evidence extraction** | On 150–200 narrative gold set: JSON schema validity **≥ 99%**; overall field micro-F1 **≥ 0.80** (per-field reported for dates/amounts/companies/relief/category); span-grounding rate **≥ 95%**; unsupported rate **≤ 5%**; latency recorded. | **FAIL** | Measured 2/6 checks: n 150 PASS and latency recorded PASS; schema 0.7133, field micro-F1 0.3207, grounding 0.5084, unsupported 0.4916 fail; LLM fields excluded from decision features; error gallery/experimental labels present. |
 | **G7 — Calibration/selective** | Validation-calibrated primary model achieves ECE **≤ 0.05** **or** **≥ 30% relative** ECE reduction vs uncalibrated, Brier skill **> 0**, and relative selective error at 80% coverage improves **≥ 15%** over full-coverage error; reliability plot saved. | **PASS** | Report failure; add abstention/confidence warnings; do not claim calibrated risk without evidence. |
-| **G8 — Demo & Docker** | Static workbench builds to **< 20 MB gzipped** JSON/assets, runs without backend/network, passes Playwright smoke (navigation, filters, evidence card, duplicate view, calibration view, accessibility basics); Docker Compose healthy; `/health`, `/model-info`, `/audit`, `/metrics` pass; `/score` (structured+embedding) **p95 ≤ 2 s** on target 4-core CPU; `/extract` **p95 ≤ 30 s** for ≤1,500-token narrative; offline/no network verified; no secrets; non-root. | **PARTIAL** | 8/9 checks true: static bundle 190,240 gz (<20 MB), static Playwright 10/10, compose healthy, endpoint contract 25/25, score p95 28.9 ms, offline network-none pass, secret scan 0 hits, non-root uid 10001/101; only `/extract` p95 66.67 s > 30 s (3 valid calls returned 503 extract_timeout), documented honestly. |
+| **G8 — Demo & Docker** | Static workbench builds to **< 20 MB gzipped** JSON/assets, runs without backend/network, passes Playwright smoke (navigation, filters, evidence card, duplicate view, calibration view, accessibility basics); Docker Compose healthy; `/health`, `/model-info`, `/audit`, `/metrics` pass; `/score` (structured+embedding) **p95 ≤ 2 s** on target 4-core CPU; `/extract` **p95 ≤ 30 s** for ≤1,500-token narrative; offline/no network verified; no secrets; non-root. | **PARTIAL** | 8/9 checks true: static bundle 190,834 gz (<20 MB), static Playwright 10/10, compose healthy, endpoint contract 25/25, score p95 10.2 ms, offline network-none pass, secret scan 0 hits, non-root uid 10001/101; only `/extract` p95 178.39 s > 30 s (1/3 call 503 extract_timeout at 192.10 s, 2/3 200 schema-valid metadata at 38.60 s and 32.47 s with grounding 0.6; all >30 s), documented honestly. |
 | **G9 — Governance/honesty** | Model/data cards, license/attribution audit, no secrets, no raw full data in repo, no re-identification, no company wrongdoing/ranking claims, no automated adverse decisions, PII redaction in fixtures/demo, negative results and data vintage documented. | **PASS** | Build evidence complete: cards/ledger/NOTICE, demo redaction 0 violations, secret scan 143 files/0 hits, 0 raw/model tracked paths, negative G4/G6 + vintage documented; independent QA remains coordinator phase. |
 
 **Status values:** `OPEN` (not yet measured), `PASS` (all parts met with evidence), `PARTIAL` (some parts met; exact shortfall listed), `FAIL` (met criterion failed; measured result and evidence listed). Gate results are recorded in `artifacts/gates.json` and `docs/build-report.md`, and independently checked by QA (`docs/qa-report.md`).

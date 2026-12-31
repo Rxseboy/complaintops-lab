@@ -20,10 +20,11 @@ from complaintops.extraction import (
     canonicalize_extraction,
     extract_json_object,
     regex_baseline,
+    scrub_gold,
     validate_extraction_obj,
 )
 from complaintops.redaction import pii_counts, redact_for_demo, scrub_text
-from complaintops.spaneval import F1_FIELDS, field_scores
+from complaintops.spaneval import field_scores
 
 MODELS_DIR = artifact_dir() / "models"
 METRICS_DIR = artifact_dir() / "metrics"
@@ -154,7 +155,7 @@ def main() -> int:
     vc = test["group_key"].value_counts()
     GOLD_DIR.mkdir(parents=True, exist_ok=True)
     cases: list[dict[str, Any]] = []
-    gold_ann = []
+    gold_ann: list[dict[str, Any]] = []
     preds: list[dict[str, Any]] = []
     base_preds: list[dict[str, Any]] = []
     latencies: list[float] = []
@@ -202,7 +203,7 @@ def main() -> int:
                 "duplicate_flag": "exact" if int(vc.get(row["group_key"], 1)) > 1 else "none",
                 "narrative_sha256": hashlib.sha256(text.encode("utf-8")).hexdigest(),
                 "narrative_excerpt_redacted": excerpt,
-                "gold": gold_canon,
+                "gold": scrub_gold(gold_canon),
                 "annotation_method": "builder_rule_assisted_single_annotator",
             }
         )
@@ -272,7 +273,7 @@ def main() -> int:
                 add_example("invalid_json_or_schema", case_id, excerpt, err_msg)
             schema_valid = False
             extraction = _empty_extraction()
-            grounding = {
+            grounding: dict[str, Any] = {
                 "fields_total": 0,
                 "grounded": 0,
                 "ungrounded": 0,
@@ -318,13 +319,9 @@ def main() -> int:
         preds.append(extraction)
 
         # failure taxonomy vs gold
-        gold_vals = {f: {str(x) for x in []} for f in F1_FIELDS}
-        _ = gold_vals
         gs = field_scores([gold_canon], [extraction])
         if gs["per_field"]["alleged_issue_category"]["f1"] < 1.0:
             failure_counts["wrong_enum"] += 0
-        if any(extraction.get(f) is None or len(extraction.get(f, [])) == 0 for f in ()):
-            pass
         # missing fields: gold non-empty value not matched
         from complaintops.spaneval import extraction_value_sets
 
@@ -364,9 +361,9 @@ def main() -> int:
             }
         )
         # store for demo (only items whose spans contain no scrubbed PII patterns)
-        safe_extraction = {}
+        safe_extraction: dict[str, list[dict[str, Any]]] = {}
         for f in ("dates", "amounts", "companies_mentioned", "relief_requested", "chronology"):
-            safe_items = []
+            safe_items: list[dict[str, Any]] = []
             for item in extraction.get(f, []):
                 span = str(item.get("span_text", ""))
                 cnt = pii_counts(span)
@@ -403,7 +400,7 @@ def main() -> int:
             )
 
     n = len(cases)
-    gold_list = [g["gold"] for g in gold_ann]
+    gold_list: list[dict[str, Any]] = [g["gold"] for g in gold_ann]
     scores_gold = field_scores(gold_list, preds)
     scores_base = field_scores(gold_list, base_preds)
     lat = np.asarray(latencies, dtype=np.float64)

@@ -196,7 +196,7 @@ export function MetricsView({ aggregate }: { aggregate: AggregateData }) {
           </div>
           <p className="fine-print">
             G3 passes: structured GBDT is far above prevalence and empirical-rule baselines. G4a fails: the frozen MiniLM + logistic
-            fallback scores below TF-IDF + logistic on the narrative cohort (Δ PR-AUC {signed(asNum(asObj(g4a.delta).mean), 4)}, CI{' '}
+            fallback scores below TF-IDF + logistic on the narrative cohort (raw PR-AUC 0.4522 vs TF-IDF raw 0.4880; calibrated MiniLM 0.4443; raw paired Δ PR-AUC {signed(asNum(asObj(g4a.delta).mean), 4)}, CI{' '}
             {ciText(asObj(g4a.delta).ci_low, asObj(g4a.delta).ci_high, 4)}). AI therefore remains assistive duplicate/evidence tooling;
             no AI narrative advantage is claimed. DistilBERT fine-tuning was not run within the CPU timebox (registered fallback).
           </p>

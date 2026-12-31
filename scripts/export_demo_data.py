@@ -520,6 +520,7 @@ def main() -> int:
         "limitations": [
             "Historical public CFPB snapshot Nov-Dec 2025; not live monitoring; no causal or legal claims.",
             "Narrative availability is non-random (13.34% overall; 10.66%-56.53% by product; money transfer 55.13%, prepaid card 56.00%); narrative models apply only to narrative-bearing cohort.",
+            "G4a raw vs calibrated: MiniLM+head raw PR-AUC 0.4522 (bootstrap resample mean 0.4523), calibrated 0.4443; TF-IDF+logistic reference raw PR-AUC 0.4880 (bootstrap resample mean 0.4884; no calibrated TF-IDF artifact stored). Delta -0.0361 is the paired bootstrap resample mean on raw/uncalibrated scores.",
             "Exact duplicate excess 43.2%; chronological duplicate-group-disjoint split avoids cross-split leakage; B2 exact-hash lookup has 0% known hashes on primary test by construction.",
             "Company-aware models use company identity as an intake feature, not a public ranking; company-agnostic ablations reported.",
             "DistilBERT fine-tune not run (CPU timebox); registered fallback MiniLM embeddings + logistic head used.",

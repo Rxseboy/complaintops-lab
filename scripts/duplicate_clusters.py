@@ -312,20 +312,21 @@ def main() -> int:
             edges.append((idxs[0], idxs[k]))
     # prefix-bucket cosine edges above hybrid threshold
     buckets: dict[tuple[str, str], list[int]] = defaultdict(list)
-    for i, r in uniq.iterrows():
-        buckets[(r["Product"], str(r["template"])[:90])].append(i)
-    for rows in buckets.values():
-        if 2 <= len(rows) <= 80:
-            for x in range(len(rows)):
-                for y in range(x + 1, len(rows)):
-                    ia, ib = key_pos[ukeys[rows[x]]], key_pos[ukeys[rows[y]]]
-                    ea, eb = key_to_idx[ukeys[rows[x]]], key_to_idx[ukeys[rows[y]]]
+    for i in range(len(uniq)):
+        r = uniq.iloc[i]
+        buckets[(str(r["Product"]), str(r["template"])[:90])].append(i)
+    for bucket_rows in buckets.values():
+        if 2 <= len(bucket_rows) <= 80:
+            for x in range(len(bucket_rows)):
+                for y in range(x + 1, len(bucket_rows)):
+                    ia, ib = key_pos[ukeys[bucket_rows[x]]], key_pos[ukeys[bucket_rows[y]]]
+                    ea, eb = key_to_idx[ukeys[bucket_rows[x]]], key_to_idx[ukeys[bucket_rows[y]]]
                     cos = float(np.dot(emb[ea], emb[eb]))
                     if cos >= t_hybrid:
                         edges.append((ia, ib))
     labels = clusters_from_edges(len(ukeys), edges)
     sizes = pd.Series(labels).value_counts().to_dict()
-    cluster_map = {}
+    cluster_map: dict[str, dict[str, Any]] = {}
     for i, k in enumerate(ukeys):
         cl = int(labels[i])
         cluster_map[k] = {"cluster_id": f"cluster-{cl:05d}", "cluster_size": int(sizes[cl])}

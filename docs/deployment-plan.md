@@ -12,7 +12,7 @@
 | Layer | Choice | Pin policy |
 |---|---|---|
 | Python | **3.11** (`.python-version` = `3.11`) | Managed with **uv**; `pyproject.toml` + committed `uv.lock`; CI uses `uv sync --frozen` |
-| Node / frontend | **Node 22 LTS** (`.nvmrc` = `22`) | npm with committed `package-lock.json`; Vite + TypeScript + React; `npm ci` in CI/Docker |
+| Node / frontend | **Node 26** (`.nvmrc` = `26`; verified Node 26.9.0 / npm 12.2.1; D-004) | npm with committed `package-lock.json`; Vite + TypeScript + React; `npm ci` in CI/Docker |
 | Containers | Docker + Compose | Base images pinned by tag/digest at build; CPU-only; no GPU |
 | Models | Hugging Face snapshots pinned by revision | Recorded in `data/manifests/models.json` + license ledger; baked at build; **no runtime downloads** |
 | Data | Pinned CFPB `[S7]` snapshot | Verified size + SHA-256 in `data/manifests/novdec2025.json`; raw data cached outside repo |
@@ -69,7 +69,7 @@ flowchart LR
 
 | Service | Build | Runtime | Port | Role |
 |---|---|---|---|---|
-| `web` | Multi-stage: `node:22-*` build → `nginx:alpine` | Nginx static SPA; serves built `web/dist`; proxies `/api/*` to `api:8000`; can serve demo without API | **8080** | UI |
+| `web` | Multi-stage: `node:26-bookworm-slim` build → `nginx:1.29-alpine` | Nginx static SPA; serves built `web/dist`; proxies `/api/*` to `api:8000`; can serve demo without API | **8080** | UI |
 | `api` | Multi-stage: builder downloads pinned model snapshots/artifacts → `python:3.11-slim` runtime | FastAPI + Uvicorn, CPU-only; loads calibrated models, MiniLM, DistilBERT (or MiniLM+head), quantized Qwen; offline flags | **8000** | Bounded inference API |
 | `builder` (optional profile) | Python build image | Fetch (allowlist), audit, train, evaluate, export; **never runs at demo runtime**; writes artifacts via volume | none (not exposed) | Reproducibility |
 
@@ -299,6 +299,8 @@ Request: `{"narrative": "..."}` — required; ≤ 8,000 chars and **≤ 1,500 to
 }
 ```
 
+**Current CPU Docker status (D-006):** `/extract` is **experimental/unreliable for real-model requests in the current CPU Docker environment** — valid requests can exceed the 45 s internal cap and return structured 503 `extract_timeout`, or a late 200 response (measured p95 178.39 s; 1/3 call 503 after 192.10 s, 2/3 returned 200 schema-valid metadata at 38.60 s and 32.47 s with grounding 0.6; all > frozen 30 s target; G8 remains PARTIAL, never PASS). Endpoint/contract and timeout behavior remain implemented and tested; no fake data is returned.
+
 Every non-empty field value must carry a `span_text` that is an exact substring of the input (whitespace-normalized only); ungrounded fields are moved to `unsupported_fields` / removed and counted. Schema-invalid generations are repaired once or returned as 422/503? Per contract: pipeline validates; unrepairable invalid output returns 200 with `schema_valid: false` and empty extraction plus counts for demo? Better API should return an error? The research says record schema-invalid counts; `/extract` returns metadata. I'll define: invalid JSON/schema after one bounded repair attempt → 200 with `schema_valid:false`, `extraction: null`, `error_code: "schema_invalid"` (evaluation records it; API clients get structured failure) — or 422? Since it's a model failure, 200 with `schema_valid:false` is auditable; include. Good.
 
 Errors: 400 malformed JSON, 413 body too large, 422 validation/token limit, 429 busy/rate limit, 503 timeout/LM unavailable. No raw narrative in errors/logs.
@@ -340,7 +342,7 @@ Rate limits for the single-user local service (defaults, configurable via non-se
 uv sync --frozen
 uv run ruff check .
 uv run ruff format --check .
-uv run mypy src
+uv run mypy src scripts
 uv run pytest -q
 
 # Web

@@ -1,0 +1,91 @@
+{
+  "base": "http://[::1]:8080",
+  "urls": {
+    "/": {
+      "status": 200,
+      "counts": {
+        "X-Content-Type-Options": 1,
+        "X-Frame-Options": 1,
+        "Referrer-Policy": 1,
+        "Permissions-Policy": 1,
+        "Content-Security-Policy": 1
+      },
+      "exact": {
+        "X-Content-Type-Options": true,
+        "X-Frame-Options": true,
+        "Referrer-Policy": true,
+        "Permissions-Policy": true,
+        "Content-Security-Policy": true
+      }
+    },
+    "/health.txt": {
+      "status": 200,
+      "counts": {
+        "X-Content-Type-Options": 1,
+        "X-Frame-Options": 1,
+        "Referrer-Policy": 1,
+        "Permissions-Policy": 1,
+        "Content-Security-Policy": 1
+      },
+      "exact": {
+        "X-Content-Type-Options": true,
+        "X-Frame-Options": true,
+        "Referrer-Policy": true,
+        "Permissions-Policy": true,
+        "Content-Security-Policy": true
+      }
+    },
+    "/api/model-info": {
+      "status": 200,
+      "counts": {
+        "X-Content-Type-Options": 1,
+        "X-Frame-Options": 1,
+        "Referrer-Policy": 1,
+        "Permissions-Policy": 1,
+        "Content-Security-Policy": 1
+      },
+      "exact": {
+        "X-Content-Type-Options": true,
+        "X-Frame-Options": true,
+        "Referrer-Policy": true,
+        "Permissions-Policy": true,
+        "Content-Security-Policy": true
+      }
+    },
+    "/assets/index-BY5-dL7Y.js": {
+      "status": 200,
+      "counts": {
+        "X-Content-Type-Options": 1,
+        "X-Frame-Options": 1,
+        "Referrer-Policy": 1,
+        "Permissions-Policy": 1,
+        "Content-Security-Policy": 1
+      },
+      "exact": {
+        "X-Content-Type-Options": true,
+        "X-Frame-Options": true,
+        "Referrer-Policy": true,
+        "Permissions-Policy": true,
+        "Content-Security-Policy": true
+      }
+    },
+    "/assets/index-Cokgtjts.css": {
+      "status": 200,
+      "counts": {
+        "X-Content-Type-Options": 1,
+        "X-Frame-Options": 1,
+        "Referrer-Policy": 1,
+        "Permissions-Policy": 1,
+        "Content-Security-Policy": 1
+      },
+      "exact": {
+        "X-Content-Type-Options": true,
+        "X-Frame-Options": true,
+        "Referrer-Policy": true,
+        "Permissions-Policy": true,
+        "Content-Security-Policy": true
+      }
+    }
+  },
+  "all_ok": true
+}

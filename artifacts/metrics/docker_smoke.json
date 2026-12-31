@@ -1,71 +1,97 @@
 {
   "api": "http://127.0.0.1:8000",
+  "web": "http://[::1]:8080",
   "checks": {
+    "health_ok": true,
+    "get_model-info": true,
+    "get_audit": true,
+    "get_metrics": true,
+    "get_complaints": true,
+    "get_complaint_demo-001": true,
+    "unknown_id_404": true,
+    "score_200": true,
+    "score_no_echo": true,
+    "forbidden_field_422": true,
     "bad_json_400": true,
     "body_413": true,
-    "extract_8000_cap_422": true,
-    "extract_response_has_no_raw_narrative": true,
-    "extract_schema_flag_present": false,
-    "extract_token_cap_422": true,
-    "forbidden_field_422": true,
-    "get_audit": true,
-    "get_complaint_demo-001": true,
-    "get_complaints": true,
-    "get_metrics": true,
-    "get_model-info": true,
-    "health_ok": true,
     "narrative_8000_cap_422": true,
-    "score_200": true,
     "score_all_200": true,
-    "score_no_echo": true,
     "similar_200": true,
     "similar_both_narrative_and_case_id_422": true,
     "similar_case_id_200": true,
     "similar_case_without_narrative_422": true,
-    "unknown_id_404": true,
+    "web_root_200": true,
+    "web_health_txt_200": true,
     "web_api_proxy_model_info_200": true,
     "web_api_proxy_score_200": true,
-    "web_health_txt_200": true,
-    "web_root_200": true
+    "extract_8000_cap_422": true,
+    "extract_token_cap_422": true,
+    "extract_response_has_no_raw_narrative": true,
+    "extract_schema_flag_present": false
+  },
+  "latencies": {
+    "score_seconds": {
+      "n": 30,
+      "p50": 0.0076,
+      "p95": 0.0102,
+      "max": 0.0109
+    },
+    "extract_seconds": {
+      "n": 3,
+      "p50": 55.0143,
+      "p95": 178.3939,
+      "max": 192.1028
+    }
   },
   "endpoints": {
-    "/audit": 200,
-    "/complaint/demo-001": 200,
-    "/complaint/does-not-exist": 404,
-    "/complaints?limit=5": 200,
     "/health": 200,
+    "/model-info": 200,
+    "/audit": 200,
     "/metrics": 200,
-    "/model-info": 200
+    "/complaints?limit=5": 200,
+    "/complaint/demo-001": 200,
+    "/complaint/does-not-exist": 404
   },
-  "extract_case_id": "demo-002",
-  "extract_chars": 699,
-  "extract_responses": [
-    {
-      "body": "{\"error\":{\"code\":\"extract_timeout\",\"message\":\"Extraction exceeded internal timeout\",\"request_id\":\"req-9408f74dd61e4155\"}}",
-      "i": 0,
-      "latency_seconds": 67.2216,
-      "status": 503
-    },
-    {
-      "body": "{\"error\":{\"code\":\"extract_timeout\",\"message\":\"Extraction exceeded internal timeout\",\"request_id\":\"req-c0040645bc5449c6\"}}",
-      "i": 1,
-      "latency_seconds": 61.6823,
-      "status": 503
-    },
-    {
-      "body": "{\"error\":{\"code\":\"extract_timeout\",\"message\":\"Extraction exceeded internal timeout\",\"request_id\":\"req-f9c8c83638f4485a\"}}",
-      "i": 2,
-      "latency_seconds": 51.6288,
-      "status": 503
-    }
-  ],
-  "extract_status": [
-    503,
-    503,
-    503
-  ],
+  "health_status": 200,
   "health_body": {
+    "status": "ok",
+    "service": "complaintops-api",
+    "offline": true,
+    "data_vintage": "CFPB Consumer Complaint Database public snapshot 2025-11-01..2025-12-31",
+    "model_versions": {
+      "structured": "complaintops-structured-gbdt-1.0.0",
+      "narrative": "complaintops-minilm-head-1.0.0",
+      "text_fusion": "complaintops-structured-gbdt-1.0.0+narrative-minilm-head",
+      "extractor": "Qwen/Qwen2.5-1.5B-Instruct"
+    },
+    "models": {
+      "structured": {
+        "id": "complaintops-structured-gbdt-1.0.0",
+        "primary_model": "M1_gbdt_company_aware",
+        "company_aware": true,
+        "format": "JSON bundle + LightGBM text booster"
+      },
+      "narrative": {
+        "id": "complaintops-minilm-head-1.0.0",
+        "embedding_id": "sentence-transformers/all-MiniLM-L6-v2",
+        "embedding_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+        "head": "logistic_regression",
+        "format": "JSON bundle + frozen MiniLM safetensors cache"
+      },
+      "extractor": {
+        "id": "Qwen/Qwen2.5-1.5B-Instruct",
+        "revision": "91cad51170dc346986eccefdc2dd33a9da36ead9",
+        "base_model_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+        "quantization": "GGUF Q4_K_M",
+        "file": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+        "format": "llama.cpp GGUF"
+      }
+    },
     "artifacts": {
+      "structured_bundle.json": {
+        "bytes": 102055,
+        "sha256": "6a041ddd687c196cbc6c010bf714cf8291e14a4d847e7fee0b06c51b309e3b11"
+      },
       "M1_gbdt_company_aware.txt": {
         "bytes": 3274698,
         "sha256": "434eaee04193679fe6f4ff3fee2f21f7342952ae7bd5f51a6d6b56fa5240008f"
@@ -74,41 +100,41 @@
         "bytes": 15578,
         "sha256": "e62712aa21a4427a5ca0899dd97fb2137f8f353754b3892bdbef28a3eb3d431b"
       },
-      "demo/aggregate.json": {
-        "bytes": 474724,
-        "sha256": "457e3c5788834b10b067340391095d98b9b2538cf13122aac8b82332226594e6"
-      },
-      "demo/cases.json": {
-        "bytes": 237062,
-        "sha256": "2dc1f8275f7a8a733d3d1e187250037edba00e84bf9f5de7601ed15bd98b8e5f"
+      "embedding_minilm_keys.json": {
+        "bytes": 5489089,
+        "sha256": "37a425a8528b334a2e5ba8dbebb59e245f1dd2d99cc12bd0ae80502f4a97e88d"
       },
       "embedding_minilm_embeddings.npy": {
         "bytes": 115496576,
         "sha256": "ede7aea66117aa439b22633da312201e066c7f7f33b9fcd6f4b55009b145658f"
       },
-      "embedding_minilm_keys.json": {
-        "bytes": 5489089,
-        "sha256": "37a425a8528b334a2e5ba8dbebb59e245f1dd2d99cc12bd0ae80502f4a97e88d"
-      },
-      "gates.json": {
-        "bytes": 14384,
-        "sha256": "c9ec8ee2c09bdd6d82125f4f781dd000cc91cdb64f89877069b50752e9a2e467"
-      },
       "gguf/qwen2.5-1.5b-instruct-q4_k_m.gguf": {
         "bytes": 1117320736,
         "sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e"
+      },
+      "demo/cases.json": {
+        "bytes": 237062,
+        "sha256": "cdbe1b382a7a0e3db6c108fa2d2bc687ca4eb47decbbe544ac6bf9c564e5b3c7"
+      },
+      "demo/aggregate.json": {
+        "bytes": 483309,
+        "sha256": "90f77c9ab0009c9d6de0ae5f66a83128a4237693d830ac14dc766f73ca94edc6"
+      },
+      "metrics/ml.json": {
+        "bytes": 41914,
+        "sha256": "e29241a7acc28c4f13769704285b6769d7756e6ead6fe91c35082774aba77b39"
       },
       "metrics/ai.json": {
         "bytes": 12395,
         "sha256": "f8849b46bb74de8c8e2d0da8f70c849b3d8837ba7105e307e9fc3fb77d4688b3"
       },
-      "metrics/audit.json": {
-        "bytes": 25253,
-        "sha256": "b8df48ecb9ee7d9e75d538c0d84732fc02546a7a239bc6b9c288343df1dfa7a5"
-      },
       "metrics/calibration.json": {
         "bytes": 5931,
         "sha256": "1d8433e6e6091e36692b9d6a7f892de09f4648d6f89ce39aeb243a1d53678688"
+      },
+      "metrics/audit.json": {
+        "bytes": 25253,
+        "sha256": "b8df48ecb9ee7d9e75d538c0d84732fc02546a7a239bc6b9c288343df1dfa7a5"
       },
       "metrics/duplicates.json": {
         "bytes": 2575,
@@ -118,13 +144,9 @@
         "bytes": 97726,
         "sha256": "fa7e0f4f481fe2743017a742fa1940c8f04ee257558cf13d6c23ebd61e88d8e8"
       },
-      "metrics/ml.json": {
-        "bytes": 41914,
-        "sha256": "e29241a7acc28c4f13769704285b6769d7756e6ead6fe91c35082774aba77b39"
-      },
-      "structured_bundle.json": {
-        "bytes": 102055,
-        "sha256": "6a041ddd687c196cbc6c010bf714cf8291e14a4d847e7fee0b06c51b309e3b11"
+      "gates.json": {
+        "bytes": 21809,
+        "sha256": "da3ac95f4922a7af24b30aa34195c1f057506914fdc04b19fa029c13fcf56476"
       }
     },
     "checks": {
@@ -137,68 +159,164 @@
         "TRANSFORMERS_OFFLINE": "1"
       }
     },
-    "data_vintage": "CFPB Consumer Complaint Database public snapshot 2025-11-01..2025-12-31",
-    "degraded_reasons": [],
-    "model_versions": {
-      "extractor": "Qwen/Qwen2.5-1.5B-Instruct",
-      "narrative": "complaintops-minilm-head-1.0.0",
-      "structured": "complaintops-structured-gbdt-1.0.0",
-      "text_fusion": "complaintops-structured-gbdt-1.0.0+narrative-minilm-head"
-    },
-    "models": {
-      "extractor": {
-        "base_model_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
-        "file": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
-        "format": "llama.cpp GGUF",
-        "id": "Qwen/Qwen2.5-1.5B-Instruct",
-        "quantization": "GGUF Q4_K_M",
-        "revision": "91cad51170dc346986eccefdc2dd33a9da36ead9"
-      },
-      "narrative": {
-        "embedding_id": "sentence-transformers/all-MiniLM-L6-v2",
-        "embedding_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
-        "format": "JSON bundle + frozen MiniLM safetensors cache",
-        "head": "logistic_regression",
-        "id": "complaintops-minilm-head-1.0.0"
-      },
-      "structured": {
-        "company_aware": true,
-        "format": "JSON bundle + LightGBM text booster",
-        "id": "complaintops-structured-gbdt-1.0.0",
-        "primary_model": "M1_gbdt_company_aware"
-      }
-    },
-    "offline": true,
-    "service": "complaintops-api",
-    "status": "ok"
-  },
-  "health_status": 200,
-  "latencies": {
-    "extract_seconds": {
-      "max": 67.2216,
-      "n": 3,
-      "p50": 61.6823,
-      "p95": 66.6676
-    },
-    "score_seconds": {
-      "max": 0.0335,
-      "n": 30,
-      "p50": 0.0203,
-      "p95": 0.0289
-    }
+    "degraded_reasons": []
   },
   "score_sample": {
-    "calibration_bin": {
-      "empirical_rate": 0.006828,
-      "index": 0,
-      "label": "[0.0, 0.1)",
-      "lower": 0.0,
-      "upper": 0.1
-    },
     "relief_probability": 0.011386,
-    "risk_band": "low"
+    "risk_band": "low",
+    "calibration_bin": {
+      "index": 0,
+      "lower": 0.0,
+      "upper": 0.1,
+      "label": "[0.0, 0.1)",
+      "empirical_rate": 0.006828
+    }
   },
+  "extract_case_id": "demo-002",
+  "extract_chars": 699,
   "similar_count": 5,
-  "web": "http://[::1]:8080",
-  "web_root": 200
+  "web_root": 200,
+  "extract_responses": [
+    {
+      "i": 0,
+      "status": 503,
+      "latency_seconds": 192.1028,
+      "body": "{\"error\":{\"code\":\"extract_timeout\",\"message\":\"Extraction exceeded internal timeout\",\"request_id\":\"req-bc9ff2e26624402e\"}}"
+    },
+    {
+      "i": 1,
+      "status": 200,
+      "latency_seconds": 55.0143,
+      "body": {
+        "request_id": "req-58336f0c4aa84a53",
+        "model": {
+          "id": "Qwen/Qwen2.5-1.5B-Instruct",
+          "revision": "91cad51170dc346986eccefdc2dd33a9da36ead9",
+          "base_model_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+          "quantization": "GGUF Q4_K_M",
+          "file": "qwen2.5-1.5b-instruct-q4_k_m.gguf"
+        },
+        "latency_ms": 38596,
+        "experimental": true,
+        "disclaimer": "Model-extracted evidence for human review only; not a legal or merit judgment.",
+        "schema_valid": true,
+        "grounding": {
+          "fields_total": 5,
+          "grounded": 3,
+          "ungrounded": 2,
+          "span_grounding_rate": 0.6
+        },
+        "extraction": {
+          "alleged_issue_summary": "Unauthorized hard credit inquiries without consent",
+          "alleged_issue_category": "credit_reporting",
+          "dates": [
+            {
+              "value": "xx/xx/xxxx",
+              "span_text": "XX/XX/XXXX"
+            }
+          ],
+          "amounts": [],
+          "companies_mentioned": [
+            {
+              "value": "XXXX XXXX XXXX XXXX XXXX XX/XX/XXXX XXXX ( XXXX XXXX )",
+              "span_text": "XXXX XXXX XXXX XXXX XXXX XX/XX/XXXX XXXX ( XXXX XXXX )"
+            }
+          ],
+          "relief_requested": [],
+          "chronology": [
+            {
+              "value": "XXXX XXXX XXXX XXXX XXXX XX/XX/XXXX XXXX ( XXXX XXXX )",
+              "span_text": "XXXX XXXX XXXX XXXX XXXX XX/XX/XXXX XXXX ( XXXX XXXX )"
+            }
+          ]
+        },
+        "evidence_spans": [
+          "XX/XX/XXXX",
+          "XXXX XXXX XXXX XXXX XXXX XX/XX/XXXX XXXX ( XXXX XXXX )"
+        ],
+        "unsupported_fields": [
+          {
+            "field": "amounts",
+            "value": 0.0,
+            "reason": "ungrounded_span"
+          },
+          {
+            "field": "relief_requested",
+            "value": "response",
+            "reason": "ungrounded_span"
+          }
+        ]
+      }
+    },
+    {
+      "i": 2,
+      "status": 200,
+      "latency_seconds": 32.4961,
+      "body": {
+        "request_id": "req-c4fe3647fc1c4b8a",
+        "model": {
+          "id": "Qwen/Qwen2.5-1.5B-Instruct",
+          "revision": "91cad51170dc346986eccefdc2dd33a9da36ead9",
+          "base_model_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+          "quantization": "GGUF Q4_K_M",
+          "file": "qwen2.5-1.5b-instruct-q4_k_m.gguf"
+        },
+        "latency_ms": 32474,
+        "experimental": true,
+        "disclaimer": "Model-extracted evidence for human review only; not a legal or merit judgment.",
+        "schema_valid": true,
+        "grounding": {
+          "fields_total": 5,
+          "grounded": 3,
+          "ungrounded": 2,
+          "span_grounding_rate": 0.6
+        },
+        "extraction": {
+          "alleged_issue_summary": "Unauthorized hard credit inquiries without consent",
+          "alleged_issue_category": "credit_reporting",
+          "dates": [
+            {
+              "value": "xx/xx/xxxx",
+              "span_text": "XX/XX/XXXX"
+            }
+          ],
+          "amounts": [],
+          "companies_mentioned": [
+            {
+              "value": "XXXX XXXX XXXX XXXX XXXX XX/XX/XXXX XXXX ( XXXX XXXX )",
+              "span_text": "XXXX XXXX XXXX XXXX XXXX XX/XX/XXXX XXXX ( XXXX XXXX )"
+            }
+          ],
+          "relief_requested": [],
+          "chronology": [
+            {
+              "value": "XXXX XXXX XXXX XXXX XXXX XX/XX/XXXX XXXX ( XXXX XXXX )",
+              "span_text": "XXXX XXXX XXXX XXXX XXXX XX/XX/XXXX XXXX ( XXXX XXXX )"
+            }
+          ]
+        },
+        "evidence_spans": [
+          "XX/XX/XXXX",
+          "XXXX XXXX XXXX XXXX XXXX XX/XX/XXXX XXXX ( XXXX XXXX )"
+        ],
+        "unsupported_fields": [
+          {
+            "field": "amounts",
+            "value": 0.0,
+            "reason": "ungrounded_span"
+          },
+          {
+            "field": "relief_requested",
+            "value": "response",
+            "reason": "ungrounded_span"
+          }
+        ]
+      }
+    }
+  ],
+  "extract_status": [
+    503,
+    200,
+    200
+  ]
 }
