@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Status | Build complete locally on `main`; independent QA and ship/publish pending (see [`acceptance.md`](acceptance.md)) |
+| Status | Historical build-phase record: build complete locally on `main`; final independent QA round 3 PASS and SHIP publication are recorded in Appendix C, [`qa-report.md`](qa-report.md), and [`ship-report.md`](ship-report.md) |
 | Date | 2026-12-31 |
 | Branch / commit | `main` — final commit recorded in coordinator `worker_done`; prior baseline `cd39048` |
 | Environment | Windows 11 x64 (10.0.26200); Python 3.11.15; uv 0.12.12; Node 26.9.0 / npm 12.2.1; Docker 29.9.3 / Compose 5.7.0; CPU-only local runtime (no GPU) |
@@ -223,7 +223,7 @@ Screenshots in `docs/screenshots/` (7): `01-triage-workbench.png`, `02-evidence-
 
 ## 13. Boundary and Next Phase
 
-Build artifacts, tests, docs, screenshots, and local verification are complete on `main`. `docs/qa-report.md` and `docs/ship-report.md` remain for independent QA/ship phases; DoD rows for QA/ship/CI-Pages/deployment are intentionally `OPEN` in [`acceptance.md`](acceptance.md). No external URL, CI run, or production status is fabricated.
+Build artifacts, tests, docs, screenshots, and local verification are complete on `main`. This was the historical build-phase status at handoff; it is superseded by Appendix C, [`qa-report.md`](qa-report.md), and [`ship-report.md`](ship-report.md). No external URL, CI run, or production status is fabricated.
 
 ## Appendix A — QA Round 1 Remediation (2026-12-31)
 
@@ -244,3 +244,14 @@ Build artifacts, tests, docs, screenshots, and local verification are complete o
 - **R6-d score evidence single source:** nested `details.docker_smoke.score_latency_seconds` in verification/gates/both aggregates matches `docker_smoke.json`: `{n: 30, p50: 0.0076, p95: 0.0102, max: 0.0109}`; top-level `score_p95_seconds=0.0102`; nested `extract_latency_seconds={n: 3, p50: 55.0143, p95: 178.3939, max: 192.1028}`. Committed full smoke remains 25/26 checks true (`extract_schema_flag_present` false; responses 503/200/200 at 192.10/55.01/32.50 s; G8 PARTIAL).
 - **Post-fix Docker verification:** final compose assets restaged and stack rebuilt; both containers healthy; live API/web health `/model-info` checks passed with new note; five security headers exactly once on `/`, `/health.txt`, `/api/model-info`, JS and CSS (`artifacts/metrics/nginx_headers.json`); focused score smoke `--skip-extract` all true. Full three-call `/extract` timing was not rerun on the rebuilt containers; the committed `docker_smoke.json` remains the measured source for extract latency and G8 PARTIAL.
 - **Final checks after last edit:** pytest 37 passed; ruff check and format passed; mypy src scripts passed; web lint/typecheck/build passed; bundle 190,803 gz PASS; Playwright static 10/10; no new secrets/raw data, existing `secret_scan.json` (0 hits) and `demo_redaction_scan.json` (0 violations) unchanged; qa-report unchanged.
+
+## Appendix C — SHIP Addendum (2026-12-31)
+
+Historical build-phase sections above are unchanged. Publication and final verification:
+
+- **QA:** independent QA round 3 PASS at QA HEAD `73efe47`, report commit `cbb7d60fe4f18d96184da261188941175a8962cd` ([`qa-report.md`](qa-report.md)); preserved byte-identical.
+- **Published:** repo <https://github.com/apipidata/complaintops-lab> (public, default `main`, description + 9 topics); demo <https://apipidata.github.io/complaintops-lab/> (HTTP 200, public Playwright smoke six views/100 cases/filter/toggle/detail/bundled JSON 200/zero external requests/console errors; static precomputed tier only); release <https://github.com/apipidata/complaintops-lab/releases/tag/v1.0.0> (`v1.0.0`).
+- **CI/Pages:** CI run <https://github.com/apipidata/complaintops-lab/actions/runs/52928280941> success for `cbb7d60` (jobs: Web build and Playwright (Node 26), Python checks (3.11), Docker Compose config and build); Pages workflow run <https://github.com/apipidata/complaintops-lab/actions/runs/52928280836> success (build + deploy). Final docs commit CI/Pages re-verified green after push.
+- **Local SHIP checks:** pytest 37 passed (1 warning); ruff check/format passed (54 files formatted); mypy src scripts passed (29 files); web lint/typecheck/build passed (Vite 8.4.6, 1.14 s); bundle 190,803 gzip bytes (0.91% of 20 MB) PASS; Playwright static 10/10; Docker compose config exit 0. Local compose with ignored port override (API 18000, web 18090) `up -d --build --wait` exit 0 in 199 s; both healthy. Smoke `--skip-extract --score-n 10` (116 s): all 22 checks true, including health/model-info/audit/metrics/complaints/complaint, 404, score 200/no echo, forbidden 422, bad JSON 400, >64KB 413, 8000-char 422, 10× score 200 (p50 70.5 ms, p95 87.5 ms, max 95.4 ms), `/similar` narrative 200, both-fields 422, case_id 200, narrative-less case 422, web root/health/API proxy checks 200. Headers exactly once on `/`, `/health.txt`, `/api/model-info`, JS and CSS. Containers: API uid 10001, web uid 101, both read-only rootfs, cap_drop ALL, no-new-privileges; API memory 6,442,450,944 bytes; assets bind mount read-only.
+- **Residual risks:** G8 remains PARTIAL; `/extract` experimental/unreliable — QA3 live 3/3 503 `extract_timeout` at 136.88–540.46 s (committed smoke 1×503/2×200 p95 178.39 s, not reproduced in QA); cold start hashes ~1.2 GB assets (QA first `/health` 255.4 s; first `--wait` unhealthy at 5m38 s; clean retries 5m01.95 s and 3m19.20 s; SHIP local 199 s succeeded); QA `/score` p95 110.4 ms vs committed 10.2 ms (both ≤2 s); QA3 did not rerun clean `npm ci`/fresh venv, mock/LLM unit paths beyond pytest, live token-over-cap `/extract`, live-browser Playwright, screenshot pixel review, or live external URL fetches. SHIP local smoke skipped `/extract`; committed + QA evidence remain the source. See [`ship-report.md`](ship-report.md).
+- **Secret/PII note:** `gitleaks detect --source .` over 14 commits: 5,885 `generic-api-key` hits, all in `data/gold/reviewed_pairs.json` `key_a`/`key_b` SHA-256 narrative hashes (false positives; no hits in any other file); 157 tracked files; raw/model history scan clean; existing `secret_scan.json` 143 files/0 hits and `demo_redaction_scan.json` 0 violations unchanged.
