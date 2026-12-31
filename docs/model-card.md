@@ -1,37 +1,36 @@
-# ComplaintOps Lab — Model Card (Planned Skeleton)
+# ComplaintOps Lab — Model Card
 
 | Field | Value |
 |---|---|
-| Status | **Specification phase — no model trained, no metric measured**; every numeric cell is `PENDING (build)` until saved artifacts exist |
+| Status | **Built and evaluated on the pinned Nov–Dec 2025 CFPB snapshot**; measured results below match saved artifacts (`artifacts/metrics/*.json`, `artifacts/curves/*.json`, `artifacts/slices/*.csv`, `artifacts/gates.json`). Negative results are reported as measured. |
 | Version | 1.0 |
-| Date | 2026-12-30 |
-| Owners | Build worker (fills measured evidence), QA worker (verifies against artifacts) |
-| Companion docs | [`evaluation-plan.md`](evaluation-plan.md), [`data-card.md`](data-card.md), [`responsible-use.md`](responsible-use.md) |
+| Date | 2026-12-31 |
+| Owners | Build worker (measured evidence), QA/coordinator (independent verification) |
+| Companion docs | [`evaluation-plan.md`](evaluation-plan.md), [`data-card.md`](data-card.md), [`responsible-use.md`](responsible-use.md), [`build-report.md`](build-report.md) |
 
-> **Honesty rule:** Do not fill any result from memory, expectation, or another model. Measured values must match `artifacts/metrics/*.json`, `artifacts/slices/*`, `artifacts/curves/*`, and `artifacts/gates.json`. Failures/negative ablations are reported as measured.
+> **Honesty rule:** Every number in this card was read from saved build artifacts. No result was copied from expectations or another model. Test was scored once after validation-only selection. Gate failures and negative ablations are shown alongside positive results.
 
 ## 1. Model Overview
 
-ComplaintOps Lab is not a single model; it is a benchmark suite of baselines, classical ML models, and modern AI components on one pinned CFPB snapshot:
+ComplaintOps Lab is a benchmark suite of baselines, classical ML models, and modern AI components on one pinned CFPB snapshot — not a single model:
 
-| Component | Family / model | License | Role |
+| Component | Implemented model | License | Role / outcome |
 |---|---|---|---|
-| B0 | Prevalence / majority | — (code MIT) | Lower-bound baseline |
-| B1 | Structured empirical rule (`Product + Issue` smoothed train rates) | — | Strong naive lookup baseline |
-| B2 | Exact narrative-hash lookup | — | Duplicate/template lookup baseline |
-| B3 | Structured logistic regression | sklearn (BSD-3) | Interpretable linear baseline |
-| B4 | TF-IDF + logistic regression | sklearn (BSD-3) | Narrative text baseline |
-| B5 | TF-IDF cosine near-duplicate | sklearn (BSD-3) | Near-duplicate baseline (G5) |
-| M1 | Structured GBDT (LightGBM MIT or sklearn HistGradientBoosting) | MIT / BSD-3 | Main structured tabular risk model |
-| M2 | Structured + TF-IDF/SVD features | sklearn | Fusion comparison |
-| A1 | MiniLM embeddings + logistic/MLP or GBDT | `sentence-transformers/all-MiniLM-L6-v2`, Apache-2.0 (model) | Near-duplicate/template clustering, narrative representation, `/similar` |
-| A2 | Fine-tuned DistilBERT (or MiniLM + head fallback) | `distilbert/distilbert-base-uncased`, Apache-2.0 | Narrative risk model (G4a) |
-| A3 | Local quantized Qwen2.5-1.5B-Instruct extraction | `Qwen/Qwen2.5-1.5B-Instruct`, Apache-2.0 | Schema-constrained evidence extraction with exact spans; gold eval G6; `/extract`; optional ablation G4b |
-| A4 (optional) | Second embedding stability check | `BAAI/bge-small-en-v1.5`, MIT | Optional only; not required for core build |
-| Baseline | Regex/keyword evidence extractor | — | Comparison baseline for A3 |
-| Fallback (optional) | `google/flan-t5-base` (Apache-2.0) | Apache-2.0 | Only if Qwen extraction is infeasible; record quality if used |
+| B0 | Prevalence / majority | Project code MIT | Lower-bound baseline |
+| B1 | Structured empirical rule (`Product + Issue` smoothed train rates) | Project code MIT | Strong naive lookup baseline |
+| B2 | Exact narrative-hash lookup | Project code MIT | Duplicate/template lookup baseline; 0 known hashes on primary test by group-disjoint design |
+| B3 | Structured logistic regression (company-aware and company-agnostic) | scikit-learn BSD-3 | Interpretable linear baseline |
+| B4 | TF-IDF (word-only) + logistic regression | scikit-learn BSD-3 | Narrative text baseline; char_wb not used |
+| B5 | TF-IDF cosine near-duplicate | scikit-learn BSD-3 | Near-duplicate baseline for G5 |
+| M1 | LightGBM structured GBDT (company-aware primary; agnostic, no-ZIP, no-Tags variants) | LightGBM MIT | Main structured tabular risk model |
+| M2 | Structured + TF-IDF fusion (logistic) | scikit-learn BSD-3 | Narrative-cohort fusion comparison |
+| A1 | Frozen MiniLM embeddings + logistic head (C=0.1 selected on validation) | `sentence-transformers/all-MiniLM-L6-v2`, Apache-2.0 | Near-duplicate/template clustering, `/similar`, narrative representation, G4a fallback head |
+| A2 | DistilBERT fine-tune **not run** (CPU timebox); registered fallback A1 used | `distilbert/distilbert-base-uncased`, Apache-2.0 | Narrative risk model (G4a); fallback explicitly disclosed |
+| A3 | Local quantized Qwen2.5-1.5B-Instruct GGUF Q4_K_M via llama.cpp | `Qwen/Qwen2.5-1.5B-Instruct`, Apache-2.0 | Schema-constrained evidence extraction with exact-span verification; gold eval G6; `/extract`; G4b ablation not evaluated (underpowered) |
+| Baseline | Regex/keyword evidence extractor | Project code MIT | Comparison baseline on the same gold set |
+| Optional A4 / fallback | `BAAI/bge-small-en-v1.5` / `google/flan-t5-base` | MIT / Apache-2.0 | **Not used / not downloaded** |
 
-All core components run locally on CPU. Pinned revisions/checksums and final license ledger live in `NOTICE.md` and `data/manifests/models.json` (created at build).
+All components run locally on CPU. Pinned revisions/checksums and the full license ledger are in `NOTICE.md`, `licenses/ledger.json`, and `data/manifests/models.json`.
 
 ## 2. Intended Use and Users
 
@@ -54,198 +53,213 @@ All core components run locally on CPU. Pinned revisions/checksums and final lic
 
 ## 3. Data and Target
 
-| Item | Value |
+| Item | Verified value |
 |---|---|
-| Training/evaluation source | CFPB FOIA Nov–Dec 2025 export `[S7]` (1,009,132 rows, 16 fields, received 2025-11-01..2025-12-31; SHA-256 `44fd05c01c9e90ae1abd6e0659898ec7362e7a6a53740e6b18a8d0a0ff3749e7`) |
+| Training/evaluation source | CFPB FOIA Nov–Dec 2025 export `[S7]` (1,009,132 rows, 16 fields, received 2025-11-01..2025-12-31; 63,867,562 bytes; SHA-256 `44fd05c01c9e90ae1abd6e0659898ec7362e7a6a53740e6b18a8d0a0ff3749e7`) |
 | Data vintage | Historical frozen snapshot; live DB narratives removed Sep 2026 (`[S5]`); archive tail thin (`[S8]`: 667,140 rows / 1 narrative); no live coverage claim |
 | Primary target `relief` | 1 = `Closed with monetary relief` or `Closed with non-monetary relief`; 0 = `Closed with explanation`; untimely (2,581) and in-progress (1) excluded and reported separately |
 | All-complaint binary cohort | 1,006,550 rows: 366,985 relief (36.46%) / 639,565 explanation (63.54%) |
 | Narrative binary cohort | 133,948 rows: 45,102 relief (33.67%) / 88,846 explanation (66.33%) |
 | Label meaning | Company-reported response category (proxy), **not** merit, validity, wrongdoing, or future behavior |
-| Selection bias | Narratives 13.34% of rows; 10.66% credit reporting → 55.13% money transfer; all Web-submitted; credit reporting 89.5%; top-3 companies 86.4%; exact duplicate excess 43.2% |
+| Selection bias | Narratives 13.34% of rows; 10.66% credit reporting → **56.53%** debt or credit management (money transfer 55.13%, prepaid card 56.00%); all Web-submitted; credit reporting 89.5%; top-3 companies 86.4%; exact duplicate excess 43.2% |
+| Verified counts | 134,641 narratives; 76,524 distinct exact strings; 58,117 exact duplicate excess; 75,193 distinct normalized strings; 59,448 normalized duplicate excess; 76,878 narratives with `XXXX` (57.1%); 2,345 companies; 61 states; 11 products |
+| Splits | Chronological duplicate-group-disjoint by normalized narrative SHA-256 group assigned by earliest received date: train Nov 1–15 (272,532 rows; 67,860 narratives), validation Nov 16–30 (242,240; 28,385), test Dec 1–31 (494,360; 38,396); raw date buckets 244,131 / 252,527 / 512,474; zero group overlap |
 
 ### 3.1 Features
 
-- **Structured intake:** `Date received` calendar features, `Product`, `Sub-product`, `Issue`, `Sub-issue`, `Company` (company-aware only), `State`, `ZIP code` (sensitivity ablation only), `Tags`, `Submitted via`, missingness indicators.
-- **Narrative:** normalized text, exact hash, TF-IDF, MiniLM embeddings (frozen), fine-tuned DistilBERT/MiniLM+head scores, near-duplicate cluster features (train-fold-safe), optional LLM-extracted fields (only as pre-registered ablation).
+- **Structured intake:** received-date calendar features, `Product`, `Sub-product`, `Issue`, `Sub-issue`, `Company` (company-aware variants only), `State`, `ZIP code` (sensitivity ablation only), `Tags`, `Submitted via`, missingness indicators.
+- **Narrative:** normalized text, exact hash, word-only TF-IDF, frozen MiniLM embeddings, MiniLM+logistic scores, near-duplicate cluster features (train-fold-safe). LLM-extracted fields were not trained into the primary model (G4b not evaluated).
 - **Excluded (post-outcome/ID):** `Company response to consumer`, `Timely response?`, `Date sent to company`, `Company public response`, `Complaint ID`.
-- **Variants:** company-aware and company-agnostic; both reported. All encodings/rates fit on train only.
+- **Variants:** company-aware and company-agnostic; both reported. All encodings/rates fit on train only. Test was scored once with frozen models/calibration/thresholds.
 
-## 4. Training, Sampling, and Timebox
+## 4. Training, Calibration, and Selection
 
-| Item | Plan |
+| Item | Measured implementation |
 |---|---|
-| Splits | Chronological group-disjoint by normalized narrative SHA-256 group assigned by earliest `Date received`: **train Nov 1–15**, **validation Nov 16–30**, **test Dec 1–31**; zero group overlap asserted; raw date buckets 244,131 / 252,527 / 512,474; final split counts measured in W1 |
-| Secondary evaluation | Temporal-all December (all Dec rows, including earlier-seen groups); reported separately, never mixed |
-| Test policy | Test scored once with frozen models/calibration/threshold; all tuning on validation only |
-| Seeds | Fixed seed `20251231` (plus derived per-stage seeds) in `config/default.yaml` |
-| Structured models | Trained on all-complaint binary cohort within split; ground-truth labels only from eligible rows |
-| TF-IDF/logistic | Narrative cohort; vocabulary/min_df/regularization selected on validation |
-| GBDT | LightGBM or HistGradientBoosting; validation-tuned; class weighting/threshold on validation; CPU |
-| MiniLM embeddings | Frozen `all-MiniLM-L6-v2`, normalized embeddings, CPU batch encode of all 134,641 narratives; cached; used for clustering and representation |
-| DistilBERT fine-tune | `distilbert-base-uncased`, max seq length 256, CPU; bounded stratified/time-safe training subset + epoch budget chosen by validation/timebox; record actual subset/epochs/timings; **fallback:** MiniLM embeddings + logistic/MLP head if CPU budget exceeded |
-| Qwen extraction | `Qwen2.5-1.5B-Instruct` quantized local (GGUF/llama.cpp or CPU transformers); **bounded scope:** gold set 150–200 narratives + demo cases + `/extract` (≤1,500 tokens); not all 134,641 rows |
-| Gold sampling | 150–200 narratives from test cohort, stratified by product, length, duplicate flag, sampled before tuning; manual builder annotation; single-annotator limit documented |
-| Near-duplicate pairs | Threshold on validation pairs (≥200 pairs, ≥80 pos); evaluated on separate reviewed test pairs (≥300 pairs, ≥100 pos); exact-hash baseline compared |
-| Timebox / resources | CPU-only, 4–8 cores, 8–16 GB RAM; build 8–12 GB disk; if DistilBERT/Qwen budgets fail, documented fallbacks and gate outcomes recorded |
+| Seeds / environment | Seed `20251231`; Python 3.11.15; LightGBM 4.7.0; scikit-learn 1.9.1; CPU only |
+| Structured GBDT | LightGBM on all-complaint binary cohort; validation-selected iteration/regularization; company-aware primary (`M1_gbdt_company_aware`); company-agnostic, no-ZIP, and no-Tags ablations |
+| TF-IDF/logistic | Word-only TF-IDF + logistic regression on narrative cohort; vocabulary/regularization selected on validation; char_wb omitted for CPU/memory budget |
+| MiniLM embeddings | Frozen `all-MiniLM-L6-v2` (revision `1110a243fdf4706b3f48f1d95db1a4f5529b4d41`), normalized 384-d vectors for all 75,193 distinct normalized narratives (matrix SHA-256 `ede7aea66117aa439b22633da312201e066c7f7f33b9fcd6f4b55009b145658f`), CPU batch encode; cached; no fine-tuning |
+| Narrative fallback head | Logistic regression on MiniLM embeddings; C selected on validation from `{0.1, 1.0, 10.0}` → **0.1** (validation PR-AUC 0.4847); isotonic calibrator and threshold 0.26 selected on validation |
+| DistilBERT | **Not downloaded, not fine-tuned, not evaluated** (CPU timebox); MiniLM+head fallback used and disclosed; G4b/G4 negative outcomes reported |
+| Qwen extraction | Local `Qwen2.5-1.5B-Instruct` GGUF Q4_K_M (base revision `989aa7980e4cf806f80c7fef2b1adb7bc71aa306`; GGUF revision `91cad51170dc346986eccefdc2dd33a9da36ead9`; SHA-256 `6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e`); llama.cpp CPU, 10 threads; bounded to gold set + demo + `/extract`; deterministic decoding (`temperature=0.0`, `top_p=0.9`, max 300 new tokens) |
+| Gold sampling | 150 test-cohort narratives stratified by product, length, duplicate flag, sampled before evaluation; single-annotator deterministic rule-assisted reference labels; no second independent annotator |
+| Calibration | Isotonic selected on validation equal-width ECE from identity/Platt/isotonic/temperature; primary triage threshold 0.34 selected on validation; frozen before test |
+| Near-duplicate pairs | Validation 230 pairs (110 positive), test 360 pairs (170 positive); thresholds selected on validation only; hybrid threshold 0.86, TF-IDF cosine threshold 0.58 |
 
-## 5. Calibration
+## 5. Measured Test Results — Structured Track (all-complaint binary cohort, n=492,916)
 
-- Fit calibrator on validation only: Platt/sigmoid, isotonic, or temperature scaling selected on validation; frozen before test scoring.
-- Metrics: ECE (10 equal-width primary, 10 equal-mass also), Brier score, Brier skill vs train-prevalence predictor, calibration slope/intercept (ideal 1 / 0), reliability diagram/table.
-- Triage threshold and risk bands selected on validation (top 10% primary; 5%/20% also reported).
-- Selective prediction: selective error at 80% coverage and risk–coverage curve; low-confidence/abstention flag for weak-evidence contexts.
-- Calibration gate G7: ECE ≤ 0.05 **or** ≥30% relative ECE reduction vs uncalibrated; Brier skill > 0; ≥15% relative selective-error improvement at 80% coverage. Status **OPEN**.
+Test prevalence = 0.3522. All values are from `artifacts/metrics/ml.json`; test scored once.
 
-## 6. Metrics to Fill (Measured Only at Build)
+| Model | Variant | PR-AUC | ROC-AUC | Recall@top10% | Precision@top10% | Lift@top10% | Brier | Brier skill | ECE (eq-width) | Val threshold |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| B0 Prevalence | — | 0.3522 | 0.500 | 9.9% | 34.9% | 0.99× | 0.2286 | −0.002 | 0.0213 | — |
+| B1 Empirical rule | — | 0.3745 | 0.545 | 10.7% | 37.5% | 1.07× | 0.2240 | 0.018 | 0.0178 | — |
+| B3 Logistic | company-agnostic | 0.4024 | 0.570 | 12.2% | 43.0% | 1.22× | 0.2236 | 0.020 | 0.0220 | 0.245 |
+| B3 Logistic | company-aware | 0.5786 | 0.790 | 16.8% | 59.1% | 1.68× | 0.1678 | 0.264 | 0.0332 | 0.250 |
+| **M1 GBDT (primary)** | **company-aware** | **0.5995** | **0.799** | **17.6%** | **62.1%** | **1.76×** | **0.1694** | **0.258** | **0.0516** | **0.285** |
+| M1 GBDT | company-agnostic | 0.3959 | 0.563 | 11.9% | 41.9% | 1.19× | 0.2267 | 0.006 | 0.0425 | 0.215 |
+| M1 GBDT | no ZIP | 0.5941 | 0.796 | 17.3% | 60.9% | 1.73× | 0.1700 | 0.255 | 0.0470 | 0.280 |
+| M1 GBDT | no Tags | 0.5981 | 0.798 | 17.5% | 61.7% | 1.75× | 0.1700 | 0.255 | 0.0536 | 0.295 |
+| M2 Fusion | structured + TF-IDF (narrative cohort) | 0.6386 | 0.853 | 23.6% | 68.6% | 2.36× | 0.1409 | 0.315 | 0.0287 | 0.415 |
 
-> All cells below are intentionally blank/`PENDING`. Fill from saved artifacts, report 95% paired-bootstrap CIs (1,000 group resamples, seed 20251231), Holm-adjusted p for the four pre-registered PR-AUC comparisons, and test split n.
+Primary calibrated model (`M1_gbdt_company_aware` + isotonic): test PR-AUC **0.5957**, ROC-AUC **0.7985**, ECE equal-width **0.0217**, ECE equal-mass **0.0229**, Brier **0.1643**, Brier skill **0.2797**, threshold 0.34, precision/recall/F1 at threshold **0.550 / 0.920 / 0.688**. Uncalibrated test ECE was 0.0516; isotonic reduced equal-width ECE by **58.0%** relative.
 
-### 6.1 Primary test — structured track (all-complaint binary cohort)
+### 5.1 G3 ML advantage (validation-only selection, paired group bootstrap, 1,000 resamples, seed 20251231)
 
-| Model | Variant | n | PR-AUC (CI) | ROC-AUC | Recall@top10% | Precision@top10% | Lift@top10% | F1@val-thr | ECE (eq-width) | Brier | Status |
-|---|---|---:|---|---|---|---|---|---|---|---|---|
-| B0 Prevalence | — | PENDING | PENDING | PENDING | PENDING | PENDING | PENDING | PENDING | PENDING | PENDING | OPEN |
-| B1 Empirical rule | — | PENDING | PENDING | PENDING | PENDING | PENDING | PENDING | PENDING | PENDING | PENDING | OPEN |
-| B3 Structured logistic | company-aware | PENDING | PENDING | PENDING | PENDING | PENDING | PENDING | PENDING | PENDING | PENDING | OPEN |
-| B3 Structured logistic | company-agnostic | PENDING | PENDING | PENDING | PENDING | PENDING | PENDING | PENDING | PENDING | PENDING | OPEN |
-| M1 GBDT | company-aware | PENDING | PENDING | PENDING | PENDING | PENDING | PENDING | PENDING | PENDING | PENDING | OPEN |
-| M1 GBDT | company-agnostic | PENDING | PENDING | PENDING | PENDING | PENDING | PENDING | PENDING | PENDING | PENDING | OPEN |
-| M2 Structured + TF-IDF/SVD | both | PENDING | PENDING | PENDING | PENDING | PENDING | PENDING | PENDING | PENDING | PENDING | OPEN |
-| G4b + LLM fields (if cohort feasible) | company-aware/agnostic | PENDING | PENDING | PENDING | PENDING | PENDING | PENDING | PENDING | PENDING | PENDING | OPEN |
+| Gate | Comparison | Δ PR-AUC | 95% CI | Two-sided p | Holm p (m=4) | Result |
+|---|---|---:|---|---:|---:|---|
+| G3a | M1 aware vs B0 prevalence | **+0.2474** | [+0.2453, +0.2494] | 0.001998 | 0.007992 | **PASS** |
+| G3b | M1 aware vs B1 empirical rule | **+0.2250** | [+0.2230, +0.2271] | 0.001998 | 0.007992 | **PASS** |
+| G3 recall | Recall@top10% relative gain vs prevalence / rule | **+77.8% / +65.5%** | — | — | — | **PASS** |
 
-### 6.2 Primary test — narrative track (narrative binary cohort)
+G3 is **PASS** (n=492,916; 485,944 groups in bootstrap; all CIs exclude zero). Company identity is an intake feature only and never a public ranking; the company-agnostic M1 (PR-AUC 0.3959) is far weaker, showing how much of the structured signal is company/base-rate association.
 
-| Model | Variant | n | PR-AUC (CI) | ROC-AUC | Recall@top10% | Precision@top10% | Lift@top10% | F1@val-thr | ECE (eq-width) | Brier | Status |
-|---|---|---:|---|---|---|---|---|---|---|---|---|
-| B2 Exact-hash lookup | — | PENDING | PENDING | PENDING | PENDING | PENDING | PENDING | PENDING | PENDING | PENDING | OPEN |
-| B4 TF-IDF + logistic | company-aware | PENDING | PENDING | PENDING | PENDING | PENDING | PENDING | PENDING | PENDING | PENDING | OPEN |
-| B4 TF-IDF + logistic | company-agnostic | PENDING | PENDING | PENDING | PENDING | PENDING | PENDING | PENDING | PENDING | PENDING | OPEN |
-| Structured GBDT (narrative cohort) | both | PENDING | PENDING | PENDING | PENDING | PENDING | PENDING | PENDING | PENDING | PENDING | OPEN |
-| A1 MiniLM embeddings + head/logit | both | PENDING | PENDING | PENDING | PENDING | PENDING | PENDING | PENDING | PENDING | PENDING | OPEN |
-| A2 DistilBERT fine-tune **or** MiniLM+head fallback (record which) | both | PENDING | PENDING | PENDING | PENDING | PENDING | PENDING | PENDING | PENDING | PENDING | OPEN |
+## 6. Measured Test Results — Narrative Track (narrative binary cohort, n=38,035)
 
-### 6.3 Secondary temporal-all December evaluation
+Test prevalence = 0.2900. Structured GBDT rows are the narrative cohort; TF-IDF and MiniLM are narrative-only models.
 
-| Track / model | n | PR-AUC (CI) | Recall@top10% | ECE | Note |
-|---|---:|---|---|---|---|
-| Best structured | PENDING | PENDING | PENDING | PENDING | Reported separately from primary; includes earlier-seen duplicate groups |
-| Best narrative/AI | PENDING | PENDING | PENDING | PENDING | Reported separately; no mixing with primary |
+| Model | PR-AUC | ROC-AUC | Recall@top10% | Precision@top10% | Lift@top10% | Brier skill | ECE (eq-width) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| B0 prevalence (narrative) | 0.2900 | 0.500 | 9.8% | 28.4% | 0.98× | −0.030 | 0.0789 |
+| B1 empirical rule (narrative) | 0.3706 | 0.639 | 13.1% | 37.9% | 1.31× | 0.054 | 0.0302 |
+| B2 exact-hash lookup | 0.3706 | 0.639 | 13.1% | 37.9% | 1.31× | 0.054 | 0.0302 |
+| B4 TF-IDF + logistic | **0.4880** | 0.721 | 19.9% | 57.7% | 1.99× | 0.120 | 0.0188 |
+| M1 structured GBDT (company-agnostic) | 0.3732 | 0.636 | 13.3% | 38.5% | 1.33× | 0.031 | 0.0510 |
+| M1 structured GBDT (company-aware) | 0.6386 | 0.846 | 23.7% | 68.7% | 2.37× | 0.288 | 0.0547 |
+| **A1 MiniLM+logistic head (AI fallback)** | **0.4443 calibrated / 0.4522 raw** | **0.684** | **18.8%** | **54.5%** | **1.88×** | **0.081** | **0.0194** |
+| A2 DistilBERT fine-tune | Not run (CPU timebox) | — | — | — | — | — | — |
 
-### 6.4 Calibration, selective, and risk–coverage (primary model)
+B2 exact-hash has 0 known hashes on primary test by group-disjoint split design, so it collapses to the empirical rule baseline. TF-IDF used word-only features; char_wb was omitted for CPU/memory budget.
 
-| Metric | Target (G7) | Measured | Status |
+### 6.1 G4 AI contribution — **FAIL**
+
+| Gate | Comparison | Δ PR-AUC | 95% CI | Two-sided p | Holm p (m=4) | Result |
+|---|---|---:|---|---:|---:|---|
+| G4a | MiniLM+head raw vs B4 TF-IDF (narrative) | **−0.0361** | [−0.0433, −0.0289] | 0.001998 | 0.007992 | **FAIL** (negative) |
+| G4b | +LLM-extracted fields vs structured base | Not evaluated | — | — | 1.0 (placeholder, not significant) | **NOT EVALUATED** (underpowered; 150-row gold set << 1,000 required; no full-cohort LLM extraction) |
+
+The MiniLM+logistic fallback is **worse than TF-IDF+logistic on the held-out narrative test** (raw PR-AUC 0.4522 vs 0.4880; calibrated 0.4443; paired delta CI entirely below zero). DistilBERT was not downloaded or run. G4 is reported **FAIL**; no narrative predictive AI advantage is claimed. The AI components remain assistive/experimental tooling (embeddings for similarity/clustering, MiniLM head as a disclosed fallback, local LLM extraction for cited evidence only). G4b removal ablation is **not evaluated** and no structured+LLM model is claimed.
+
+### 6.2 Calibration and selective prediction — G7 **PASS**
+
+| Metric | Target (G7) | Measured (primary calibrated test) | Result |
 |---|---|---|---|
-| ECE equal-width (10 bins) | ≤ 0.05 or ≥30% relative reduction vs uncalibrated | PENDING | OPEN |
-| ECE equal-mass (10 bins) | Report | PENDING | OPEN |
-| Brier score / Brier skill | Skill > 0 | PENDING | OPEN |
-| Calibration slope / intercept | Report (ideal 1 / 0) | PENDING | OPEN |
-| Full-coverage error | Report | PENDING | OPEN |
-| Selective error @ 80% coverage | Report | PENDING | OPEN |
-| Relative selective-error improvement @ 80% | ≥ 15% | PENDING | OPEN |
-| Recall/precision/lift @ top 5% / 10% / 20% | Report | PENDING | OPEN |
-| Reliability plot path | Saved | PENDING | OPEN |
-| Risk–coverage curve path | Saved | PENDING | OPEN |
+| ECE equal-width (10 bins) | ≤ 0.05 or ≥30% relative reduction | **0.02167**; uncalibrated 0.05157; relative reduction **58.0%** | **PASS** |
+| ECE equal-mass (10 bins) | Report | 0.02294 | Reported |
+| Brier score / Brier skill | Skill > 0 | 0.16433 / **0.27968** | **PASS** |
+| Calibration slope / intercept | Report (ideal 1 / 0) | 0.8732 / −0.0460 | Reported |
+| Full-coverage error | Report | 0.28668 | Reported |
+| Selective error @ 80% coverage | Report | 0.23868 | Reported |
+| Relative selective-error improvement @ 80% | ≥ 15% | **16.74%** | **PASS** |
+| Recall / precision / lift @ top 5% | Report | 0.0899 / 0.6334 / 1.80× | Reported |
+| Recall / precision / lift @ top 10% | Report | 0.1763 / 0.6208 / 1.76× | Reported |
+| Recall / precision / lift @ top 20% | Report | 0.3455 / 0.6083 / 1.73× | Reported |
+| Reliability plot / risk–coverage curve | Saved | `web/public/data/aggregate.json` (curves embedded), `artifacts/curves/ml_curves.json`, `artifacts/metrics/calibration_bins.json` | Saved |
 
-### 6.5 Ablations (all reported, including negative)
+G7 is **PASS** on all four conditions (ECE, Brier skill, selective improvement, saved plots). Calibration remains validation-fitted only; slice-level calibration is not guaranteed.
 
-| ID | Comparison | Δ PR-AUC (CI) | Δ Recall@top10% | Δ ECE | Holm p (if gate-critical) | Status |
-|---|---|---|---|---|---|---|
-| A1 | Company-aware vs agnostic | PENDING | PENDING | PENDING | n/a | OPEN |
-| A2 | GBDT vs logistic vs rule vs prevalence | PENDING | PENDING | PENDING | PENDING | OPEN |
-| A3 | TF-IDF vs structured vs structured+text | PENDING | PENDING | PENDING | n/a | OPEN |
-| A4 | +MiniLM embeddings | PENDING | PENDING | PENDING | PENDING (G4a) | OPEN |
-| A5 | +DistilBERT (or MiniLM+head) vs TF-IDF | PENDING | PENDING | PENDING | PENDING (G4a) | OPEN |
-| A6 | +LLM-extracted fields vs base structured | PENDING | PENDING | PENDING | PENDING (G4b) | OPEN |
-| A7 | Exact-hash vs exact+MiniLM duplicate | (F1 delta PENDING) | — | — | n/a | OPEN |
-| A8 | Removal ablations of AI components | PENDING | PENDING | PENDING | n/a | OPEN |
-| A9 | ZIP / Tags sensitivity | PENDING | PENDING | PENDING | n/a | OPEN |
+### 6.3 Secondary temporal-all-December evaluation (reported separately; not primary)
 
-### 6.6 G3 / G4 gate summary (fill with measured values)
+MiniLM+head fallback on all December narrative rows including earlier-seen groups (n=56,138; prevalence 0.3170): PR-AUC **0.4560**, ROC-AUC 0.6737, recall@top10% 17.16%, precision@top10% 54.40%, lift 1.72×, Brier skill 0.0783, ECE equal-width 0.0120, threshold 0.26. This secondary cohort is not mixed with primary test metrics.
 
-| Gate | Requirement | Measured | 95% CI | Holm p | Status |
-|---|---|---|---|---|---|
-| G3a | Best non-AI ML vs prevalence: ≥ +0.03 PR-AUC | PENDING | PENDING | PENDING | OPEN |
-| G3b | Best non-AI ML vs empirical rule: ≥ +0.03 PR-AUC | PENDING | PENDING | PENDING | OPEN |
-| G3 recall | Recall@top10% ≥ +10% relative vs baseline where defined | PENDING | PENDING | — | OPEN |
-| G4a | Best narrative AI vs TF-IDF+logistic: ≥ +0.02 PR-AUC | PENDING | PENDING | PENDING | OPEN |
-| G4b | Structured + LLM fields vs structured: ≥ +0.01 PR-AUC | PENDING | PENDING | PENDING | OPEN |
-| G4 ablation | Removal ablations show measurable delta; all reported | PENDING | — | — | OPEN |
+## 7. Ablations (all reported, including negative)
 
-### 6.7 Near-duplicate detection (G5)
-
-| Detector | Precision | Recall | F1 | Threshold (source) | Pairs n | Status |
-|---|---|---|---|---|---|---|
-| Exact-hash only | PENDING | PENDING | PENDING | hash equality | PENDING | OPEN |
-| Exact-hash + MiniLM hybrid | PENDING | PENDING | PENDING | validation-picked | PENDING | OPEN |
-| Delta (hybrid − exact) | — | — | ≥ +0.10 (target), precision ≥ 0.85 | — | — | OPEN |
-
-Cluster diagnostics: cluster count PENDING, size distribution PENDING, purity/ARI PENDING. Split overlap check: PENDING (must be zero).
-
-### 6.8 LLM evidence extraction (G6, gold set 150–200 narratives)
-
-| Field | Precision | Recall | F1 | Support n | Status |
-|---|---|---|---|---|---|
-| `alleged_issue_category` | PENDING | PENDING | PENDING | PENDING | OPEN |
-| `dates` | PENDING | PENDING | PENDING | PENDING | OPEN |
-| `amounts` | PENDING | PENDING | PENDING | PENDING | OPEN |
-| `companies_mentioned` | PENDING | PENDING | PENDING | PENDING | OPEN |
-| `relief_requested` | PENDING | PENDING | PENDING | PENDING | OPEN |
-| **Micro-F1 (all fields)** | PENDING | PENDING | PENDING | PENDING | OPEN |
-| `alleged_issue_summary` / optional `chronology` | evaluated for validity/grounding (not in micro-F1) | PENDING | PENDING | PENDING | OPEN |
-
-| Metric | Target (G6) | Measured | Status |
+| ID | Comparison | Measured result | Status |
 |---|---|---|---|
-| JSON schema validity | ≥ 99% | PENDING | OPEN |
-| Overall field micro-F1 | ≥ 0.80 | PENDING | OPEN |
-| Span grounding rate (exact substring) | ≥ 95% | PENDING | OPEN |
-| Unsupported rate | ≤ 5% | PENDING | OPEN |
-| Latency p50 / p95 (CPU, 4 cores) | Recorded; `/extract` p95 ≤ 30 s | PENDING | OPEN |
-| Regex/keyword baseline comparison | Reported on same gold set | PENDING | OPEN |
-| Failure taxonomy counts | Reported | PENDING | OPEN |
-| Gold n / sampling | 150–200, stratified test cohort | PENDING | OPEN |
+| A1 | Company-aware vs agnostic (M1 GBDT) | +0.2037 PR-AUC (0.5995 vs 0.3959); logistic +0.1761 | Reported; large company/base-rate association |
+| A2 | M1 vs logistic / rule / prevalence (structured) | 0.5995 vs 0.5786 / 0.3745 / 0.3522; M1 vs logistic exploratory delta +0.0210 CI [+0.0189, +0.0231] | Reported |
+| A3 | TF-IDF vs structured vs structured+text (narrative) | M2 fusion 0.6386 vs narrative GBDT aware 0.6386 vs narrative GBDT agnostic 0.3732 vs TF-IDF 0.4880 | Reported |
+| A4 | MiniLM head added on narrative cohort | 0.4443 calibrated / 0.4522 raw vs TF-IDF 0.4880; delta −0.0361 (G4a) | **Negative** |
+| A5 | Transformer contribution vs TF-IDF | Mode: `minilm_embeddings_plus_head_fallback`; delta vs TF-IDF −0.0438 (calibrated comparison); DistilBERT not run | **Negative / not run** |
+| A6 | +LLM-extracted fields vs base structured | Not evaluated underpowered: 150 gold rows; required minimum 1,000; G4b not evaluated | **Not evaluated** |
+| A7 | Exact-hash vs exact+MiniLM duplicate | F1 0.6667 → 0.9971; delta +0.3304; precision 0.9942 | **PASS** (G5) |
+| A8 | Removal ablations of AI components | MiniLM removal delta vs TF-IDF +0.0438 in favor of TF-IDF; structured company removal delta −0.2037; LLM-field removal not evaluated | Reported with G4b gap |
+| A9 | ZIP / Tags sensitivity | Remove ZIP −0.0054 PR-AUC; remove Tags −0.0014 PR-AUC | Reported |
 
-### 6.9 Per-slice evaluation requirements (fill tables; n<30 suppressed with note)
+## 8. Near-Duplicate Detection — G5 **PASS**
 
-Required for primary models: product groups (credit reporting vs others; specific products n≥30), company groups (top-3 bureaus, other top-10, rest; leave-one-major-company-out diagnostic), states (top states vs others), channel, tags (Servicemember/Older American/none), narrative length bins (<200; 200–500; 500–1,000; >1,000), redaction flag, duplicate flag (exact/near/none), month (Nov/Dec), split. Each slice row: n, positive rate, metric, 95% CI. Worst-slice gap and fairness/robustness notes required; no company ranking interpretation.
+| Detector | Precision | Recall | F1 | Threshold (source) | Pairs n |
+|---|---:|---:|---:|---|---:|
+| Exact-hash only (test) | 1.0000 | 0.5000 | 0.6667 | hash equality | 360 (170 pos) |
+| **Exact-hash + MiniLM hybrid (test)** | **0.9942** | **1.0000** | **0.9971** | 0.86 (validation-selected) | 360 (170 pos) |
+| TF-IDF cosine baseline B5 (test) | 1.0000 | 1.0000 | 1.0000 | 0.58 (validation-selected) | 360 (170 pos) |
+| **Delta hybrid − exact** | — | — | **+0.3304** (CI [+0.2690, +0.4035], p 0.001998) | — | — |
 
-## 7. Known Failure Modes and Limitations
+Validation: 230 pairs (110 positive); exact F1 0.6667; hybrid F1 at threshold 0.86 = 1.0000. Pair labels: 140 exact-normalized-hash-group positives, 140 template-equal-distinct-hash positives, 155 random-different-hash negatives, 155 same-product-issue-different-hash negatives per test/validation construction. Hybrid precision 0.9942 ≥ 0.85 and F1 delta +0.3304 ≥ +0.10 → **G5 PASS**. Note: TF-IDF cosine also achieved test F1 1.0000 on this pair set; hybrid remains advisory.
+
+**Clusters (test narrative cohort, n=38,035):** 27,314 clusters; 1,629 clusters with ≥2 rows; largest 61; 25,685 singletons; 7,944 clustered rows; 31,063 unique hashes. Cluster agreement ARI vs reviewed test pairs = **0.4065** (moderate). Duplicate/template signals are advisory and **never auto-reject** a complaint.
+
+## 9. LLM Evidence Extraction — G6 (gold set 150 narratives) — FAIL
+
+Measured status: **FAIL** (2/6 gate checks met; `evaluate.py` requires all checks for PASS and ≥4 for PARTIAL). Full gold extraction completed on the held-out sample: 150/150 cases processed locally with Qwen2.5-1.5B-Instruct GGUF Q4_K_M (repo `Qwen/Qwen2.5-1.5B-Instruct-GGUF`, revision `91cad51170dc346986eccefdc2dd33a9da36ead9`, 1,117,320,736 bytes, SHA-256 `6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e`; `llama-cpp-python` 0.3.2; JSON-mode, max input 1,500 tokens, max new 300, n_ctx 4096, temperature 0.0; 150 calls, wall time 14,085.4 s with 10 CPU threads). Source: `artifacts/metrics/gold.json`, `data/gold/gold_annotations.jsonl`, `artifacts/models/llm_gold_outputs.json`. The tracked annotation file's unscored `alleged_issue_summary` text is scrubbed with the demo PII redaction helper; the five scored fields (category, dates, amounts, companies, relief) and span fields are unchanged; no test-set tuning followed redaction.
+
+| Criterion | Target | Measured (n=150) | Result |
+|---|---|---:|---|
+| Gold set size | 150–200 | 150 | PASS |
+| JSON schema validity | ≥ 0.99 | **0.7133** (107/150 valid; 43 invalid) | **FAIL** |
+| Field micro-F1 | ≥ 0.80 | **0.3207** (P 0.4430 / R 0.2513) | **FAIL** |
+| Span grounding | ≥ 0.95 | **0.5084** | **FAIL** |
+| Unsupported rate | ≤ 0.05 | **0.4916** | **FAIL** |
+| Latency recorded | recorded | mean **93.70 s**, p50 **68.93 s**, p95 **223.21 s**, max **333.30 s** | PASS (recorded; slow on CPU) |
+
+| Field (gold support) | Precision | Recall | F1 |
+|---|---:|---:|---:|
+| `alleged_issue_category` (150) | 0.4333 | 0.4333 | 0.4333 |
+| `amounts` (113) | 0.9630 | 0.2301 | 0.3714 |
+| `companies_mentioned` (77) | 0.2368 | 0.2338 | 0.2353 |
+| `dates` (0; 31 model false positives) | 0.0000 | 0.0000 | 0.0000 |
+| `relief_requested` (217) | 0.9688 | 0.1429 | 0.2490 |
+
+**Annotation limitation (material):** gold labels were produced by a deterministic high-recall **rule reference annotator** over the same token-truncated narrative input, with builder spot-check only; there was **no second independent annotator** and no human double-annotation adjudication. Sample: test narrative binary cohort stratified by top-5 product group + other × length bin, seed 20251231; dates/amounts/companies/relief normalized and spans verified exact. This is not an independent human gold standard; the regex baseline below uses a different simpler keyword/regex extractor and is **not** independent gold evidence.
+
+**Regex baseline on the same 150 cases (different extractor):** field micro-F1 **0.7609**, precision 0.9642, recall 0.6284; per-field F1: category 0.9133, amounts 0.5786, companies 0.8676, dates 0.0000, relief 0.6646. The deterministic baseline outperforms the 1.5B Q4 model on this annotation protocol; LLM fields are therefore excluded from decision features and the evidence view is marked experimental.
+
+**Failure taxonomy (multi-label counts across 150 cases):** `missing_field` 107, `value_contradicts_span` 140, `ungrounded_span` 94, `extra_or_misread_value` 61, `invalid_json_or_schema` 43, `wrong_enum` 0, `timeout_or_refusal` 0. Redacted examples are saved in `artifacts/metrics/gold.json` (`failure_taxonomy.examples_redacted`).
+
+**Disposition:** G6 is reported **FAIL** honestly; no test-set tuning was performed. LLM output is shown only as experimental, provenance-labelled evidence with verified-span highlighting and schema-failure examples; it never drives relief probabilities, adverse decisions, rankings, or eligibility. G4b (+LLM fields) remains not evaluated (150 < 1,000 pre-registered minimum; A6 `not_evaluated_underpowered`). API `/extract` is bounded (1,500 tokens, 45 s internal timeout) and may return a timeout on CPU; see build report for measured Docker `/extract` latency.
+
+## 10. Per-Slice Evaluation and Robustness
+
+Per-slice artifacts are saved in `artifacts/slices/`: `audit_*.csv` (audit slices), `slices_structured_test.csv` (structured test), `slices_narrative_ai_test.csv` (narrative AI), `slices_narrative_nonai_test.csv` (non-AI narrative), `split.csv`. The workbench Metrics view renders slice tables by dimension (product, company group, state, channel, tags, narrative length, redaction flag, duplicate flag, month, split), with n and positive rates; rows with n<30 are suppressed with a note. Slice results are reported in `docs/build-report.md`; they show substantial performance variation by company group and product and wide uncertainty for small slices. No company ranking, wrongdoing, or individual prediction is inferred from slice diagnostics.
+
+## 11. Known Failure Modes and Limitations
 
 - **Unverified allegations:** narratives are consumer claims; no finding of fact; company responses are company-reported; model outputs are associations only.
 - **Proxy labels:** `relief` reflects company response categories in this snapshot; company policy, product mix, and reporting practices drive labels; not merit.
-- **Selection bias:** narratives only 13.34% and strongly product/channel-skewed; narrative models do not generalize to all complaints; all-Web narrative channel.
+- **Selection bias:** narratives only 13.34% of rows and strongly product/channel-skewed (10.66% credit reporting → 56.53% debt or credit management; all Web-submitted); narrative models do not generalize to all complaints.
 - **Duplicate/template noise:** 43.2% exact duplicate excess; templates can be legitimate; near-duplicate detection may false-positive/false-negative; never auto-reject; group-disjoint split avoids leakage but limits generalization to unseen templates.
-- **Class/company/product skew:** credit reporting 89.5%, top-3 companies 86.4%; aggregate metrics dominated by these slices; rare classes (monetary 0.5%, untimely 0.26%) underpowered; per-slice CIs wide/suppressed.
+- **Class/company/product skew:** credit reporting 89.5%, top-3 companies 86.4%; aggregate metrics are dominated by these slices; rare classes (monetary 0.5%, untimely 0.26%) underpowered; per-slice CIs wide/suppressed. Company-aware M1 relies heavily on company identity (company-agnostic PR-AUC 0.3959 vs 0.5995).
 - **Temporal staleness:** historical Nov–Dec 2025 snapshot; live narratives removed Sep 2026; archive tail thin; no forecasting or current-period claim; concept drift unknown.
-- **Calibration and selective risk:** calibration may degrade on slices/lengths/companies; ECE bin-count sensitive; low-confidence/abstention required where evidence weak; G7 may fail and must be reported.
-- **Transformer/embedding limits:** MiniLM/DistilBERT trained on general text; 256-token truncation may lose long-narrative evidence (max narrative 31,435 chars; median 773); bounded CPU training subset/epochs may underfit; MiniLM+head fallback changes model family and must be disclosed.
-- **LLM extraction limits:** Qwen 1.5B can hallucinate, miss fields, misread dates/amounts, emit invalid JSON, or over-extract; span verification reduces but does not eliminate unsupported claims; gold set 150–200, single annotator; normalized matching rules introduce subjectivity; regex baseline may beat LLM on structured fields.
-- **Duplicate pair evaluation limits:** small human-reviewed pair sets, annotator subjectivity, threshold sensitive; clusters advisory only.
-- **CPU latency/footprint:** DistilBERT/Qwen CPU times can exceed budgets; image size target <6 GB; measured actuals must be reported; `/extract` bounded to ≤1,500 tokens.
+- **Calibration and selective risk:** calibration may degrade on slices/lengths/companies; ECE bin-count sensitive; low-confidence/abstention required where evidence is weak. Primary test ECE passes, but uncalibrated slice ECE can exceed thresholds.
+- **Transformer/embedding limits:** MiniLM trained on general text; 256-token truncation may lose long-narrative evidence (max narrative 31,435 chars; median 773); DistilBERT not run; MiniLM+head fallback underperforms TF-IDF (G4 FAIL).
+- **LLM extraction limits:** Qwen 1.5B can hallucinate, miss fields, misread dates/amounts, emit invalid JSON, or over-extract; span verification reduces but does not eliminate unsupported claims; gold set is 150 narratives with single-annotator rule-assisted reference labels; normalized matching rules introduce subjectivity; regex baseline may beat the LLM on structured fields. Measured G6 results and failure taxonomy are in §9.
+- **Duplicate pair evaluation limits:** small pair sets (360 test / 230 validation), annotator subjectivity, threshold sensitivity; clusters advisory only; TF-IDF cosine also achieves 1.0 F1 on this pair set.
+- **CPU latency/footprint:** local Qwen CPU extraction is slow; `/extract` latency p95 may exceed the 30 s target on 4 CPU cores; `/score` p95 and Docker verification measurements are in `docs/build-report.md` and `artifacts/metrics/verification.json`.
 - **Privacy:** redaction imperfect; residual identifiers possible in source narratives; only redacted/truncated excerpts in demo; no raw narrative logs; no re-identification.
-- **Small-sample/statistical limits:** bootstrap reflects sampling uncertainty on available groups; slice/small-cohort comparisons underpowered; no significance claims without CIs/Holm.
+- **Small-sample/statistical limits:** bootstrap reflects sampling uncertainty on available groups; slice/small-cohort comparisons underpowered; no significance claims without CIs/Holm; G4b not evaluated.
 - **Benchmark staleness/scope:** this is an offline historical benchmark workbench; not production-ready, not a regulatory tool, not live monitoring.
 
-## 8. Governance, Safety, and Responsible Use
+## 12. Governance, Safety, and Responsible Use
 
 - Human-in-the-loop only: outputs are assistive probabilities, risk bands, duplicate warnings, and evidence spans — never decisions, rankings, legal/merit conclusions, or auto-rejection.
 - No company wrongdoing/ranking claims; company slices are aggregate diagnostics only.
 - No direct identifiers in demo; narratives truncated/redacted (≤700 chars); no raw data/model binaries committed; no raw narrative logs; no persistence of user narratives.
 - No external APIs/paid keys; local offline models; bounded API inputs; strict schema/span verification; failure/negative results reported.
 - Data vintage banner + non-claim disclaimer in UI/API/docs; CFPB attribution, no CFPB endorsement implied.
-- All gate statuses (G1–G9) and measured results recorded in `artifacts/gates.json`, `docs/build-report.md`, and verified by QA in `docs/qa-report.md`.
+- All gate statuses (G1–G9) and measured results are recorded in `artifacts/gates.json`, `docs/build-report.md`, and verified independently by QA in `docs/qa-report.md` (when completed).
 - See [`responsible-use.md`](responsible-use.md) for binding rules.
 
-## 9. Non-Claims
+## 13. Non-Claims
 
 - Not legal advice; not a determination of complaint merit, liability, or company wrongdoing.
 - Not a company ranking or public shaming tool.
 - Not a production complaint-handling system or live monitoring service.
 - Not validated for consequential decisions about individuals.
 - No claim of current/complete CFPB narrative coverage; snapshot is historical and selectively published.
-- No fabricated metrics; all values pending until measured and saved.
+- No fabricated metrics; all reported values are from saved artifacts, and failed/negative gates are disclosed.
 
-## 10. Citation and Attribution
+## 14. Citation and Attribution
 
 - Data: U.S. Consumer Financial Protection Bureau, Consumer Complaint Database and FOIA Consumer Complaint Database Narratives Archive (public data; see CFPB data-use page). Snapshot: Nov–Dec 2025 FOIA export, SHA-256 `44fd05c01c9e90ae1abd6e0659898ec7362e7a6a53740e6b18a8d0a0ff3749e7`. No CFPB endorsement implied.
-- Models: `sentence-transformers/all-MiniLM-L6-v2` (Apache-2.0), `distilbert/distilbert-base-uncased` (Apache-2.0), `Qwen/Qwen2.5-1.5B-Instruct` (Apache-2.0); optional `BAAI/bge-small-en-v1.5` (MIT). See `../NOTICE.md` for notices and pinned revisions/checksums.
+- Models: `sentence-transformers/all-MiniLM-L6-v2` (Apache-2.0, revision `1110a243fdf4706b3f48f1d95db1a4f5529b4d41`), `Qwen/Qwen2.5-1.5B-Instruct` GGUF Q4_K_M (Apache-2.0, base revision `989aa7980e4cf806f80c7fef2b1adb7bc71aa306`, GGUF revision `91cad51170dc346986eccefdc2dd33a9da36ead9`); DistilBERT not downloaded/not run. See `../NOTICE.md` and `../licenses/ledger.json` for notices, pinned checksums, and the full dependency ledger.

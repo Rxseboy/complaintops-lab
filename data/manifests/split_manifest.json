@@ -1,0 +1,77 @@
+{
+  "assert_no_group_overlap": true,
+  "assign_by": "earliest Date received in group",
+  "expected_raw_date_buckets": {
+    "2025-11-01..2025-11-15": 244131,
+    "2025-11-16..2025-11-30": 252527,
+    "2025-12-01..2025-12-31": 512474
+  },
+  "group_key": "narr:<sha256(normalized narrative)> for non-empty; id:<Complaint ID> singleton for empty",
+  "group_overlap_checks": {
+    "train_test": 0,
+    "train_validation": 0,
+    "validation_test": 0
+  },
+  "leakage_guards": [
+    "zero narrative-hash group overlap across splits (asserted)",
+    "post-outcome fields excluded from all features",
+    "calibration and thresholds fit on validation only; test scored once"
+  ],
+  "measured_raw_date_buckets": {
+    "2025-11-01..2025-11-15": 244131,
+    "2025-11-16..2025-11-30": 252527,
+    "2025-12-01..2025-12-31": 512474
+  },
+  "normalization": "Unicode NFKC -> lowercase -> collapse whitespace -> strip; SHA-256 for narrative group key",
+  "schema_version": "1.0",
+  "secondary_temporal_all_december": {
+    "dec_binary_rows": 511019,
+    "dec_narrative_binary_relief": 17796,
+    "dec_narrative_binary_rows": 56138,
+    "dec_narrative_rows": 56510,
+    "dec_narrative_rows_from_earlier_seen_groups": 18114,
+    "dec_rows": 512474,
+    "dec_rows_assigned_primary_test": 494360,
+    "dec_rows_from_earlier_seen_groups": 18114,
+    "definition": "temporal_all_december: all December 2025 rows regardless of first-seen group split"
+  },
+  "seed": 20251231,
+  "snapshot_sha256": "44fd05c01c9e90ae1abd6e0659898ec7362e7a6a53740e6b18a8d0a0ff3749e7",
+  "split_counts": {
+    "test": {
+      "binary_labeled_rows": 492916,
+      "groups": 487375,
+      "narrative_groups": 31411,
+      "narrative_rows": 38396,
+      "rows": 494360
+    },
+    "train": {
+      "binary_labeled_rows": 271922,
+      "groups": 227023,
+      "narrative_groups": 22351,
+      "narrative_rows": 67860,
+      "rows": 272532
+    },
+    "validation": {
+      "binary_labeled_rows": 241712,
+      "groups": 235286,
+      "narrative_groups": 21431,
+      "narrative_rows": 28385,
+      "rows": 242240
+    }
+  },
+  "split_ranges": {
+    "test": [
+      "2025-12-01",
+      "2025-12-31"
+    ],
+    "train": [
+      "2025-11-01",
+      "2025-11-15"
+    ],
+    "validation": [
+      "2025-11-16",
+      "2025-11-30"
+    ]
+  }
+}

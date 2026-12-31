@@ -7,6 +7,7 @@ artifacts/cache/
 artifacts/models/
 artifacts/tmp/
 artifacts/large/
+artifacts/docker_assets/
 reports/
 *.parquet
 *.arrow
@@ -21,6 +22,7 @@ reports/
 *.csv
 *.tsv
 *.jsonl
+!data/gold/gold_annotations.jsonl
 *.npy
 *.npz
 *.joblib
@@ -78,6 +80,8 @@ web/.cache/
 .docker/
 docker-compose.override.yml
 *.dockerignore.bak
+docker/wheels/*
+!docker/wheels/.gitkeep
 
 # Env / secrets
 .env

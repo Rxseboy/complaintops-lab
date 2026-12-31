@@ -1,0 +1,49 @@
+FROM python:3.11-slim AS build
+ENV PIP_DISABLE_PIP_VERSION_CHECK=1 PIP_NO_CACHE_DIR=1 PYTHONDONTWRITEBYTECODE=1
+RUN python -m venv /opt/venv
+ENV PATH="/opt/venv/bin:$PATH"
+RUN pip install --upgrade pip
+# Keep PyTorch CPU-only; no CUDA runtime is included.
+RUN pip install "torch==2.16.0" --index-url https://download.pytorch.org/whl/cpu
+RUN pip install \
+    "numpy==2.4.6" "pandas==2.3.3" "scipy>=1.13,<2" "scikit-learn==1.9.1" \
+    "lightgbm==4.7.0" "pyyaml>=6,<7" "pydantic>=2.9,<3" "fastapi==0.170.6" \
+    "uvicorn==0.58.0" "httpx==0.29.0" "transformers==4.57.6" \
+    "sentence-transformers==4.1.0" "huggingface-hub==0.36.2" "pyarrow==21.0.0"
+# Prebuilt Linux wheels on the upstream CPU index are linked against musl;
+# build a glibc-compatible CPU-only wheel from the pinned sdist instead.
+FROM python:3.11-slim AS llamabuild
+ENV PIP_DISABLE_PIP_VERSION_CHECK=1 PIP_NO_CACHE_DIR=1
+RUN apt-get update && apt-get install -y --no-install-recommends build-essential cmake && \
+    rm -rf /var/lib/apt/lists/*
+# Optional local wheel/sdist cache (see docker/wheels/.gitkeep); absent files fall back to PyPI.
+ARG PIP_NO_INDEX_VALUE=false
+COPY docker/wheels /tmp/wheels
+ENV PIP_FIND_LINKS=/tmp/wheels
+RUN PIP_NO_INDEX=${PIP_NO_INDEX_VALUE} pip install --no-cache-dir --no-deps \
+    --target /opt/llama-extra "llama-cpp-python==0.3.2" && \
+    PIP_NO_INDEX=${PIP_NO_INDEX_VALUE} pip install --no-cache-dir --no-deps \
+    --target /opt/llama-extra "diskcache==5.6.4"
+
+FROM python:3.11-slim AS runtime
+RUN apt-get update && apt-get install -y --no-install-recommends libgomp1 libstdc++6 && \
+    rm -rf /var/lib/apt/lists/* && groupadd --gid 10001 lab && useradd --uid 10001 --gid lab --no-create-home lab
+ENV PATH="/opt/venv/bin:$PATH" PYTHONPATH=/app/src PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 HOME=/tmp \
+    COMPLAINTOPS_ARTIFACT_DIR=/app/artifacts COMPLAINTOPS_DATA_DIR=/tmp/complaintops-data \
+    COMPLAINTOPS_OFFLINE=1 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false \
+    COMPLAINTOPS_LLM_THREADS=4
+WORKDIR /app
+COPY --from=build /opt/venv /opt/venv
+COPY --from=llamabuild /opt/llama-extra/llama_cpp /opt/venv/lib/python3.11/site-packages/llama_cpp
+COPY --from=llamabuild /opt/llama-extra/diskcache /opt/venv/lib/python3.11/site-packages/diskcache
+COPY --chown=lab:lab pyproject.toml NOTICE.md LICENSE ./
+COPY --chown=lab:lab src src
+COPY --chown=lab:lab config config
+COPY --chown=lab:lab data/manifests data/manifests
+COPY --chown=lab:lab licenses licenses
+RUN mkdir -p /app/artifacts && chown lab:lab /app/artifacts && python -c "import complaintops; import lightgbm; import llama_cpp; import sentence_transformers"
+HEALTHCHECK --interval=15s --timeout=15s --start-period=180s --retries=4 \
+    CMD python -c "import httpx; r=httpx.get('http://127.0.0.1:8000/health',timeout=12); print(r.status_code); r.raise_for_status()"
+USER 10001
+EXPOSE 8000
+CMD ["python", "-m", "uvicorn", "complaintops.api.app:app", "--host", "0.0.0.0", "--port", "8000", "--no-access-log"]

@@ -1,0 +1,81 @@
+{
+  "A6_llm_fields": {
+    "gold_set_size": 150,
+    "reason": "LLM extraction ran only on the gold sample (CPU timebox); structured+LLM GBDT ablation not trained/evaluated; G4b reported PARTIAL/not evaluated.",
+    "required_minimum_for_structured_llm_ablation": 1000,
+    "status": "not_evaluated_underpowered"
+  },
+  "A7_duplicate_detector": {
+    "delta_f1": 0.3304007820136853,
+    "exact_only_test_f1": 0.6666666666666666,
+    "hybrid_exact_minilm_test_f1": 0.9970674486803519,
+    "hybrid_precision": 0.9941520467836257,
+    "tfidf_cosine_test_f1": 1.0,
+    "thresholds_selected_on_validation": {
+      "hybrid": 0.86,
+      "tfidf": 0.58
+    }
+  },
+  "A8_removal": {
+    "remove_llm_fields_from_best_pipeline": "not_evaluated_g4b_partial"
+  },
+  "ai": {
+    "A4_minilm_added": {
+      "minilm_head_pr_auc": 0.44425589891538436,
+      "narrative_structured_gbdt_pr_auc": null,
+      "note": "MiniLM added on narrative cohort; comparison to TF-IDF is G4a",
+      "tfidf_logistic_pr_auc": 0.4880176362695162
+    },
+    "A5_transformer_contribution": {
+      "delta_vs_tfidf": -0.04376173735413186,
+      "mode": "minilm_embeddings_plus_head_fallback"
+    },
+    "A8_removal": {
+      "remove_minilm_embedding_use_tfidf": 0.04376173735413186
+    }
+  },
+  "ml": {
+    "A1_company_aware_vs_agnostic": {
+      "B3_logistic": {
+        "agnostic_pr_auc": 0.40241373122516577,
+        "aware_pr_auc": 0.5785514618438834,
+        "delta_aware_minus_agnostic": 0.17613773061871763
+      },
+      "M1_gbdt": {
+        "agnostic_pr_auc": 0.3958526680974099,
+        "aware_pr_auc": 0.5995215301332303,
+        "delta_aware_minus_agnostic": 0.2036688620358204
+      }
+    },
+    "A2_ml_vs_baselines": {
+      "best_structured_validation_selected": "M1_gbdt_company_aware",
+      "gbdt_agnostic_pr_auc": 0.3958526680974099,
+      "gbdt_aware_pr_auc": 0.5995215301332303,
+      "logistic_aware_pr_auc": 0.5785514618438834,
+      "prevalence_pr_auc": 0.3521533080687176,
+      "rule_pr_auc": 0.37451593365106084
+    },
+    "A3_text_vs_structured": {
+      "fusion_pr_auc": 0.6386102774236028,
+      "narrative_gbdt_agnostic_pr_auc": 0.37320253509894435,
+      "narrative_gbdt_aware_pr_auc": 0.6385805270136184,
+      "tfidf_logistic_pr_auc": 0.4880176362695162
+    },
+    "A8_removal": {
+      "note": "AI component removals completed by AI/LLM scripts",
+      "structured_drop_company_delta": -0.2036688620358204
+    },
+    "A9_zip_tags_sensitivity": {
+      "M1_gbdt_notags": {
+        "delta": -0.0014204546901883663,
+        "full_pr_auc": 0.5995215301332303,
+        "variant_pr_auc": 0.5981010754430419
+      },
+      "M1_gbdt_nozip": {
+        "delta": -0.005373748006222034,
+        "full_pr_auc": 0.5995215301332303,
+        "variant_pr_auc": 0.5941477821270083
+      }
+    }
+  }
+}

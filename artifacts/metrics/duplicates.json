@@ -1,0 +1,100 @@
+{
+  "cluster_agreement_ari_vs_reviewed_test_pairs": 0.40649901820682105,
+  "clusters": {
+    "cluster_count": 27314,
+    "clustered_rows": 7944,
+    "clusters_ge2": 1629,
+    "largest_cluster": 61,
+    "note": "Advisory blocked clusters: exact-hash + template-equal + prefix-bucket MiniLM cosine >= validation threshold; no auto-rejection.",
+    "rows_covered": 38035,
+    "singleton_clusters": 25685,
+    "unique_hashes": 31063
+  },
+  "comparison_hybrid_minus_exact": {
+    "ci_excludes_zero": true,
+    "ci_high": 0.4035159549676951,
+    "ci_low": 0.26901837503999104,
+    "delta_mean": 0.3321768745070275,
+    "hybrid_f1_mean": 0.9970302585900852,
+    "n_resamples": 1000,
+    "p_value_two_sided": 0.001998001998001998,
+    "seed": 20251231
+  },
+  "exact_hash_baseline": {
+    "test": {
+      "f1": 0.6666666666666666,
+      "n_pairs": 360,
+      "n_positive": 170,
+      "precision": 1.0,
+      "recall": 0.5
+    },
+    "validation": {
+      "f1": 0.6666666666666666,
+      "n_pairs": 230,
+      "n_positive": 110,
+      "precision": 1.0,
+      "recall": 0.5
+    }
+  },
+  "gate_g5": {
+    "f1_delta_hybrid_minus_exact": 0.3304007820136853,
+    "hybrid_precision": 0.9941520467836257,
+    "min_f1_delta": 0.1,
+    "min_precision": 0.85,
+    "threshold_from_validation_only": true
+  },
+  "generated_at": "2026-12-30T22:25:45.580014+00:00",
+  "hybrid_exact_minilm": {
+    "embedding_id": "sentence-transformers/all-MiniLM-L6-v2",
+    "test": {
+      "f1": 0.9970674486803519,
+      "n_pairs": 360,
+      "n_positive": 170,
+      "precision": 0.9941520467836257,
+      "recall": 1.0
+    },
+    "threshold_on_validation": 0.86,
+    "validation_f1_at_threshold": 1.0
+  },
+  "label_sources": {
+    "exact_normalized_hash_group": {
+      "0": 0,
+      "1": 140
+    },
+    "random_different_hash": {
+      "0": 155,
+      "1": 0
+    },
+    "same_product_issue_different_hash": {
+      "0": 155,
+      "1": 0
+    },
+    "template_equal_distinct_hash": {
+      "0": 0,
+      "1": 140
+    }
+  },
+  "pair_counts": {
+    "requirement": {
+      "test_min_pos": 100,
+      "test_min_total": 300,
+      "val_min_pos": 80,
+      "val_min_total": 200
+    },
+    "test": 360,
+    "test_positive": 170,
+    "validation": 230,
+    "validation_positive": 110
+  },
+  "schema_version": "1.0",
+  "tfidf_cosine_baseline_B5": {
+    "test": {
+      "f1": 1.0,
+      "n_pairs": 360,
+      "n_positive": 170,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "threshold_on_validation": 0.58
+  }
+}

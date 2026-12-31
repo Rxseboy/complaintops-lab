@@ -1,0 +1,95 @@
+{
+  "embedding": {
+    "encode_seconds": 9881.01,
+    "hf_home": "C:\\Users\\rizqy\\Desktop\\Void_Project\\DS-AI-Factory\\projects\\02-complaintops-lab\\artifacts\\models\\hf_cache",
+    "id": "sentence-transformers/all-MiniLM-L6-v2",
+    "keys_path": "embedding_minilm_keys.json",
+    "license": "Apache-2.0",
+    "max_seq_length": 256,
+    "output": {
+      "bytes": 115496576,
+      "n_vectors": 75193,
+      "path": "embedding_minilm_embeddings.npy",
+      "sha256": "ede7aea66117aa439b22633da312201e066c7f7f33b9fcd6f4b55009b145658f"
+    },
+    "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "role": "frozen narrative embeddings; MiniLM+logistic head; near-duplicate similarity",
+    "snapshot_files": {
+      ".gitattributes": {
+        "bytes": 1229,
+        "sha256": "98ccb431c012ebfe976280fbd45aea4cec7409935868ccecf3954370f96732a1"
+      },
+      "README.md": {
+        "bytes": 10502,
+        "sha256": "dcd602d2fd35c203a247304a06fec6654a12f7941b739f9221a064fe8dc3b7f0"
+      },
+      "config.json": {
+        "bytes": 612,
+        "sha256": "953f9c0d463486b10a6871cc2fd59f223b2c70184f49815e7efbcab5d8908b41"
+      },
+      "config_sentence_transformers.json": {
+        "bytes": 116,
+        "sha256": "061ca9d39661d6c6d6de5ba27f79a1cd5770ea247f8d46412a68a498dc5ac9f3"
+      },
+      "data_config.json": {
+        "bytes": 39265,
+        "sha256": "32edcb108fc2516b920734a862ae0692bcae1c5d45d5f8d972cb0d53434a4c54"
+      },
+      "model.safetensors": {
+        "bytes": 90868376,
+        "sha256": "53aa51172d142c89d9012cce15ae4d6cc0ca6895895114379cacb4fab128d9db"
+      },
+      "modules.json": {
+        "bytes": 349,
+        "sha256": "84e40c8e006c9b1d6c122e02cba9b02458120b5fb0c87b746c41e0207cf642cf"
+      },
+      "pytorch_model.bin": {
+        "bytes": 90888945,
+        "sha256": "c3a85f238711653950f6a79ece63eb0ea93d76f6a6284be04019c53733baf256"
+      },
+      "rust_model.ot": {
+        "bytes": 90887379,
+        "sha256": "2d98d96d278348988f2744e6445b8bc16d921c3f6e17c667362f3cb353007aea"
+      },
+      "sentence_bert_config.json": {
+        "bytes": 53,
+        "sha256": "fc1993fde0a95c24ec6c022539d41cf6e2f7c9721e5415d6fb6897472a9cd4b7"
+      },
+      "special_tokens_map.json": {
+        "bytes": 112,
+        "sha256": "303df45a03609e4ead04bc3dc1536d0ab19b5358db685b6f3da123d05ec200e3"
+      },
+      "tf_model.h5": {
+        "bytes": 91005696,
+        "sha256": "24c06a7429b843d46e40c6b167122053921bf94dce2e5550ea5c07fabc597646"
+      },
+      "tokenizer.json": {
+        "bytes": 466247,
+        "sha256": "be50c3628f2bf5bb5e3a7f17b1f74611b2561a3a27eeab05e5aa30f411572037"
+      },
+      "tokenizer_config.json": {
+        "bytes": 350,
+        "sha256": "acb92769e8195aabd29b7b2137a9e6d6e25c476a4f15aa4355c233426c61576b"
+      },
+      "train_script.py": {
+        "bytes": 13156,
+        "sha256": "f9b98b9d203d728cbf93ccdbae84131ab926541b56196f11d1385fed0b4d1a07"
+      },
+      "vocab.txt": {
+        "bytes": 231508,
+        "sha256": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3"
+      }
+    }
+  },
+  "extractor": {
+    "gguf_bytes": 1117320736,
+    "gguf_file": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+    "gguf_repo": "Qwen/Qwen2.5-1.5B-Instruct-GGUF",
+    "gguf_revision": "91cad51170dc346986eccefdc2dd33a9da36ead9",
+    "gguf_sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+    "id": "Qwen/Qwen2.5-1.5B-Instruct",
+    "license": "Apache-2.0",
+    "quantization": "Q4_K_M",
+    "role": "bounded evidence extraction; gold-set + live /extract only"
+  }
+}

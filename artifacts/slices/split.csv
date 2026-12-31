@@ -1,0 +1,4 @@
+split,rows,binary_relief_cohort,narrative_binary_cohort,prevalence
+train,272532,271922,67691,0.373493
+validation,242240,241712,28222,0.379965
+test,494360,492916,38035,0.352153

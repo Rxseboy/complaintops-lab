@@ -1,0 +1,32 @@
+{
+  "attribution": "U.S. Consumer Financial Protection Bureau public complaint data; no CFPB endorsement implied.",
+  "bytes": 107023,
+  "file": "cfpb_complaints_fixture_redacted.csv",
+  "narrative_rows": 150,
+  "purpose": "offline unit/contract/CI smoke only; never used for headline metrics",
+  "redaction": {
+    "complaint_id": "removed; opaque row_id only",
+    "narrative_excerpt_max_chars": 300,
+    "pii_patterns_scrubbed": [
+      "email",
+      "url",
+      "ssn",
+      "phone",
+      "long_digit",
+      "account"
+    ],
+    "residual_pattern_counts_in_excerpts": {
+      "account": 0,
+      "email": 0,
+      "long_digit": 0,
+      "phone": 0,
+      "ssn": 0,
+      "url": 0
+    },
+    "zip": "ZIP3 only"
+  },
+  "rows": 300,
+  "schema_version": "1.0",
+  "seed": 20251231,
+  "sha256": "8c81b9c0af1c3b075c9c5e5b1636d08ac86c6d2ae4e12c55cc50537309963d76"
+}

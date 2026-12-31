@@ -1,0 +1,944 @@
+{
+  "all_checks_pass": true,
+  "checks": {
+    "binary_explanation": {
+      "actual": 639565,
+      "expected": 639565,
+      "pass": true
+    },
+    "binary_relief": {
+      "actual": 366985,
+      "expected": 366985,
+      "pass": true
+    },
+    "binary_rows": {
+      "actual": 1006550,
+      "expected": 1006550,
+      "pass": true
+    },
+    "companies": {
+      "actual": 2345,
+      "expected": 2345,
+      "pass": true
+    },
+    "date_max": {
+      "actual": "2025-12-31",
+      "expected": "2025-12-31",
+      "pass": true
+    },
+    "date_min": {
+      "actual": "2025-11-01",
+      "expected": "2025-11-01",
+      "pass": true
+    },
+    "dec_narrative_rows": {
+      "actual": 56510,
+      "expected": 56510,
+      "pass": true
+    },
+    "dec_rows": {
+      "actual": 512474,
+      "expected": 512474,
+      "pass": true
+    },
+    "distinct_exact": {
+      "actual": 76524,
+      "expected": 76524,
+      "pass": true
+    },
+    "distinct_normalized": {
+      "actual": 75193,
+      "expected": 75193,
+      "pass": true
+    },
+    "exact_duplicate_excess": {
+      "actual": 58117,
+      "expected": 58117,
+      "pass": true
+    },
+    "exact_ge2": {
+      "actual": 10078,
+      "expected": 10078,
+      "pass": true
+    },
+    "exact_max_repeat": {
+      "actual": 3452,
+      "expected": 3452,
+      "pass": true
+    },
+    "fields": {
+      "actual": 16,
+      "expected": 16,
+      "pass": true
+    },
+    "length_max": {
+      "actual": 31435,
+      "expected": 31435,
+      "pass": true
+    },
+    "length_mean": {
+      "actual": 1117,
+      "expected": 1117,
+      "pass": true
+    },
+    "length_median": {
+      "actual": 773,
+      "expected": 773,
+      "pass": true
+    },
+    "length_min": {
+      "actual": 34,
+      "expected": 34,
+      "pass": true
+    },
+    "narrative_binary_rows": {
+      "actual": 133948,
+      "expected": 133948,
+      "pass": true
+    },
+    "narrative_explanation": {
+      "actual": 88846,
+      "expected": 88846,
+      "pass": true
+    },
+    "narrative_relief": {
+      "actual": 45102,
+      "expected": 45102,
+      "pass": true
+    },
+    "narrative_rows": {
+      "actual": 134641,
+      "expected": 134641,
+      "pass": true
+    },
+    "normalized_duplicate_excess": {
+      "actual": 59448,
+      "expected": 59448,
+      "pass": true
+    },
+    "nov_narrative_rows": {
+      "actual": 78131,
+      "expected": 78131,
+      "pass": true
+    },
+    "nov_rows": {
+      "actual": 496658,
+      "expected": 496658,
+      "pass": true
+    },
+    "phone_rows": {
+      "actual": 2199,
+      "expected": 2199,
+      "pass": true
+    },
+    "postal_rows": {
+      "actual": 1061,
+      "expected": 1061,
+      "pass": true
+    },
+    "products": {
+      "actual": 11,
+      "expected": 11,
+      "pass": true
+    },
+    "raw_bucket_2025-11-01..2025-11-15": {
+      "actual": 244131,
+      "expected": 244131,
+      "pass": true
+    },
+    "raw_bucket_2025-11-16..2025-11-30": {
+      "actual": 252527,
+      "expected": 252527,
+      "pass": true
+    },
+    "raw_bucket_2025-12-01..2025-12-31": {
+      "actual": 512474,
+      "expected": 512474,
+      "pass": true
+    },
+    "raw_columns_present": {
+      "actual": 16,
+      "expected": 16,
+      "pass": true
+    },
+    "referral_rows": {
+      "actual": 2302,
+      "expected": 2302,
+      "pass": true
+    },
+    "resp_explanation": {
+      "actual": 639565,
+      "expected": 639565,
+      "pass": true
+    },
+    "resp_in_progress": {
+      "actual": 1,
+      "expected": 1,
+      "pass": true
+    },
+    "resp_monetary": {
+      "actual": 5013,
+      "expected": 5013,
+      "pass": true
+    },
+    "resp_nonmonetary": {
+      "actual": 361972,
+      "expected": 361972,
+      "pass": true
+    },
+    "resp_untimely": {
+      "actual": 2581,
+      "expected": 2581,
+      "pass": true
+    },
+    "rows": {
+      "actual": 1009132,
+      "expected": 1009132,
+      "pass": true
+    },
+    "states": {
+      "actual": 61,
+      "expected": 61,
+      "pass": true
+    },
+    "timely_no": {
+      "actual": 4480,
+      "expected": 4480,
+      "pass": true
+    },
+    "timely_yes": {
+      "actual": 1004652,
+      "expected": 1004652,
+      "pass": true
+    },
+    "web_rows": {
+      "actual": 1003570,
+      "expected": 1003570,
+      "pass": true
+    },
+    "xxxx_narratives": {
+      "actual": 76878,
+      "expected": 76878,
+      "pass": true
+    }
+  },
+  "concentration": {
+    "company_groups": {
+      "other_top10": [
+        "CAPITAL ONE FINANCIAL CORPORATION",
+        "Resurgent Capital Services L.P.",
+        "CBC Companies, Inc.",
+        "JPMORGAN CHASE & CO.",
+        "LEXISNEXIS",
+        "CITIBANK, N.A.",
+        "BANK OF AMERICA, NATIONAL ASSOCIATION"
+      ],
+      "top3_bureaus": [
+        "EQUIFAX, INC.",
+        "TRANSUNION INTERMEDIATE HOLDINGS, INC.",
+        "Experian Information Solutions Inc."
+      ]
+    },
+    "other_top10_companies": [
+      "CAPITAL ONE FINANCIAL CORPORATION",
+      "Resurgent Capital Services L.P.",
+      "CBC Companies, Inc.",
+      "JPMORGAN CHASE & CO.",
+      "LEXISNEXIS",
+      "CITIBANK, N.A.",
+      "BANK OF AMERICA, NATIONAL ASSOCIATION"
+    ],
+    "state_blank_rows": 1243,
+    "state_count": 61,
+    "top3_bureaus": [
+      "EQUIFAX, INC.",
+      "TRANSUNION INTERMEDIATE HOLDINGS, INC.",
+      "Experian Information Solutions Inc."
+    ],
+    "top3_rows": 871909,
+    "top3_share_of_rows": 0.864019,
+    "top_companies_by_volume": [
+      {
+        "company": "EQUIFAX, INC.",
+        "rank_by_volume": 1,
+        "rows": 317059,
+        "share": 0.31419
+      },
+      {
+        "company": "TRANSUNION INTERMEDIATE HOLDINGS, INC.",
+        "rank_by_volume": 2,
+        "rows": 300571,
+        "share": 0.297851
+      },
+      {
+        "company": "Experian Information Solutions Inc.",
+        "rank_by_volume": 3,
+        "rows": 254279,
+        "share": 0.251978
+      },
+      {
+        "company": "CAPITAL ONE FINANCIAL CORPORATION",
+        "rank_by_volume": 4,
+        "rows": 5204,
+        "share": 0.005157
+      },
+      {
+        "company": "Resurgent Capital Services L.P.",
+        "rank_by_volume": 5,
+        "rows": 4652,
+        "share": 0.00461
+      },
+      {
+        "company": "CBC Companies, Inc.",
+        "rank_by_volume": 6,
+        "rows": 4635,
+        "share": 0.004593
+      },
+      {
+        "company": "JPMORGAN CHASE & CO.",
+        "rank_by_volume": 7,
+        "rows": 4470,
+        "share": 0.00443
+      },
+      {
+        "company": "LEXISNEXIS",
+        "rank_by_volume": 8,
+        "rows": 4240,
+        "share": 0.004202
+      },
+      {
+        "company": "CITIBANK, N.A.",
+        "rank_by_volume": 9,
+        "rows": 3948,
+        "share": 0.003912
+      },
+      {
+        "company": "BANK OF AMERICA, NATIONAL ASSOCIATION",
+        "rank_by_volume": 10,
+        "rows": 3807,
+        "share": 0.003773
+      }
+    ],
+    "top_products": [
+      {
+        "narrative_coverage": 0.106593,
+        "narrative_rows": 96308,
+        "product": "Credit reporting or other personal consumer reports",
+        "relief_rate_binary": 0.384986,
+        "rows": 903508,
+        "share": 0.895332
+      },
+      {
+        "narrative_coverage": 0.245485,
+        "narrative_rows": 13499,
+        "product": "Debt collection",
+        "relief_rate_binary": 0.204523,
+        "rows": 54989,
+        "share": 0.054491
+      },
+      {
+        "narrative_coverage": 0.464402,
+        "narrative_rows": 6836,
+        "product": "Credit card",
+        "relief_rate_binary": 0.280596,
+        "rows": 14720,
+        "share": 0.014587
+      },
+      {
+        "narrative_coverage": 0.495969,
+        "narrative_rows": 6829,
+        "product": "Checking or savings account",
+        "relief_rate_binary": 0.17576,
+        "rows": 13769,
+        "share": 0.013644
+      },
+      {
+        "narrative_coverage": 0.551287,
+        "narrative_rows": 3171,
+        "product": "Money transfer, virtual currency, or money service",
+        "relief_rate_binary": 0.124258,
+        "rows": 5752,
+        "share": 0.0057
+      }
+    ],
+    "top_states": [
+      {
+        "rows": 156674,
+        "share": 0.155256,
+        "state": "TX"
+      },
+      {
+        "rows": 144463,
+        "share": 0.143156,
+        "state": "FL"
+      },
+      {
+        "rows": 96358,
+        "share": 0.095486,
+        "state": "CA"
+      },
+      {
+        "rows": 76470,
+        "share": 0.075778,
+        "state": "GA"
+      },
+      {
+        "rows": 50844,
+        "share": 0.050384,
+        "state": "NY"
+      },
+      {
+        "rows": 43362,
+        "share": 0.04297,
+        "state": "IL"
+      },
+      {
+        "rows": 35898,
+        "share": 0.035573,
+        "state": "NC"
+      },
+      {
+        "rows": 32133,
+        "share": 0.031842,
+        "state": "PA"
+      },
+      {
+        "rows": 28481,
+        "share": 0.028223,
+        "state": "NJ"
+      },
+      {
+        "rows": 26879,
+        "share": 0.026636,
+        "state": "AL"
+      },
+      {
+        "rows": 25132,
+        "share": 0.024905,
+        "state": "LA"
+      },
+      {
+        "rows": 24876,
+        "share": 0.024651,
+        "state": "SC"
+      },
+      {
+        "rows": 23432,
+        "share": 0.02322,
+        "state": "MS"
+      },
+      {
+        "rows": 23409,
+        "share": 0.023197,
+        "state": "MD"
+      },
+      {
+        "rows": 20054,
+        "share": 0.019873,
+        "state": "MI"
+      }
+    ]
+  },
+  "duplicate_analysis": {
+    "exact": {
+      "distinct_exact": 76524,
+      "duplicate_excess": 58117,
+      "duplicate_excess_share": 0.431644,
+      "max_repeat": 3452,
+      "narrative_rows": 134641,
+      "strings_ge2": 10078,
+      "top_repeats": [
+        {
+          "chars": 533,
+          "count": 3452,
+          "preview_redacted": "You have reported inaccurate and unauthorized accounts on my credit report, which is a violation of the Fair Credit Reporting Act ( 15 U.S. Code 1681i )\u2026"
+        },
+        {
+          "chars": 272,
+          "count": 2368,
+          "preview_redacted": "My credit reports are inaccurate. These inaccuracies are causing creditors to deny me credit. You have the duty to report accurate information about\u2026"
+        },
+        {
+          "chars": 1168,
+          "count": 1342,
+          "preview_redacted": "The Fair Credit Reporting Act ( 15 U.S. Code 1681 ) says ( 1 ) The banking system is dependent upon fair and accurate credit reporting. Inaccurate credit\u2026"
+        },
+        {
+          "chars": 983,
+          "count": 1308,
+          "preview_redacted": "The Fair Credit Reporting Act ( 15 U.S. Code 1681 ) says ( 1 ) The banking system is dependent upon fair and accurate credit reporting. Inaccurate credit\u2026"
+        },
+        {
+          "chars": 899,
+          "count": 1136,
+          "preview_redacted": "In accordance with the Fair Credit Reporting act. The List of accounts below has violated my federally protected consumer rights to privacy and\u2026"
+        },
+        {
+          "chars": 308,
+          "count": 912,
+          "preview_redacted": "There are collection accounts on my report that I believe contain inaccurate information. Under my rights pursuant to 15 USC 1681e ( b ) and 15 USC 1681i, I\u2026"
+        },
+        {
+          "chars": 276,
+          "count": 779,
+          "preview_redacted": "I am very concerned about the items that are being shown on my credit report. Not only are they inaccurate, they are also unjust, because they should not be\u2026"
+        },
+        {
+          "chars": 538,
+          "count": 738,
+          "preview_redacted": "The reported late payments and charge-off accounts are inaccurate, incomplete, and unverifiable. The furnishers have failed to provide original, documented\u2026"
+        },
+        {
+          "chars": 581,
+          "count": 684,
+          "preview_redacted": "ALL REPORTED DATA MUST BE COMPLETE, CORRECT, AND PROVEN IF CHALLENGED. I DO NOT GRANT YOUR AUTHORITY TO REPORT VERSUS ME WITHOUT ADEQUATE COMPLIANCE OF STATE\u2026"
+        },
+        {
+          "chars": 268,
+          "count": 622,
+          "preview_redacted": "I am submitting this complaint regarding an issue with my credit report that is negatively affecting my financial standing. I have made multiple attempts to\u2026"
+        }
+      ]
+    },
+    "normalization": "Unicode NFKC -> lowercase -> collapse whitespace -> strip; SHA-256",
+    "normalized": {
+      "distinct_normalized": 75193,
+      "duplicate_excess": 59448,
+      "duplicate_excess_share": 0.44153,
+      "max_repeat": 3452,
+      "narrative_rows": 134641,
+      "strings_ge2": 9882
+    }
+  },
+  "fixture": {
+    "attribution": "U.S. Consumer Financial Protection Bureau public complaint data; no CFPB endorsement implied.",
+    "bytes": 107023,
+    "file": "cfpb_complaints_fixture_redacted.csv",
+    "narrative_rows": 150,
+    "purpose": "offline unit/contract/CI smoke only; never used for headline metrics",
+    "redaction": {
+      "complaint_id": "removed; opaque row_id only",
+      "narrative_excerpt_max_chars": 300,
+      "pii_patterns_scrubbed": [
+        "email",
+        "url",
+        "ssn",
+        "phone",
+        "long_digit",
+        "account"
+      ],
+      "residual_pattern_counts_in_excerpts": {
+        "account": 0,
+        "email": 0,
+        "long_digit": 0,
+        "phone": 0,
+        "ssn": 0,
+        "url": 0
+      },
+      "zip": "ZIP3 only"
+    },
+    "rows": 300,
+    "schema_version": "1.0",
+    "seed": 20251231,
+    "sha256": "8c81b9c0af1c3b075c9c5e5b1636d08ac86c6d2ae4e12c55cc50537309963d76"
+  },
+  "generated_at": "2026-12-30T16:14:26.137170+00:00",
+  "label_audit": {
+    "binary_cohort": {
+      "explanation": 639565,
+      "prevalence": 0.364597,
+      "relief": 366985,
+      "rows": 1006550
+    },
+    "excluded_reported_separately": {
+      "excluded_values": [
+        "Untimely response",
+        "In progress"
+      ],
+      "in_progress": 1,
+      "untimely": 2581
+    },
+    "monetary_relief_only_rows": 5013,
+    "narrative_binary_cohort": {
+      "explanation": 88846,
+      "prevalence": 0.336713,
+      "relief": 45102,
+      "rows": 133948
+    },
+    "narrative_vs_non_narrative": [
+      {
+        "cohort": "narrative",
+        "explanation": 88846,
+        "in_progress": 0,
+        "monetary_relief": 2539,
+        "non_monetary_relief": 42563,
+        "relief_rate_binary": 0.336713,
+        "rows": 134641,
+        "untimely": 693
+      },
+      {
+        "cohort": "non_narrative",
+        "explanation": 550719,
+        "in_progress": 1,
+        "monetary_relief": 2474,
+        "non_monetary_relief": 319409,
+        "relief_rate_binary": 0.368877,
+        "rows": 874491,
+        "untimely": 1888
+      }
+    ],
+    "response_mix": [
+      {
+        "narrative_rows": 88846,
+        "response": "Closed with explanation",
+        "rows": 639565,
+        "share": 0.633777
+      },
+      {
+        "narrative_rows": 42563,
+        "response": "Closed with non-monetary relief",
+        "rows": 361972,
+        "share": 0.358696
+      },
+      {
+        "narrative_rows": 2539,
+        "response": "Closed with monetary relief",
+        "rows": 5013,
+        "share": 0.004968
+      },
+      {
+        "narrative_rows": 693,
+        "response": "Untimely response",
+        "rows": 2581,
+        "share": 0.002558
+      },
+      {
+        "narrative_rows": 0,
+        "response": "In progress",
+        "rows": 1,
+        "share": 1e-06
+      }
+    ]
+  },
+  "length_stats": {
+    "bins": {
+      "200-500": 28065,
+      "500-1000": 40988,
+      "<200": 14408,
+      ">=1000": 51180
+    },
+    "max": 31435,
+    "mean": 1116.59,
+    "median": 773,
+    "min": 34,
+    "p25": 387,
+    "p75": 1348
+  },
+  "package_version": "1.0.0",
+  "redaction": {
+    "narratives_with_xxxx": 76878,
+    "pii_pattern_counts": {
+      "account": 155826,
+      "email": 4,
+      "long_digit": 441,
+      "phone": 59,
+      "ssn": 1,
+      "url": 99,
+      "xxxx": 2296812,
+      "zip5": 12417
+    },
+    "policy": "Aggregate counts only; no raw excerpts in logs/artifacts. Residual PII risk acknowledged (redaction imperfect).",
+    "share_with_xxxx": 0.570985,
+    "xxxx_by_month": {
+      "2025-11": 45265,
+      "2025-12": 31613
+    }
+  },
+  "schema_version": "1.0",
+  "selection_bias": {
+    "all_narratives_web": true,
+    "by_channel": [
+      {
+        "channel": "Web",
+        "narrative_coverage": 0.134162,
+        "narrative_rows": 134641,
+        "rows": 1003570
+      },
+      {
+        "channel": "Referral",
+        "narrative_coverage": 0.0,
+        "narrative_rows": 0,
+        "rows": 2302
+      },
+      {
+        "channel": "Phone",
+        "narrative_coverage": 0.0,
+        "narrative_rows": 0,
+        "rows": 2199
+      },
+      {
+        "channel": "Postal mail",
+        "narrative_coverage": 0.0,
+        "narrative_rows": 0,
+        "rows": 1061
+      }
+    ],
+    "by_month": [
+      {
+        "month": "2025-11",
+        "narrative_coverage": 0.157313,
+        "narrative_rows": 78131,
+        "relief_rate_binary": 0.37664,
+        "rows": 496658
+      },
+      {
+        "month": "2025-12",
+        "narrative_coverage": 0.110269,
+        "narrative_rows": 56510,
+        "relief_rate_binary": 0.352918,
+        "rows": 512474
+      }
+    ],
+    "by_product": [
+      {
+        "narrative_coverage": 0.106593,
+        "narrative_rows": 96308,
+        "product": "Credit reporting or other personal consumer reports",
+        "relief_rate_binary": 0.384986,
+        "rows": 903508,
+        "share": 0.895332
+      },
+      {
+        "narrative_coverage": 0.245485,
+        "narrative_rows": 13499,
+        "product": "Debt collection",
+        "relief_rate_binary": 0.204523,
+        "rows": 54989,
+        "share": 0.054491
+      },
+      {
+        "narrative_coverage": 0.464402,
+        "narrative_rows": 6836,
+        "product": "Credit card",
+        "relief_rate_binary": 0.280596,
+        "rows": 14720,
+        "share": 0.014587
+      },
+      {
+        "narrative_coverage": 0.495969,
+        "narrative_rows": 6829,
+        "product": "Checking or savings account",
+        "relief_rate_binary": 0.17576,
+        "rows": 13769,
+        "share": 0.013644
+      },
+      {
+        "narrative_coverage": 0.551287,
+        "narrative_rows": 3171,
+        "product": "Money transfer, virtual currency, or money service",
+        "relief_rate_binary": 0.124258,
+        "rows": 5752,
+        "share": 0.0057
+      },
+      {
+        "narrative_coverage": 0.488903,
+        "narrative_rows": 2379,
+        "product": "Mortgage",
+        "relief_rate_binary": 0.048033,
+        "rows": 4866,
+        "share": 0.004822
+      },
+      {
+        "narrative_coverage": 0.489976,
+        "narrative_rows": 2053,
+        "product": "Vehicle loan or lease",
+        "relief_rate_binary": 0.086352,
+        "rows": 4190,
+        "share": 0.004152
+      },
+      {
+        "narrative_coverage": 0.40021,
+        "narrative_rows": 1141,
+        "product": "Student loan",
+        "relief_rate_binary": 0.028832,
+        "rows": 2851,
+        "share": 0.002825
+      },
+      {
+        "narrative_coverage": 0.525923,
+        "narrative_rows": 1410,
+        "product": "Payday loan, title loan, personal loan, or advance loan",
+        "relief_rate_binary": 0.055259,
+        "rows": 2681,
+        "share": 0.002657
+      },
+      {
+        "narrative_coverage": 0.56,
+        "narrative_rows": 630,
+        "product": "Prepaid card",
+        "relief_rate_binary": 0.182709,
+        "rows": 1125,
+        "share": 0.001115
+      },
+      {
+        "narrative_coverage": 0.565345,
+        "narrative_rows": 385,
+        "product": "Debt or credit management",
+        "relief_rate_binary": 0.152308,
+        "rows": 681,
+        "share": 0.000675
+      }
+    ],
+    "narrative_vs_non_narrative": [
+      {
+        "cohort": "narrative",
+        "explanation": 88846,
+        "in_progress": 0,
+        "monetary_relief": 2539,
+        "non_monetary_relief": 42563,
+        "relief_rate_binary": 0.336713,
+        "rows": 134641,
+        "untimely": 693
+      },
+      {
+        "cohort": "non_narrative",
+        "explanation": 550719,
+        "in_progress": 1,
+        "monetary_relief": 2474,
+        "non_monetary_relief": 319409,
+        "relief_rate_binary": 0.368877,
+        "rows": 874491,
+        "untimely": 1888
+      }
+    ],
+    "tags_reconciliation": {
+      "both_rows": 1267,
+      "distinct_tag_values": 4,
+      "explanation": "Data-card '21,795 tagged' is the count of distinct rows with >=1 tag: 15,430 Servicemember-only + 5,098 Older American-only + 1,267 both = 21,795. Inclusive tag-entry counts (counting both-tag rows once per tag) are 16,697 Servicemember and 6,365 Older American; exact measured values recorded here.",
+      "older_american_only_rows": 5098,
+      "older_american_rows": 6365,
+      "rows_with_any_tag": 21795,
+      "servicemember_only_rows": 15430,
+      "servicemember_rows": 16697
+    }
+  },
+  "snapshot": {
+    "bytes": 63867562,
+    "date_max": "2025-12-31",
+    "date_min": "2025-11-01",
+    "fields": 16,
+    "file": "CCDB_Export_14_November_2025_through_December_2025.zip",
+    "rows": 1009132,
+    "schema": [
+      "Date received",
+      "Product",
+      "Sub-product",
+      "Issue",
+      "Sub-issue",
+      "Consumer complaint narrative",
+      "Company public response",
+      "Company",
+      "State",
+      "ZIP code",
+      "Tags",
+      "Submitted via",
+      "Date sent to company",
+      "Company response to consumer",
+      "Timely response?",
+      "Complaint ID"
+    ],
+    "sha256": "44fd05c01c9e90ae1abd6e0659898ec7362e7a6a53740e6b18a8d0a0ff3749e7"
+  },
+  "split_audit": {
+    "final_group_disjoint_counts": {
+      "test": {
+        "binary_labeled_rows": 492916,
+        "groups": 487375,
+        "narrative_groups": 31411,
+        "narrative_rows": 38396,
+        "rows": 494360
+      },
+      "train": {
+        "binary_labeled_rows": 271922,
+        "groups": 227023,
+        "narrative_groups": 22351,
+        "narrative_rows": 67860,
+        "rows": 272532
+      },
+      "validation": {
+        "binary_labeled_rows": 241712,
+        "groups": 235286,
+        "narrative_groups": 21431,
+        "narrative_rows": 28385,
+        "rows": 242240
+      }
+    },
+    "group_overlap_checks": {
+      "train_test": 0,
+      "train_validation": 0,
+      "validation_test": 0
+    },
+    "raw_date_buckets": {
+      "2025-11-01..2025-11-15": 244131,
+      "2025-11-16..2025-11-30": 252527,
+      "2025-12-01..2025-12-31": 512474
+    },
+    "secondary_temporal_all_december": {
+      "dec_binary_rows": 511019,
+      "dec_narrative_binary_relief": 17796,
+      "dec_narrative_binary_rows": 56138,
+      "dec_narrative_rows": 56510,
+      "dec_narrative_rows_from_earlier_seen_groups": 18114,
+      "dec_rows": 512474,
+      "dec_rows_assigned_primary_test": 494360,
+      "dec_rows_from_earlier_seen_groups": 18114,
+      "definition": "temporal_all_december: all December 2025 rows regardless of first-seen group split"
+    }
+  },
+  "verified_counts": {
+    "binary_explanation": 639565,
+    "binary_relief": 366985,
+    "binary_rows": 1006550,
+    "companies": 2345,
+    "date_max": "2025-12-31",
+    "date_min": "2025-11-01",
+    "dec_narrative_rows": 56510,
+    "dec_rows": 512474,
+    "distinct_exact": 76524,
+    "distinct_normalized": 75193,
+    "exact_duplicate_excess": 58117,
+    "exact_ge2": 10078,
+    "exact_max_repeat": 3452,
+    "fields": 16,
+    "length_max": 31435,
+    "length_mean": 1117,
+    "length_median": 773,
+    "length_min": 34,
+    "narrative_binary_rows": 133948,
+    "narrative_explanation": 88846,
+    "narrative_relief": 45102,
+    "narrative_rows": 134641,
+    "normalized_duplicate_excess": 59448,
+    "nov_narrative_rows": 78131,
+    "nov_rows": 496658,
+    "phone_rows": 2199,
+    "postal_rows": 1061,
+    "products": 11,
+    "raw_bucket_2025-11-01..2025-11-15": 244131,
+    "raw_bucket_2025-11-16..2025-11-30": 252527,
+    "raw_bucket_2025-12-01..2025-12-31": 512474,
+    "raw_columns_present": 16,
+    "referral_rows": 2302,
+    "resp_explanation": 639565,
+    "resp_in_progress": 1,
+    "resp_monetary": 5013,
+    "resp_nonmonetary": 361972,
+    "resp_untimely": 2581,
+    "rows": 1009132,
+    "states": 61,
+    "timely_no": 4480,
+    "timely_yes": 1004652,
+    "web_rows": 1003570,
+    "xxxx_narratives": 76878
+  }
+}

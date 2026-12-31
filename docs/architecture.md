@@ -11,7 +11,7 @@
 
 1. **Offline historical benchmark first.** The pinned CFPB FOIA snapshot `[S7]` is the only primary data source; every downstream artifact traces to its size, SHA-256, and manifest.
 2. **Leakage-safe by construction.** Chronological duplicate-group-disjoint splits, intake-only features, train-fold-only encodings, validation-only calibration/thresholds, test-once evaluation.
-3. **Skew and noise are first-class.** Narrative selection bias (13.34% overall, 10.66%–55.13% by product), company concentration (top three = 86.4%), and 43.2% exact duplicate excess are modeled, sliced, and surfaced — not averaged away.
+3. **Skew and noise are first-class.** Narrative selection bias (13.34% overall, 10.66%–56.53% by product; money transfer 55.13%, prepaid card 56.00%), company concentration (top three = 86.4%), and 43.2% exact duplicate excess are modeled, sliced, and surfaced — not averaged away.
 4. **AI must be evaluated and grounded.** Embeddings, transformer, and LLM components each have a measured job with ablations, a gold set, and exact-span verification; none is decorative and none is allowed to output legal/merit decisions.
 5. **Two delivery tiers from one evaluation pack.** A static, precomputed, redacted browser workbench for GitHub Pages; a CPU-only, offline Docker stack for bounded scoring/similarity/extraction.
 6. **Honest failure.** Gates G1–G9 start OPEN; failures and negative ablations are recorded, not hidden. No raw data, no raw narrative logs, no secrets.
@@ -208,7 +208,7 @@ Large/raw data and model binaries are never committed. `artifacts/` holds only s
 
 ### 4.3 Selection-bias, duplicate, PII/redaction analysis
 
-- **Selection bias:** narrative coverage by product (10.66% credit reporting → 55.13% money transfer), channel confinement (all narratives Web in this snapshot), month drift (Nov 15.73% vs Dec 11.03%), company concentration (top three bureaus 86.4%).
+- **Selection bias:** narrative coverage by product (10.66% credit reporting → 56.53% debt or credit management; money transfer 55.13%, prepaid card 56.00%), channel confinement (all narratives Web in this snapshot), month drift (Nov 15.73% vs Dec 11.03%), company concentration (top three bureaus 86.4%).
 - **Duplicates:** exact hash (`sha256(text)`) counts; normalized hash (`NFKC + lowercase + whitespace collapse`) counts; duplicate excess = `narrative_rows − distinct_strings`; repeated-template table (redacted previews, aggregate dates/companies); 10,078 strings with ≥2 occurrences; max 3,452.
 - **PII/redaction:** count `XXXX` markers (76,878; 57.1%); regex scan for emails, URLs, phone numbers, long digit strings, SSN-like, account-like patterns, ZIPs; report category counts and residual risk; produce scrub/truncate policy results for fixtures/demo. Raw narratives are never logged or committed.
 

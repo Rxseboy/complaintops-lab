@@ -1,0 +1,30 @@
+{
+  "checks": {
+    "health_ok": true,
+    "model_info_200": true,
+    "network_blocked": true,
+    "score_200": true,
+    "score_no_echo": true
+  },
+  "health_ok": true,
+  "health_status": 200,
+  "model_info_status": 200,
+  "network_blocked": true,
+  "network_detail": "OSError: [Errno 101] Network is unreachable",
+  "pass": true,
+  "score_body_keys": [
+    "abstain_reasons",
+    "calibration_bin",
+    "confidence",
+    "data_vintage",
+    "disclaimer",
+    "model_variants",
+    "model_version",
+    "relief_probability",
+    "request_id",
+    "risk_band",
+    "threshold"
+  ],
+  "score_no_echo": true,
+  "score_status": 200
+}

@@ -1,0 +1,37 @@
+{
+  "cases": 100,
+  "checks": {
+    "excerpt_le_700": true,
+    "n_80_120": true,
+    "no_pii_patterns": true,
+    "no_raw_company_field": true
+  },
+  "generated_at": "2026-12-31T03:30:28.872721+00:00",
+  "llm_evidence": 24,
+  "llm_schema_valid": 23,
+  "max_excerpt_chars": 699,
+  "narratives": 46,
+  "pass": true,
+  "pii_categories_checked": [
+    "email",
+    "url",
+    "ssn",
+    "phone",
+    "long_digit",
+    "account"
+  ],
+  "risk_counts": {
+    "high": 38,
+    "low": 28,
+    "medium": 34
+  },
+  "violations": [],
+  "zip5_false_positives": [
+    {
+      "case_id": "demo-001",
+      "context": "5-digit substring in $14000.00 amount (false positive); no raw ZIP stored",
+      "count": 1
+    }
+  ],
+  "zip5_note": "pii_counts zip5 regex flagged 14000 inside the amount $14000.00 in demo-001; not a ZIP code, no violation"
+}

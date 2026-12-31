@@ -1,0 +1,11 @@
+ComplaintOps Lab — data attribution and non-claims
+
+Source data: U.S. Consumer Financial Protection Bureau (CFPB), Consumer Complaint
+Database and FOIA Consumer Complaint Database Narratives Archive, pinned
+Nov-Dec 2025 export. CFPB data is publicly available for use; no standard SPDX
+license applies to the data. No CFPB endorsement is implied.
+
+This workbench is an offline historical-benchmark demonstration. It is not a live
+complaint monitor, not a company ranking or wrongdoing claim, not legal or merit
+advice, and not an automated decision system. Demo narratives are short, redacted
+excerpts. Labels are company-reported response proxies. See NOTICE.md and docs/.

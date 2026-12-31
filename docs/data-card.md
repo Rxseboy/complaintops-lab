@@ -125,7 +125,7 @@ The FOIA narrative export adds a 16th field immediately after `Sub-issue` `[S7]`
 | Slice | Verified values |
 |---|---|
 | Top products | Credit reporting or other personal consumer reports: 903,508 (89.5%); Debt collection: 54,989 (5.4%); Credit card: 14,720 (1.5%); Checking or savings: 13,769 (1.4%); Money transfer/virtual currency/money service: 5,752 (0.6%). Top five = 98.4% of rows; remaining six categories = 16,394 rows. |
-| Narrative coverage by product | Credit reporting: 96,308 / 903,508 = **10.66%**; Debt collection: 13,499 / 54,989 = **24.55%**; Credit card: 6,836 / 14,720 = **46.44%**; Checking/savings: 6,829 / 13,769 = **49.60%**; Money transfer: 3,171 / 5,752 = **55.13%**. |
+| Narrative coverage by product | Credit reporting: 96,308 / 903,508 = **10.66%**; Debt collection: 13,499 / 54,989 = **24.55%**; Credit card: 6,836 / 14,720 = **46.44%**; Checking/savings: 6,829 / 13,769 = **49.60%**; Money transfer: 3,171 / 5,752 = **55.13%**; Prepaid card: 630 / 1,125 = **56.00%**; Debt or credit management: 385 / 681 = **56.53%** (highest product). |
 | Top companies | Equifax 317,059 (31.4%); TransUnion 300,571 (29.8%); Experian 254,279 (25.2%); Capital One 5,204 (0.5%); Resurgent 4,652; CBC Companies 4,635; JPMorgan Chase 4,470; LexisNexis 4,240; Citibank 3,948; Bank of America 3,807. **Top three = 871,909 (86.4%)**. |
 | Top states | TX 156,674; FL 144,463; CA 96,358; GA 76,470; NY 50,844; IL 43,362; NC 35,898; PA 32,133. |
 | Narrative subset response mix | Explanation 88,846 (66.0%); non-monetary relief 42,563 (31.6%); monetary relief 2,539 (1.9%); untimely 693 (0.5%). Relief subtotal 45,102 (33.5%); binary labeled subtotal (excl. untimely) = 133,948. |
@@ -133,7 +133,7 @@ The FOIA narrative export adds a 16th field immediately after `Sub-issue` `[S7]`
 
 **Interpretation constraints**
 
-- Narrative availability is **non-random** (10.66% for credit reporting to 55.13% for money transfers; monthly 15.73% → 11.03%). Narrative models are evaluated on the narrative cohort; structured models on the broader binary-labeled cohort. Do not generalize narrative findings to complaints without narratives.
+- Narrative availability is **non-random** (10.66% for credit reporting to **56.53%** for debt or credit management; money transfer is 55.13% and prepaid card is 56.00%; monthly 15.73% → 11.03%). Narrative models are evaluated on the narrative cohort; structured models on the broader binary-labeled cohort. Do not generalize narrative findings to complaints without narratives.
 - The slice is dominated by credit reporting (89.5%) and three credit bureaus (86.4%). Aggregate metrics can be driven by these slices; report credit-reporting vs non-credit-reporting results, per-product/company slices, n and CIs, and never turn company error rates into public rankings.
 - Exact duplicate excess (58,117; 43.2%) is a data property and modeling signal, not evidence a specific complaint is illegitimate. Duplicate/template flags require human review and must never auto-reject.
 

@@ -1,0 +1,73 @@
+{
+  "api_exec_id": "uid=10001(lab) gid=10001(lab) groups=10001(lab)",
+  "complaintops-lab-api-1": {
+    "cap_drop": [
+      "ALL"
+    ],
+    "health": "healthy",
+    "image": "complaintops-lab-api:local",
+    "mem_limit": 6442450944,
+    "mounts": [
+      {
+        "destination": "/app/artifacts",
+        "rw": false,
+        "source": "C:\\Users\\rizqy\\Desktop\\Void_Project\\DS-AI-Factory\\projects\\02-complaintops-lab\\artifacts\\docker_assets"
+      }
+    ],
+    "ports": {
+      "8000/tcp": [
+        {
+          "HostIp": "0.0.0.0",
+          "HostPort": "8000"
+        },
+        {
+          "HostIp": "::",
+          "HostPort": "8000"
+        }
+      ]
+    },
+    "readonly_rootfs": true,
+    "security_opt": [
+      "no-new-privileges:true"
+    ],
+    "tmpfs": {
+      "/tmp": "size=256m,mode=1777"
+    },
+    "user": "10001"
+  },
+  "complaintops-lab-web-1": {
+    "cap_drop": [
+      "ALL"
+    ],
+    "health": "healthy",
+    "image": "complaintops-lab-web:local",
+    "mem_limit": 0,
+    "mounts": [],
+    "ports": {
+      "8080/tcp": [
+        {
+          "HostIp": "0.0.0.0",
+          "HostPort": "8080"
+        },
+        {
+          "HostIp": "::",
+          "HostPort": "8080"
+        }
+      ]
+    },
+    "readonly_rootfs": true,
+    "security_opt": [
+      "no-new-privileges:true"
+    ],
+    "tmpfs": {
+      "/tmp": "size=32m,mode=1777"
+    },
+    "user": "101"
+  },
+  "compose_ps": "complaintops-lab-api-1 Up 12 minutes (healthy) 0.0.0.0:8000->8000/tcp, [::]:8000->8000/tcp\ncomplaintops-lab-web-1 Up 7 minutes (healthy) 0.0.0.0:8080->8080/tcp, [::]:8080->8080/tcp",
+  "images": [
+    "complaintops-lab-web:local 64.4MB",
+    "complaintops-lab-api:local 1.83GB"
+  ],
+  "web_exec_id": "uid=101(nginx) gid=101(nginx) groups=101(nginx),101(nginx)"
+}

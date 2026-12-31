@@ -1,0 +1,12 @@
+product,rows,share,narrative_rows,narrative_coverage,relief_rate_binary
+Credit reporting or other personal consumer reports,903508,0.895332,96308,0.106593,0.384986
+Debt collection,54989,0.054491,13499,0.245485,0.204523
+Credit card,14720,0.014587,6836,0.464402,0.280596
+Checking or savings account,13769,0.013644,6829,0.495969,0.17576
+"Money transfer, virtual currency, or money service",5752,0.0057,3171,0.551287,0.124258
+Mortgage,4866,0.004822,2379,0.488903,0.048033
+Vehicle loan or lease,4190,0.004152,2053,0.489976,0.086352
+Student loan,2851,0.002825,1141,0.40021,0.028832
+"Payday loan, title loan, personal loan, or advance loan",2681,0.002657,1410,0.525923,0.055259
+Prepaid card,1125,0.001115,630,0.56,0.182709
+Debt or credit management,681,0.000675,385,0.565345,0.152308

@@ -1,0 +1,217 @@
+{
+  "ai": {
+    "g4a_minilm_head_vs_tfidf": {
+      "a": {
+        "ci_high": 0.4630698138635412,
+        "ci_low": 0.4425488000543858,
+        "pr_auc": 0.45227635127010796
+      },
+      "b": {
+        "ci_high": 0.49898733028588055,
+        "ci_low": 0.4783963604343616,
+        "pr_auc": 0.4883914702144746
+      },
+      "cohort": "narrative",
+      "delta": {
+        "ci_excludes_zero": true,
+        "ci_high": -0.028871037214872525,
+        "ci_low": -0.04330292487561566,
+        "mean": -0.03611511894436667,
+        "p_value_two_sided": 0.001998001998001998,
+        "share_gt_zero": 0.0
+      },
+      "model_a": "minilm_embeddings_plus_head",
+      "model_b": "B4_tfidf_logistic",
+      "n_groups": 31063,
+      "n_resamples": 1000,
+      "seed": 20251231
+    }
+  },
+  "duplicates": {
+    "g5_hybrid_vs_exact": {
+      "ci_excludes_zero": true,
+      "ci_high": 0.4035159549676951,
+      "ci_low": 0.26901837503999104,
+      "delta_mean": 0.3321768745070275,
+      "hybrid_f1_mean": 0.9970302585900852,
+      "n_resamples": 1000,
+      "p_value_two_sided": 0.001998001998001998,
+      "seed": 20251231
+    }
+  },
+  "holm_family_m4": {
+    "adjusted": {
+      "G3a": {
+        "alpha": 0.05,
+        "family_size": 4,
+        "p_holm": 0.007992007992007992,
+        "p_value": 0.001998001998001998,
+        "rank": 0,
+        "significant": true
+      },
+      "G3b": {
+        "alpha": 0.05,
+        "family_size": 4,
+        "p_holm": 0.007992007992007992,
+        "p_value": 0.001998001998001998,
+        "rank": 1,
+        "significant": true
+      },
+      "G4a": {
+        "alpha": 0.05,
+        "family_size": 4,
+        "p_holm": 0.007992007992007992,
+        "p_value": 0.001998001998001998,
+        "rank": 2,
+        "significant": true
+      },
+      "G4b": {
+        "alpha": 0.05,
+        "family_size": 4,
+        "p_holm": 1.0,
+        "p_value": 1.0,
+        "rank": 3,
+        "significant": false
+      }
+    },
+    "family": {
+      "G3a": 0.001998001998001998,
+      "G3b": 0.001998001998001998,
+      "G4a": 0.001998001998001998,
+      "G4b": 1.0
+    },
+    "note": "G4b p=1.0 placeholder: LLM-field ablation not evaluated (underpowered); m fixed at 4 per pre-registration."
+  },
+  "ml": {
+    "exploratory_best_gbdt_vs_best_logistic": {
+      "a": {
+        "ci_high": 0.6019583136975047,
+        "ci_low": 0.5969729395379288,
+        "pr_auc": 0.5995715689036396
+      },
+      "b": {
+        "ci_high": 0.5810305682039871,
+        "ci_low": 0.5759730615941386,
+        "pr_auc": 0.5785794223048744
+      },
+      "cohort": "structured",
+      "delta": {
+        "ci_excludes_zero": true,
+        "ci_high": 0.023139881976985282,
+        "ci_low": 0.018885106923696042,
+        "mean": 0.02099214659876514,
+        "p_value_two_sided": 0.001998001998001998,
+        "share_gt_zero": 1.0
+      },
+      "model_a": "M1_gbdt_company_aware",
+      "model_b": "B3_logistic_company_aware",
+      "n_groups": 485944,
+      "n_resamples": 1000,
+      "seed": 20251231
+    },
+    "exploratory_fusion_vs_tfidf": {
+      "a": {
+        "ci_high": 0.6503844295819131,
+        "ci_low": 0.6268949183733986,
+        "pr_auc": 0.6388791894696022
+      },
+      "b": {
+        "ci_high": 0.49898733028588055,
+        "ci_low": 0.4783963604343616,
+        "pr_auc": 0.4883914702144746
+      },
+      "cohort": "narrative",
+      "delta": {
+        "ci_excludes_zero": true,
+        "ci_high": 0.15856430954446749,
+        "ci_low": 0.1427607888378258,
+        "mean": 0.15048771925512772,
+        "p_value_two_sided": 0.001998001998001998,
+        "share_gt_zero": 1.0
+      },
+      "model_a": "M2_fusion_tfidf_structured_logistic",
+      "model_b": "B4_tfidf_logistic",
+      "n_groups": 31063,
+      "n_resamples": 1000,
+      "seed": 20251231
+    },
+    "exploratory_tfidf_vs_prev": {
+      "a": {
+        "ci_high": 0.49898733028588055,
+        "ci_low": 0.4783963604343616,
+        "pr_auc": 0.4883914702144746
+      },
+      "b": {
+        "ci_high": 0.2952121890110418,
+        "ci_low": 0.2848566943330245,
+        "pr_auc": 0.29004397278416383
+      },
+      "cohort": "narrative",
+      "delta": {
+        "ci_excludes_zero": true,
+        "ci_high": 0.20720877009226848,
+        "ci_low": 0.18988717058107668,
+        "mean": 0.1983474974303108,
+        "p_value_two_sided": 0.001998001998001998,
+        "share_gt_zero": 1.0
+      },
+      "model_a": "B4_tfidf_logistic",
+      "model_b": "B0_prevalence_narrative",
+      "n_groups": 31063,
+      "n_resamples": 1000,
+      "seed": 20251231
+    },
+    "g3a_best_ml_vs_prevalence": {
+      "a": {
+        "ci_high": 0.6019583136975047,
+        "ci_low": 0.5969729395379288,
+        "pr_auc": 0.5995715689036396
+      },
+      "b": {
+        "ci_high": 0.3535026514086863,
+        "ci_low": 0.3509420547847279,
+        "pr_auc": 0.3521816612789597
+      },
+      "cohort": "structured",
+      "delta": {
+        "ci_excludes_zero": true,
+        "ci_high": 0.24939344909666403,
+        "ci_low": 0.24530277212586463,
+        "mean": 0.24738990762467988,
+        "p_value_two_sided": 0.001998001998001998,
+        "share_gt_zero": 1.0
+      },
+      "model_a": "M1_gbdt_company_aware",
+      "model_b": "B0_prevalence",
+      "n_groups": 485944,
+      "n_resamples": 1000,
+      "seed": 20251231
+    },
+    "g3b_best_ml_vs_rule": {
+      "a": {
+        "ci_high": 0.6019583136975047,
+        "ci_low": 0.5969729395379288,
+        "pr_auc": 0.5995715689036396
+      },
+      "b": {
+        "ci_high": 0.3760327434020112,
+        "ci_low": 0.3729761310563898,
+        "pr_auc": 0.374552561938131
+      },
+      "cohort": "structured",
+      "delta": {
+        "ci_excludes_zero": true,
+        "ci_high": 0.22707892537562496,
+        "ci_low": 0.22296372758998034,
+        "mean": 0.22501900696550853,
+        "p_value_two_sided": 0.001998001998001998,
+        "share_gt_zero": 1.0
+      },
+      "model_a": "M1_gbdt_company_aware",
+      "model_b": "B1_empirical_rule",
+      "n_groups": 485944,
+      "n_resamples": 1000,
+      "seed": 20251231
+    }
+  }
+}

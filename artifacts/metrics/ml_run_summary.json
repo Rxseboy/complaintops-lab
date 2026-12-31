@@ -1,0 +1,25 @@
+{
+  "best_structured_model": "M1_gbdt_company_aware",
+  "best_structured_test_pr_auc": 0.5995215301332303,
+  "best_structured_val_pr_auc": 0.6495828770892256,
+  "calibrator": "isotonic",
+  "scores_cached": [
+    "B0_prevalence",
+    "B1_empirical_rule",
+    "B3_logistic_company_aware",
+    "B3_logistic_company_agnostic",
+    "B2_exact_hash_lookup",
+    "B0_prevalence_narrative",
+    "B1_empirical_rule_narrative",
+    "M1_gbdt_company_aware",
+    "M1_gbdt_company_agnostic",
+    "M1_gbdt_nozip",
+    "M1_gbdt_notags",
+    "narrative_gbdt_company_aware",
+    "narrative_gbdt_company_agnostic",
+    "B4_tfidf_logistic",
+    "M2_fusion_tfidf_structured_logistic"
+  ],
+  "threshold": 0.33999999999999997,
+  "total_seconds": 3179.3
+}

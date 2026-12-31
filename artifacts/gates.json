@@ -1,0 +1,533 @@
+{
+  "gates": {
+    "G1": {
+      "checks": {
+        "audit_all_checks_pass": true,
+        "no_post_outcome_features": true,
+        "raw_data_not_tracked": true,
+        "snapshot_size_sha_verified": true,
+        "zero_group_overlap": true
+      },
+      "evidence": [
+        "data/manifests/novdec2025.json",
+        "data/manifests/split_manifest.json",
+        "artifacts/metrics/audit.json"
+      ],
+      "measured": {
+        "bytes": 63867562,
+        "rows": 1009132,
+        "sha256": "44fd05c01c9e90ae1abd6e0659898ec7362e7a6a53740e6b18a8d0a0ff3749e7",
+        "split_group_overlap": {
+          "train_test": 0,
+          "train_validation": 0,
+          "validation_test": 0
+        },
+        "tracked_raw_or_model_binaries": []
+      },
+      "requirement": "pinned S7 size/SHA; exact audit counts; zero group overlap; no post-outcome features; no raw data committed",
+      "status": "PASS"
+    },
+    "G2": {
+      "checks": {
+        "audit_saved": true,
+        "data_card_limits_documented": true,
+        "excess_58117": true,
+        "excess_share_43_2pct": true,
+        "normalized_excess_59448": true,
+        "pii_scan_saved": true,
+        "product_coverage_range": true,
+        "slice_artifacts_saved": true,
+        "states_61": true,
+        "tags_reconciled_21795": true,
+        "top3_share_86_4pct": true
+      },
+      "evidence": [
+        "artifacts/metrics/audit.json",
+        "artifacts/slices/audit_products.csv",
+        "artifacts/slices/audit_companies_top_volume.csv",
+        "artifacts/slices/audit_states.csv",
+        "artifacts/slices/audit_tags.csv",
+        "artifacts/slices/audit_pii.csv"
+      ],
+      "measured": {
+        "exact_duplicate_excess": 58117,
+        "exact_duplicate_excess_share": 0.431644,
+        "product_narrative_coverage_max": 0.565345,
+        "product_narrative_coverage_min": 0.106593,
+        "slice_csv_count": 14,
+        "states": 61,
+        "tags_rows_with_any_tag": 21795,
+        "top3_share_of_rows": 0.864019
+      },
+      "requirement": "saved selection-bias/duplicate/PII/slice audit artifacts; reproduce verified counts",
+      "status": "PASS"
+    },
+    "G3": {
+      "checks": {
+        "ci_gt_0_vs_prevalence": true,
+        "ci_gt_0_vs_rule": true,
+        "holm_p_lt_0.05_vs_prevalence": true,
+        "holm_p_lt_0.05_vs_rule": true,
+        "pr_auc_delta_vs_prevalence_ge_0.03": true,
+        "pr_auc_delta_vs_rule_ge_0.03": true,
+        "recall_top10_rel_improvement_ge_10pct_vs_prevalence": true,
+        "recall_top10_rel_improvement_ge_10pct_vs_rule": true
+      },
+      "evidence": [
+        "artifacts/metrics/ml.json",
+        "artifacts/metrics/bootstrap.json"
+      ],
+      "measured": {
+        "delta_vs_prevalence": 0.24738990762467988,
+        "delta_vs_prevalence_ci": [
+          0.24530277212586463,
+          0.24939344909666403
+        ],
+        "delta_vs_rule": 0.22501900696550853,
+        "delta_vs_rule_ci": [
+          0.22296372758998034,
+          0.22707892537562496
+        ],
+        "model": "M1_gbdt_company_aware",
+        "p_holm_vs_prevalence": 0.007992007992007992,
+        "p_holm_vs_rule": 0.007992007992007992,
+        "prevalence_pr_auc": 0.3521533080687176,
+        "recall_top10_model": 0.1763316472906177,
+        "recall_top10_prevalence": 0.09916926870297611,
+        "recall_top10_rel_improvement_vs_prevalence": 0.7780876031137448,
+        "recall_top10_rel_improvement_vs_rule": 0.6547548251067742,
+        "recall_top10_rule": 0.10656058807940916,
+        "rule_pr_auc": 0.37451593365106084,
+        "test_pr_auc": 0.5995215301332303
+      },
+      "requirement": "best non-AI ML >= +0.03 PR-AUC vs prevalence and rule baselines; CI > 0; Holm p < 0.05; >= +10% relative recall@top10% where defined",
+      "status": "PASS",
+      "thresholds": {
+        "min_pr_auc_delta": 0.03,
+        "min_recall_top10_rel_improvement": 0.1
+      }
+    },
+    "G4": {
+      "checks": {
+        "g4a_ci_gt_0": false,
+        "g4a_holm_p_lt_0.05": true,
+        "g4a_narrative_pr_auc_delta_ge_0.02": false,
+        "g4b_structured_llm_ablation_evaluated": false
+      },
+      "evidence": [
+        "artifacts/metrics/ai.json",
+        "artifacts/metrics/ablations.json",
+        "artifacts/metrics/bootstrap.json"
+      ],
+      "measured": {
+        "ablations_reported": [
+          "A6_llm_fields",
+          "A7_duplicate_detector",
+          "A8_removal",
+          "ai",
+          "ml"
+        ],
+        "g4a": {
+          "ci": [
+            -0.04330292487561566,
+            -0.028871037214872525
+          ],
+          "delta_pr_auc": -0.03611511894436667,
+          "minilm_test_pr_auc": 0.44425589891538436,
+          "model_a": "minilm_embeddings_plus_head",
+          "model_b": "B4_tfidf_logistic",
+          "p_holm": 0.007992007992007992,
+          "tfidf_test_pr_auc": 0.4880176362695162
+        },
+        "g4b": {
+          "note": "LLM extraction ran on gold sample only (n=150); structured+LLM GBDT ablation requires >=1000 extracted rows and was not evaluated. Reported PARTIAL/not evaluated; G4 rests on G4a.",
+          "status": "not_evaluated_underpowered"
+        },
+        "transformer_mode": "minilm_embeddings_plus_head_fallback"
+      },
+      "requirement": "narrative PR-AUC >= +0.02 vs TF-IDF+logistic (CI > 0) OR structured PR-AUC >= +0.01 with LLM fields (CI > 0); ablations reported",
+      "status": "FAIL"
+    },
+    "G5": {
+      "checks": {
+        "f1_delta_ge_0.10": true,
+        "hybrid_precision_ge_0.85": true,
+        "test_pairs_ge_300": true,
+        "test_pos_ge_100": true,
+        "threshold_from_validation_only": true,
+        "val_pairs_ge_200": true,
+        "val_pos_ge_80": true
+      },
+      "evidence": [
+        "artifacts/metrics/duplicates.json",
+        "data/gold/reviewed_pairs.json"
+      ],
+      "measured": {
+        "clusters": {
+          "cluster_count": 27314,
+          "clustered_rows": 7944,
+          "clusters_ge2": 1629,
+          "largest_cluster": 61,
+          "note": "Advisory blocked clusters: exact-hash + template-equal + prefix-bucket MiniLM cosine >= validation threshold; no auto-rejection.",
+          "rows_covered": 38035,
+          "singleton_clusters": 25685,
+          "unique_hashes": 31063
+        },
+        "exact_hash_only_test": {
+          "f1": 0.6666666666666666,
+          "n_pairs": 360,
+          "n_positive": 170,
+          "precision": 1.0,
+          "recall": 0.5
+        },
+        "f1_delta": 0.3304007820136853,
+        "hybrid_precision": 0.9941520467836257,
+        "hybrid_test": {
+          "f1": 0.9970674486803519,
+          "n_pairs": 360,
+          "n_positive": 170,
+          "precision": 0.9941520467836257,
+          "recall": 1.0
+        },
+        "label_annotation": "builder rule-assisted adjudication, single annotator",
+        "pair_counts": {
+          "requirement": {
+            "test_min_pos": 100,
+            "test_min_total": 300,
+            "val_min_pos": 80,
+            "val_min_total": 200
+          },
+          "test": 360,
+          "test_positive": 170,
+          "validation": 230,
+          "validation_positive": 110
+        },
+        "tfidf_cosine_baseline_test": {
+          "f1": 1.0,
+          "n_pairs": 360,
+          "n_positive": 170,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "threshold_on_validation": 0.86
+      },
+      "requirement": "hybrid exact+MiniLM pair F1 >= +0.10 vs exact-hash-only with precision >= 0.85; threshold from validation pairs",
+      "status": "PASS"
+    },
+    "G6": {
+      "checks": {
+        "field_micro_f1_ge_0.80": false,
+        "gold_size_150_200": true,
+        "latency_recorded": true,
+        "schema_valid_rate_ge_0.99": false,
+        "span_grounding_ge_0.95": false,
+        "unsupported_le_0.05": false
+      },
+      "evidence": [
+        "artifacts/metrics/gold.json",
+        "data/gold/gold_annotations.jsonl"
+      ],
+      "measured": {
+        "annotation_limitation": "Gold labels generated by deterministic high-recall rule reference annotator over the same token-truncated narrative input; builder spot-check only. No second independent annotator. Date/amount/company/relief values normalized; spans verified exact.",
+        "annotation_method": "builder_rule_assisted_single_annotator",
+        "failure_counts": {
+          "extra_or_misread_value": 61,
+          "invalid_json_or_schema": 43,
+          "missing_field": 107,
+          "timeout_or_refusal": 0,
+          "ungrounded_span": 94,
+          "value_contradicts_span": 140,
+          "wrong_enum": 0
+        },
+        "field_micro_f1": 0.32073310423825885,
+        "gold_set_size": 150,
+        "latency_ms": {
+          "max": 333301.79595947266,
+          "mean": 93695.97896258037,
+          "p50": 68926.41544342041,
+          "p95": 223206.56404495236
+        },
+        "model": "Qwen/Qwen2.5-1.5B-Instruct",
+        "per_field": {
+          "alleged_issue_category": {
+            "f1": 0.43333333333333335,
+            "fn": 85.0,
+            "fp": 85.0,
+            "precision": 0.43333333333333335,
+            "recall": 0.43333333333333335,
+            "support": 150.0,
+            "tp": 65.0
+          },
+          "amounts": {
+            "f1": 0.37142857142857144,
+            "fn": 87.0,
+            "fp": 1.0,
+            "precision": 0.9629629629629629,
+            "recall": 0.23008849557522124,
+            "support": 113.0,
+            "tp": 26.0
+          },
+          "companies_mentioned": {
+            "f1": 0.2352941176470588,
+            "fn": 59.0,
+            "fp": 58.0,
+            "precision": 0.23684210526315788,
+            "recall": 0.23376623376623376,
+            "support": 77.0,
+            "tp": 18.0
+          },
+          "dates": {
+            "f1": 0.0,
+            "fn": 0.0,
+            "fp": 31.0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "support": 0.0,
+            "tp": 0.0
+          },
+          "relief_requested": {
+            "f1": 0.24899598393574296,
+            "fn": 186.0,
+            "fp": 1.0,
+            "precision": 0.96875,
+            "recall": 0.14285714285714285,
+            "support": 217.0,
+            "tp": 31.0
+          }
+        },
+        "quantization": "Q4_K_M",
+        "regex_baseline": 0.7608695652173914,
+        "schema_valid_rate": 0.7133333333333334,
+        "span_grounding_rate": 0.5084033613445378,
+        "unsupported_rate": 0.49159663865546216
+      },
+      "requirement": "gold set 150-200; JSON schema validity >= 99%; field micro-F1 >= 0.80; span grounding >= 95%; unsupported <= 5%; latency recorded",
+      "status": "FAIL"
+    },
+    "G7": {
+      "checks": {
+        "brier_skill_gt_0": true,
+        "ece_le_0.05_or_relative_reduction_ge_0.30": true,
+        "selective_error_improvement_ge_0.15": true
+      },
+      "evidence": [
+        "artifacts/metrics/calibration.json",
+        "artifacts/curves/ml_curves.json"
+      ],
+      "measured": {
+        "brier_skill": 0.279681018753522,
+        "calibrator_selected": "isotonic",
+        "ece_equal_width_calibrated_test": 0.021669176240459262,
+        "ece_equal_width_uncalibrated_test": 0.05157337081911833,
+        "ece_relative_reduction": 0.5798378912160137,
+        "primary_model": "M1_gbdt_company_aware",
+        "relative_selective_error_improvement_80": 0.16743372493369266,
+        "threshold_on_validation": 0.33999999999999997
+      },
+      "requirement": "ECE <= 0.05 or >= 30% relative ECE reduction; Brier skill > 0; >= 15% relative selective-error improvement at 80% coverage",
+      "status": "PASS"
+    },
+    "G8": {
+      "checks": {
+        "compose_healthy": true,
+        "endpoints_pass": true,
+        "extract_p95_le_30s": false,
+        "no_secrets": true,
+        "non_root": true,
+        "offline_verified": true,
+        "score_p95_le_2s": true,
+        "static_bundle_gzip_under_20mb": true,
+        "static_playwright_pass": true
+      },
+      "evidence": [
+        "artifacts/metrics/verification.json",
+        "docs/build-report.md"
+      ],
+      "measured": {
+        "compose_healthy": true,
+        "demo_redaction_scan_pass": true,
+        "details": {
+          "docker": {
+            "api_assets_mount_rw": false,
+            "api_exec_id": "uid=10001(lab) gid=10001(lab) groups=10001(lab)",
+            "api_user": "10001",
+            "cap_drop": [
+              "ALL"
+            ],
+            "compose_ps": "complaintops-lab-api-1 Up 12 minutes (healthy) 0.0.0.0:8000->8000/tcp, [::]:8000->8000/tcp\ncomplaintops-lab-web-1 Up 7 minutes (healthy) 0.0.0.0:8080->8080/tcp, [::]:8080->8080/tcp",
+            "images": {
+              "api": "complaintops-lab-api:local 1.83GB",
+              "web": "complaintops-lab-web:local 64.4MB"
+            },
+            "readonly_rootfs": {
+              "api": true,
+              "web": true
+            },
+            "security_opt": [
+              "no-new-privileges:true"
+            ],
+            "source": "artifacts/metrics/docker_meta.json",
+            "tmpfs": {
+              "api": {
+                "/tmp": "size=256m,mode=1777"
+              },
+              "web": {
+                "/tmp": "size=32m,mode=1777"
+              }
+            },
+            "web_exec_id": "uid=101(nginx) gid=101(nginx) groups=101(nginx),101(nginx)",
+            "web_user": "101"
+          },
+          "docker_smoke": {
+            "checks_passed": 25,
+            "checks_total": 26,
+            "endpoint_contract_checks_passed": 25,
+            "endpoint_contract_checks_total": 25,
+            "endpoint_contract_excludes": "extract_schema_flag_present (false: Docker /extract returned 503 extract_timeout, no 200 schema response; see extract_latency)",
+            "extract_case_id": "demo-002",
+            "extract_chars": 699,
+            "extract_error": "503 extract_timeout on all 3 calls (45 s internal timeout checked after generation; observed 51.6-67.2 s)",
+            "extract_latency_seconds": {
+              "max": 67.2216,
+              "n": 3,
+              "p50": 61.6823,
+              "p95": 66.6676
+            },
+            "extract_statuses": [
+              503,
+              503,
+              503
+            ],
+            "failed_checks": [
+              "extract_schema_flag_present"
+            ],
+            "score_latency_seconds": {
+              "max": 0.0335,
+              "n": 30,
+              "p50": 0.0203,
+              "p95": 0.0289
+            },
+            "score_sample": {
+              "calibration_bin": {
+                "empirical_rate": 0.006828,
+                "index": 0,
+                "label": "[0.0, 0.1)",
+                "lower": 0.0,
+                "upper": 0.1
+              },
+              "relief_probability": 0.011386,
+              "risk_band": "low"
+            },
+            "source": "artifacts/metrics/docker_smoke.json",
+            "web_proxy_model_info_200": true,
+            "web_proxy_score_200": true,
+            "web_route": "http://[::1]:8080 (host 127.0.0.1:8080 is held by an unrelated wslrelay listener; IPv6 port mapping reaches the compose web container)"
+          },
+          "notes": [
+            "G8 extract p95 exceeds 30 s target and /extract schema-flag happy path was not observed in Docker; all three valid /extract calls returned 503 extract_timeout after 51.6-67.2 s; G8 is PARTIAL with 8/9 checks true.",
+            "Windows host latency (score p95 28.9 ms) is not a 4-core CI measurement; stated transparently."
+          ],
+          "offline": {
+            "command": "docker run --rm --network none --read-only --tmpfs /tmp:size=256m,mode=1777 --cap-drop ALL --security-opt no-new-privileges:true --memory 6g -v <repo>/artifacts/docker_assets:/app/artifacts:ro -v <repo>/artifacts/tmp/offline_proof.py:/proof.py:ro --entrypoint python complaintops-lab-api:local /proof.py",
+            "health_ok": true,
+            "model_info_200": true,
+            "network_blocked": true,
+            "network_detail": "OSError: [Errno 101] Network is unreachable",
+            "pass": true,
+            "score_200": true,
+            "score_no_echo": true,
+            "source": "artifacts/metrics/offline_proof.json"
+          },
+          "scans": {
+            "demo_redaction": "artifacts/metrics/demo_redaction_scan.json",
+            "gold_annotations_summary": "committed data/gold/gold_annotations.jsonl has unscored alleged_issue_summary scrubbed; PII text scan 0 hits",
+            "raw_tracked": "0 raw/model binary paths tracked (git ls-files scan)",
+            "secret": "artifacts/metrics/secret_scan.json"
+          },
+          "web_checks": {
+            "aggregate_note": "artifacts/demo/aggregate.json and web/public/data/aggregate.json embed gates as exported before the final evaluate.py run; statuses are final (G8 PARTIAL, G9 PASS); the embedded measured static_bundle_gzip_bytes is 188963 vs final measured 190240 (same build, pre-final-evaluate export).",
+            "bundle_budget_percent": 0.91,
+            "bundle_command": "cd web && npm run test:bundle-size",
+            "bundle_composition": {
+              "assets/index-Cokgtjts.css_gzip": 6842,
+              "assets/index-ru5g0U5I.js_gzip": 91268,
+              "attribution.txt_gzip": 434,
+              "data/aggregate.json_gzip": 70348,
+              "data/cases.json_gzip": 20879,
+              "index.html_gzip": 469
+            },
+            "bundle_total_gzip_bytes": 190240,
+            "lint_typecheck_build": "passed (artifacts/tmp/web_check_final.log; npm run lint && npm run typecheck && npm run build exit 0)",
+            "playwright_static": "10/10 passed in 45.7 s (artifacts/tmp/playwright_final.log); all six views, filters, evidence card, duplicate inspector, calibration charts, error gallery, keyboard, mobile 375px, no console errors, no external requests, route-failure retry",
+            "screenshots": "docs/screenshots/ (7 files regenerated by final static Playwright run)"
+          }
+        },
+        "endpoints_pass": true,
+        "environment": "Windows 11 x64 Docker Desktop 29.9.3/Compose 5.7.0, CPU-only, local IPv6 URL http://[::1]:8080",
+        "extract_p95_seconds": 66.6676,
+        "generated_at": "2026-12-31T03:19:01.085089+00:00",
+        "non_root": true,
+        "offline_verified": true,
+        "schema_version": "1.0",
+        "score_p95_seconds": 0.0289,
+        "secret_scan_pass": true,
+        "static_bundle_gzip_bytes": 190240,
+        "static_playwright": "pass"
+      },
+      "requirement": "static < 20 MB gz, offline, Playwright; compose healthy; endpoints pass; score p95 <= 2 s; extract p95 <= 30 s; no secrets; non-root",
+      "status": "PARTIAL"
+    },
+    "G9": {
+      "checks": {
+        "acceptance_statuses_saved": true,
+        "build_report_saved": true,
+        "demo_json_saved": true,
+        "demo_redaction_scan": true,
+        "license_ledger_saved": true,
+        "model_card_filled": true,
+        "no_raw_data_tracked": true,
+        "secret_scan_pass": true,
+        "vintage_and_negative_results_documented": true
+      },
+      "evidence": [
+        "docs/model-card.md",
+        "docs/data-card.md",
+        "docs/acceptance.md",
+        "docs/build-report.md",
+        "NOTICE.md",
+        "licenses/ledger.json",
+        "artifacts/demo/cases.json"
+      ],
+      "measured": {
+        "acceptance_statuses_saved": true,
+        "build_report_saved": true,
+        "demo_json_saved": true,
+        "demo_redaction_scan": true,
+        "license_ledger_saved": true,
+        "model_card_filled": true,
+        "no_raw_data_tracked": true,
+        "secret_scan_pass": true,
+        "vintage_and_negative_results_documented": true
+      },
+      "requirement": "cards, license audit, PII redaction, no secrets/raw data, no company wrongdoing/ranking/automated decisions, negative results and vintage documented",
+      "status": "PASS"
+    }
+  },
+  "generated_at": "2026-12-31T03:30:38.011298+00:00",
+  "honesty_note": "All statuses computed from saved artifacts without test-set re-scoring. PARTIAL/FAIL are reported verbatim.",
+  "package_version": "1.0.0",
+  "schema_version": "1.0",
+  "seed": 20251231,
+  "summary": {
+    "G1": "PASS",
+    "G2": "PASS",
+    "G3": "PASS",
+    "G4": "FAIL",
+    "G5": "PASS",
+    "G6": "FAIL",
+    "G7": "PASS",
+    "G8": "PARTIAL",
+    "G9": "PASS"
+  },
+  "thresholds_ref": "config/default.yaml gates + docs/evaluation-plan.md"
+}

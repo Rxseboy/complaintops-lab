@@ -1,0 +1,111 @@
+{
+  "schema_version": "1.0",
+  "verified_date": "2026-12-31",
+  "project": {
+    "name": "ComplaintOps Lab",
+    "code_license": "MIT",
+    "license_file": "LICENSE",
+    "notice_file": "NOTICE.md"
+  },
+  "data": {
+    "source": "U.S. Consumer Financial Protection Bureau, Consumer Complaint Database and FOIA Narrative Archive",
+    "snapshot_file": "CCDB_Export_14_November_2025_through_December_2025.zip",
+    "snapshot_bytes": 63867562,
+    "snapshot_sha256": "44fd05c01c9e90ae1abd6e0659898ec7362e7a6a53740e6b18a8d0a0ff3749e7",
+    "license_identifier": "NO-STANDARD-SPDX",
+    "terms": "Public CFPB complaint data; CFPB data-use page states data is freely available to use, analyze, and build on. No CFPB endorsement implied. Raw full data not redistributed; redacted excerpts and aggregate counts only.",
+    "attribution": "U.S. Consumer Financial Protection Bureau public complaint data, Nov-Dec 2025 FOIA export."
+  },
+  "models": [
+    {
+      "id": "sentence-transformers/all-MiniLM-L6-v2",
+      "license": "Apache-2.0",
+      "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+      "usage": "Frozen narrative embeddings, MiniLM+logistic fallback head, near-duplicate clustering, /similar",
+      "weights_committed": false,
+      "snapshot_safetensors_sha256": "53aa51172d142c89d9012cce15ae4d6cc0ca6895895114379cacb4fab128d9db"
+    },
+    {
+      "id": "Qwen/Qwen2.5-1.5B-Instruct",
+      "license": "Apache-2.0",
+      "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+      "gguf_repo": "Qwen/Qwen2.5-1.5B-Instruct-GGUF",
+      "gguf_revision": "91cad51170dc346986eccefdc2dd33a9da36ead9",
+      "gguf_file": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+      "quantization": "Q4_K_M",
+      "gguf_bytes": 1117320736,
+      "gguf_sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+      "usage": "Bounded local evidence extraction: gold evaluation, demo cases, /extract",
+      "weights_committed": false
+    },
+    {
+      "id": "distilbert/distilbert-base-uncased",
+      "license": "Apache-2.0",
+      "usage": "Planned fine-tune; NOT downloaded and NOT run. Registered fallback MiniLM+logistic head used instead.",
+      "weights_committed": false
+    },
+    {
+      "id": "BAAI/bge-small-en-v1.5",
+      "license": "MIT",
+      "usage": "Optional second-embedding stability check; NOT used",
+      "weights_committed": false
+    },
+    {
+      "id": "google/flan-t5-base",
+      "license": "Apache-2.0",
+      "usage": "Optional extraction fallback; NOT used",
+      "weights_committed": false
+    }
+  ],
+  "python_dependencies": [
+    {"name": "Python", "version": "3.11.15 (host) / 3.11-slim (image)", "license": "PSF-2.0"},
+    {"name": "numpy", "version": "2.4.6", "license": "BSD-3-Clause (composite with 0BSD/MIT/Zlib/CC0-1.0)"},
+    {"name": "pandas", "version": "2.3.3", "license": "BSD-3-Clause"},
+    {"name": "scipy", "version": "1.17.1", "license": "BSD-3-Clause (bundles OpenBLAS/LAPACK/GFortran notices)"},
+    {"name": "scikit-learn", "version": "1.9.1", "license": "BSD-3-Clause"},
+    {"name": "lightgbm", "version": "4.7.0", "license": "MIT"},
+    {"name": "pyyaml", "version": "6.0.5", "license": "MIT"},
+    {"name": "pydantic", "version": "2.14.4", "license": "MIT"},
+    {"name": "fastapi", "version": "0.170.6", "license": "MIT"},
+    {"name": "starlette", "version": "1.11.2", "license": "BSD-3-Clause"},
+    {"name": "uvicorn", "version": "0.58.0", "license": "BSD-3-Clause"},
+    {"name": "httpx", "version": "0.29.0", "license": "BSD-3-Clause"},
+    {"name": "torch", "version": "2.16.0 (CPU wheel in image)", "license": "Apache-2.0 (composite with BSD/MIT/ISC/Zlib/LLVM-exception)"},
+    {"name": "transformers", "version": "4.57.6", "license": "Apache-2.0"},
+    {"name": "sentence-transformers", "version": "4.1.0", "license": "Apache-2.0"},
+    {"name": "huggingface-hub", "version": "0.36.2", "license": "Apache-2.0"},
+    {"name": "safetensors", "version": "0.8.0", "license": "Apache-2.0"},
+    {"name": "tokenizers", "version": "0.22.2", "license": "Apache-2.0"},
+    {"name": "pyarrow", "version": "21.0.0", "license": "Apache-2.0"},
+    {"name": "llama-cpp-python", "version": "0.3.2", "license": "MIT"},
+    {"name": "pytest", "version": "8.4.2", "license": "MIT", "scope": "dev"},
+    {"name": "ruff", "version": "0.17.8", "license": "MIT", "scope": "dev"},
+    {"name": "mypy", "version": "1.20.2", "license": "MIT", "scope": "dev"},
+    {"name": "pandas-stubs", "version": "2.2.x", "license": "BSD-3-Clause", "scope": "dev"},
+    {"name": "types-PyYAML", "version": "6.x", "license": "Apache-2.0", "scope": "dev"}
+  ],
+  "frontend_dependencies": [
+    {"name": "react", "version": "19.3.1", "license": "MIT"},
+    {"name": "react-dom", "version": "19.3.1", "license": "MIT"},
+    {"name": "vite", "version": "8.4.6", "license": "MIT"},
+    {"name": "typescript", "version": "5.9.3", "license": "Apache-2.0"},
+    {"name": "eslint", "version": "10.17.0", "license": "MIT"},
+    {"name": "typescript-eslint", "version": "8.79.0", "license": "MIT"},
+    {"name": "@vitejs/plugin-react", "version": "6.4.0", "license": "MIT"},
+    {"name": "eslint-plugin-react-hooks", "version": "7.1.1", "license": "MIT"},
+    {"name": "eslint-plugin-react-refresh", "version": "0.5.8", "license": "MIT"},
+    {"name": "@playwright/test", "version": "1.66.1", "license": "Apache-2.0", "scope": "dev"},
+    {"name": "globals", "version": "17.15.1", "license": "MIT", "scope": "dev"}
+  ],
+  "container_bases": [
+    {"image": "python:3.11-slim", "license": "PSF-2.0 and Debian package licenses"},
+    {"image": "node:26-bookworm-slim", "license": "MIT-style Node.js license and Debian package licenses", "scope": "build stage"},
+    {"image": "nginx:1.29-alpine", "license": "BSD-2-Clause and Alpine package licenses"}
+  ],
+  "notes": [
+    "Versions verified from installed host packages and lockfiles on 2026-12-31.",
+    "llama-cpp-python CPU wheel installed from the project's official wheel index; MIT license.",
+    "No dependency with an unverified or non-permissive license was added for core functionality.",
+    "The full license texts for Apache-2.0, MIT, BSD-3-Clause, and BSD-2-Clause are included in this directory; upstream wheel metadata retains remaining third-party notices."
+  ]
+}
