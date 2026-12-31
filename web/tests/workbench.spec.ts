@@ -256,6 +256,7 @@ test('cards: data card, model card, split audit, limitations, licenses, reproduc
   await expect(page.getByTestId('split-table')).toContainText('Test');
   await expect(page.getByText('no CFPB endorsement implied', { exact: false }).first()).toBeVisible();
   await expect(page.getByText('Reproduce & verify (offline CPU)')).toBeVisible();
+  await expect(page.locator('.command-block')).toContainText('Node 26');
   await expect(page.locator('.command-block')).toContainText('scripts/run_llm_extraction.py');
   await expect(page.getByText('DistilBERT fine-tune — not downloaded/not run')).toBeVisible();
   await expect(page.getByText('Qwen2.5-1.5B-Instruct GGUF Q4_K_M', { exact: false }).first()).toBeVisible();

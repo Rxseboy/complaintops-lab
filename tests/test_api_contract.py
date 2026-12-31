@@ -179,6 +179,11 @@ def test_real_health_model_info_complaints_score_similar_metrics_audit(real_app:
         mi = client.get("/model-info")
         assert mi.status_code == 200
         mb = mi.json()
+        verif = json.loads((state.metrics / "verification.json").read_text(encoding="utf-8"))
+        extractor = mb["model_card"]["extractor"]
+        assert extractor["availability"] == "experimental_unavailable_current_cpu_docker"
+        assert f"measured p95 {verif['extract_p95_seconds']:.2f} s" in extractor["availability_note"]
+        assert "G8 remains PARTIAL" in extractor["availability_note"]
         for k in (
             "model_card",
             "data_card_summary",

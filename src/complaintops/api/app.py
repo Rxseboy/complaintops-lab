@@ -749,6 +749,15 @@ def create_app() -> FastAPI:
         gold = json.loads(gold_path.read_text(encoding="utf-8")) if gold_path.exists() else {}
         dup_path = state.metrics / "duplicates.json"
         dup = json.loads(dup_path.read_text(encoding="utf-8")) if dup_path.exists() else {}
+        verif_path = state.metrics / "verification.json"
+        extract_p95: Any = None
+        if verif_path.exists():
+            with suppress(OSError, json.JSONDecodeError, AttributeError):
+                extract_p95 = json.loads(verif_path.read_text(encoding="utf-8")).get("extract_p95_seconds")
+        if isinstance(extract_p95, (int, float)):
+            extract_latency_note = f"measured p95 {extract_p95:.2f} s"
+        else:
+            extract_latency_note = "measured p95 recorded in artifacts/metrics/verification.json"
         split_path = state.manifests / "split_manifest.json"
         split = json.loads(split_path.read_text(encoding="utf-8")) if split_path.exists() else {}
         ledger_path = Path("licenses/ledger.json")
@@ -790,7 +799,7 @@ def create_app() -> FastAPI:
                     "experimental": True,
                     "used_as_feature": False,
                     "availability": "experimental_unavailable_current_cpu_docker",
-                    "availability_note": "Valid /extract requests can exceed the frozen 30 s CPU Docker p95 target, returning structured 503 extract_timeout after the 45 s internal cap or a late 200; measured p95 214.42 s; G8 remains PARTIAL (D-006).",
+                    "availability_note": f"Valid /extract requests can exceed the frozen 30 s CPU Docker p95 target, returning structured 503 extract_timeout after the 45 s internal cap or a late 200; {extract_latency_note}; G8 remains PARTIAL (D-006).",
                 },
             },
             "data_card_summary": {

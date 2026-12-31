@@ -300,7 +300,7 @@ export function CardsView({ aggregate }: { aggregate: AggregateData }) {
       </div>
 
       <Panel title="Reproduce & verify (offline CPU)" subtitle="Repository commands; raw snapshot and large model binaries stay in ignored caches, never committed.">
-        <pre className="command-block">{`# Setup (Python 3.11 + Node 22+), raw snapshot held outside git
+        <pre className="command-block">{`# Setup (Python 3.11 + Node 26), raw snapshot held outside git
 uv sync
 COMPLAINTOPS_DATA_DIR=<cache-dir> uv run python scripts/audit_dataset.py
 COMPLAINTOPS_DATA_DIR=<cache-dir> uv run python scripts/split_dataset.py

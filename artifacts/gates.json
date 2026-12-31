@@ -363,7 +363,7 @@
             "cap_drop": [
               "ALL"
             ],
-            "compose_ps": "complaintops-lab-api-1 Up 12 minutes (healthy) 0.0.0.0:8000->8000/tcp, [::]:8000->8000/tcp\ncomplaintops-lab-web-1 Up 7 minutes (healthy) 0.0.0.0:8080->8080/tcp, [::]:8080->8080/tcp",
+            "compose_ps": "complaintops-lab-api-1 Up 6 minutes (healthy) 0.0.0.0:8000->8000/tcp, [::]:8000->8000/tcp\ncomplaintops-lab-web-1 Up 3 minutes (healthy) 0.0.0.0:8080->8080/tcp, [::]:8080->8080/tcp",
             "images": {
               "api": "complaintops-lab-api:local 1.83GB",
               "web": "complaintops-lab-web:local 64.4MB"
@@ -392,15 +392,15 @@
             "checks_total": 26,
             "endpoint_contract_checks_passed": 25,
             "endpoint_contract_checks_total": 25,
-            "endpoint_contract_excludes": "extract_schema_flag_present (false on first Docker /extract call: 503 extract_timeout; later calls returned 200 schema-valid metadata at 38.60 s and 32.47 s, still above 30 s target)",
+            "endpoint_contract_excludes": "extract_schema_flag_present (false on first Docker /extract call: 503 extract_timeout; later calls returned 200 schema-valid metadata at 55.01 s and 32.50 s, still above 30 s target)",
             "extract_case_id": "demo-002",
             "extract_chars": 699,
-            "extract_error": "1x 503 extract_timeout (192.10 s) and 2x 200 schema-valid metadata (38.60 s, 32.47 s, grounding 0.6); all 3 calls exceed the frozen 30 s target (45 s internal cap checked after generation)",
+            "extract_error": "1x 503 extract_timeout (192.10 s) and 2x 200 schema-valid metadata (55.01 s, 32.50 s, grounding 0.6); all 3 calls exceed the frozen 30 s target (45 s internal cap checked after generation)",
             "extract_latency_seconds": {
-              "max": 192.1028,
               "n": 3,
               "p50": 55.0143,
-              "p95": 178.3939
+              "p95": 178.3939,
+              "max": 192.1028
             },
             "extract_statuses": [
               503,
@@ -411,21 +411,21 @@
               "extract_schema_flag_present"
             ],
             "score_latency_seconds": {
-              "max": 0.0429,
               "n": 30,
-              "p50": 0.0158,
-              "p95": 0.0293
+              "p50": 0.0076,
+              "p95": 0.0102,
+              "max": 0.0109
             },
             "score_sample": {
-              "calibration_bin": {
-                "empirical_rate": 0.006828,
-                "index": 0,
-                "label": "[0.0, 0.1)",
-                "lower": 0.0,
-                "upper": 0.1
-              },
               "relief_probability": 0.011386,
-              "risk_band": "low"
+              "risk_band": "low",
+              "calibration_bin": {
+                "index": 0,
+                "lower": 0.0,
+                "upper": 0.1,
+                "label": "[0.0, 0.1)",
+                "empirical_rate": 0.006828
+              }
             },
             "source": "artifacts/metrics/docker_smoke.json",
             "web_proxy_model_info_200": true,
@@ -433,7 +433,7 @@
             "web_route": "http://[::1]:8080 (host 127.0.0.1:8080 is held by an unrelated wslrelay listener; IPv6 port mapping reaches the compose web container)"
           },
           "notes": [
-            "G8 extract p95 178.39 s exceeds 30 s target; latest valid /extract calls: one 503 extract_timeout (192.10 s) and two 200 schema-valid metadata (38.60 s, 32.47 s, grounding 0.6); G8 is PARTIAL with 8/9 checks true.",
+            "G8 extract p95 178.39 s exceeds 30 s target; latest valid /extract calls: one 503 extract_timeout (192.10 s) and two 200 schema-valid metadata (55.01 s, 32.50 s, grounding 0.6); G8 is PARTIAL with 8/9 checks true.",
             "Windows host latency (score p95 10.2 ms) is not a 4-core CI measurement; stated transparently."
           ],
           "offline": {
@@ -454,23 +454,23 @@
             "secret": "artifacts/metrics/secret_scan.json"
           },
           "web_checks": {
-            "bundle_authoritative_final_bytes": 190834,
             "bundle_budget_percent": 0.91,
             "bundle_command": "cd web && npm run test:bundle-size",
             "bundle_composition": {
-              "assets/index-BY5-dL7Y.js": 91308,
+              "assets/index-n-O3tBsF.js": 91306,
               "assets/index-Cokgtjts.css": 6842,
               "attribution.txt": 434,
-              "data/aggregate.json": 70901,
+              "data/aggregate.json": 70874,
               "data/cases.json": 20879,
-              "index.html": 470
+              "index.html": 468
             },
-            "bundle_embedded_prewrite_bytes": 190822,
-            "bundle_measurement_disclosure": "Aggregate/gates embed pre-write bundle totals (190822 bytes; data/aggregate.json 70889) because aggregate.json is itself part of the bundle; rewriting embedded fields shifts gzip size by a few bytes. Authoritative final measurement is 190834 bytes (0.91% of 20 MB), check-bundle-size output in docs/build-report.md and README.md.",
-            "bundle_total_gzip_bytes": 190834,
-            "lint_typecheck_build": "passed (artifacts/tmp/web_check_final.log; npm run lint && npm run typecheck && npm run build exit 0)",
-            "playwright_static": "10/10 passed in 45.7 s (artifacts/tmp/playwright_final.log); all six views, filters, evidence card, duplicate inspector, calibration charts, error gallery, keyboard, mobile 375px, no console errors, no external requests, route-failure retry",
-            "screenshots": "docs/screenshots/ (7 files regenerated by final static Playwright run)"
+            "bundle_total_gzip_bytes": 190803,
+            "lint_typecheck_build": "passed (final run; npm run lint && npm run typecheck && npm run build exit 0)",
+            "playwright_static": "10/10 passed (final static run); all six views, filters, evidence card, duplicate inspector, calibration charts, error gallery, keyboard, mobile 375px, no console errors, no external requests, route-failure retry",
+            "screenshots": "docs/screenshots/ (7 files regenerated by final static Playwright run)",
+            "bundle_measurement_disclosure": "Self-referential bundle measurement: pre-write build (aggregate before final embedded bundle values) measured 190800 bytes; authoritative final build (aggregate carrying these embedded fields) measured 190803 bytes (0.91% of 20 MB) by cd web && npm run test:bundle-size; see docs/build-report.md and README.md.",
+            "bundle_authoritative_final_bytes": 190803,
+            "bundle_embedded_prewrite_bytes": 190800
           }
         },
         "endpoints_pass": true,
@@ -482,7 +482,7 @@
         "schema_version": "1.0",
         "score_p95_seconds": 0.0102,
         "secret_scan_pass": true,
-        "static_bundle_gzip_bytes": 190834,
+        "static_bundle_gzip_bytes": 190803,
         "static_playwright": "pass"
       },
       "requirement": "static < 20 MB gz, offline, Playwright; compose healthy; endpoints pass; score p95 <= 2 s; extract p95 <= 30 s; no secrets; non-root",
@@ -524,7 +524,7 @@
       "status": "PASS"
     }
   },
-  "generated_at": "2026-12-31T05:11:34.080747+00:00",
+  "generated_at": "2026-12-31T06:30:38.410518+00:00",
   "honesty_note": "All statuses computed from saved artifacts without test-set re-scoring. PARTIAL/FAIL are reported verbatim.",
   "package_version": "1.0.0",
   "schema_version": "1.0",

@@ -64,7 +64,7 @@
     },
     "user": "101"
   },
-  "compose_ps": "complaintops-lab-api-1 Up 12 minutes (healthy) 0.0.0.0:8000->8000/tcp, [::]:8000->8000/tcp\ncomplaintops-lab-web-1 Up 7 minutes (healthy) 0.0.0.0:8080->8080/tcp, [::]:8080->8080/tcp",
+  "compose_ps": "complaintops-lab-api-1 Up 6 minutes (healthy) 0.0.0.0:8000->8000/tcp, [::]:8000->8000/tcp\ncomplaintops-lab-web-1 Up 3 minutes (healthy) 0.0.0.0:8080->8080/tcp, [::]:8080->8080/tcp",
   "images": [
     "complaintops-lab-web:local 64.4MB",
     "complaintops-lab-api:local 1.83GB"
