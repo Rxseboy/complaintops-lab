@@ -5,11 +5,13 @@
 | Status | **SHIPPED (2026-12-31): public repo, CI, GitHub Pages demo, and release `v1.0.0` verified** |
 | Repo | <https://github.com/apipidata/complaintops-lab> (public; default branch `main`; description + 9 topics set under owner `apipidata`) |
 | Public demo | <https://apipidata.github.io/complaintops-lab/> (GitHub Pages static workbench; HTTP 200 verified; precomputed offline tier only) |
-| Release | <https://github.com/apipidata/complaintops-lab/releases/tag/v1.0.0> (`v1.0.0`; annotated tag on the SHIP docs commit on `main`) |
+| Release | <https://github.com/apipidata/complaintops-lab/releases/tag/v1.0.0> (`v1.0.0`; annotated tag on SHIP release commit `94c950da52973b43e173e557090480d17abf52c6` on `main`) |
 | QA | **PASS** — independent QA round 3 at QA HEAD `73efe47`; report commit `cbb7d60fe4f18d96184da261188941175a8962cd` ([`qa-report.md`](qa-report.md); byte-identical) |
-| Tag / QA baseline commit | Tag `v1.0.0` on `main` SHIP commit; QA baseline `cbb7d60fe4f18d96184da261188941175a8962cd` |
+| Tag / release commit | Annotated tag `v1.0.0` → `94c950da52973b43e173e557090480d17abf52c6` (SHIP release commit on `main`); QA baseline `cbb7d60fe4f18d96184da261188941175a8962cd` |
 | CI run (QA baseline `cbb7d60`) | <https://github.com/apipidata/complaintops-lab/actions/runs/52928280941> — **success**; jobs: Web build and Playwright (Node 26) success, Python checks (3.11) success, Docker Compose config and build success |
 | Pages workflow run (QA baseline `cbb7d60`) | <https://github.com/apipidata/complaintops-lab/actions/runs/52928280836> — **success** (build + deploy) |
+| CI run (SHIP release commit `94c950d`) | <https://github.com/apipidata/complaintops-lab/actions/runs/52931042319> — **success**; Python checks (3.11), Web build and Playwright (Node 26), Docker Compose config and build all success |
+| Pages workflow run (SHIP release commit `94c950d`) | <https://github.com/apipidata/complaintops-lab/actions/runs/52931042315> — **success** (build + deploy) |
 | Gate summary | G1 PASS · G2 PASS · G3 PASS · G4 **FAIL** (honest negative) · G5 PASS · G6 **FAIL** (honest negative) · G7 PASS · G8 **PARTIAL** (only `/extract` latency check fails; 8/9 checks true) · G9 PASS |
 | Local final checks | pytest 37 passed; ruff check/format passed; mypy src scripts passed; web lint/typecheck/build passed; bundle 190,803 gzip bytes (0.91% of 20 MB) PASS; Playwright static 10/10; Docker compose config exit 0; local Docker smoke 22/22 checks true (`--skip-extract`) |
 | Ship report | This file; QA report unchanged (`git diff --exit-code cbb7d60 -- docs/qa-report.md` exit 0) |
@@ -21,8 +23,8 @@
 - **Public URL checks:** HTTP 200 on Pages root, built JS/CSS assets, `/data/cases.json`, and `/data/aggregate.json` (both fetched JSON deep-equal to tracked `web/public/data/*`; byte sizes differ only due to Pages JSON whitespace/minification; `generated_at` matches). `/health.txt` is 404 on Pages by design: Pages serves the static precomputed workbench only; `/health`, `/score`, `/similar`, `/extract` are local Docker API endpoints and are not claimed on Pages.
 - **Public Playwright smoke:** root HTTP 200; banner and disclaimer visible; all six views rendered with `h1`; `rows=100`; risk filter `high` gives `highRows=38` (matches `artifacts/demo/cases.json`); Node 26 copy true; `/data/cases.json` HTTP 200 (230,015 bytes) and `/data/aggregate.json` HTTP 200 (468,491 bytes); zero external network requests; zero console errors; case detail includes redacted narrative excerpt. The detail label is present in the DOM for narrative-less cases by UI contract.
 - **Badges:** verified HTTP 200 for `https://github.com/apipidata/complaintops-lab/actions/workflows/ci.yml/badge.svg` and `.../pages.yml/badge.svg`; both are linked in README.
-- **Release:** `v1.0.0` annotated tag pushed and GitHub release created with notes from a temporary local file (not committed). `gh release view v1.0.0 --json url,tagName,isDraft` verified `url=https://github.com/apipidata/complaintops-lab/releases/tag/v1.0.0`, `tagName=v1.0.0`, `isDraft=false`. Release notes include data/model provenance, license/no-SPDX/no-endorsement statements, pinned snapshot/model checksums, honest gate statuses, `/extract` and cold-start risks, non-claims, and local CPU Docker quickstart.
-- **Final docs commits:** pushed to `main`; CI and Pages workflow runs created for the SHIP docs commit were verified green after push (see repository Actions history). The run URLs above are the verified QA-baseline runs for `cbb7d60`; the SHIP docs commit CI/Pages runs are separate runs on the same workflows.
+- **Release:** `v1.0.0` annotated tag pushed and GitHub release created with notes from a temporary local file (not committed). `gh release view v1.0.0 --json url,tagName,isDraft,isPrerelease,publishedAt,targetCommitish,name` verified `{"isDraft":false,"isPrerelease":false,"name":"ComplaintOps Lab v1.0.0","publishedAt":"2026-12-31T08:28:03Z","tagName":"v1.0.0","targetCommitish":"main","url":"https://github.com/apipidata/complaintops-lab/releases/tag/v1.0.0"}`; annotated tag `v1.0.0` resolves to commit `94c950da52973b43e173e557090480d17abf52c6`. Release notes include data/model provenance, license/no-SPDX/no-endorsement statements, pinned snapshot/model checksums, honest gate statuses, `/extract` and cold-start risks, non-claims, and local CPU Docker quickstart.
+- **Final docs commits:** pushed to `main`; CI and Pages workflow runs created for the SHIP release commit `94c950d` and subsequent post-release docs commits were verified green after push (see §3 and repository Actions history).
 
 ## 2. QA Round 3, Gates, and Residual Risks
 
@@ -42,6 +44,7 @@
   - Python checks (3.11): <https://github.com/apipidata/complaintops-lab/actions/runs/52928280941/job/163864588533> — success.
   - Docker Compose config and build: <https://github.com/apipidata/complaintops-lab/actions/runs/52928280941/job/163864588704> — success.
 - **Pages (QA baseline `cbb7d60`):** <https://github.com/apipidata/complaintops-lab/actions/runs/52928280836> — `status=completed`, `conclusion=success`; build + deploy jobs success. Public Pages URL returned HTTP 200 after deployment.
+- **SHIP release commit (`94c950da52973b43e173e557090480d17abf52c6`):** CI run <https://github.com/apipidata/complaintops-lab/actions/runs/52931042319> — **success**; jobs: Python checks (3.11) <https://github.com/apipidata/complaintops-lab/actions/runs/52931042319/job/163873666337>, Web build and Playwright (Node 26) <https://github.com/apipidata/complaintops-lab/actions/runs/52931042319/job/163873666695>, Docker Compose config and build <https://github.com/apipidata/complaintops-lab/actions/runs/52931042319/job/163873666987>. Pages workflow run <https://github.com/apipidata/complaintops-lab/actions/runs/52931042315> — **success**; build job <https://github.com/apipidata/complaintops-lab/actions/runs/52931042315/job/163873666553>, deploy job <https://github.com/apipidata/complaintops-lab/actions/runs/52931042315/job/163873840282>. Post-release docs commits on `main` are re-verified green after push.
 - Badge endpoints verified HTTP 200; public Pages smoke verified as above.
 
 ## 4. Final Local Verification (SHIP Phase)
@@ -79,9 +82,9 @@ Host note: on this Windows host `127.0.0.1:8080` is shadowed by an unrelated lis
 
 ## 6. Secret, PII, and Raw-Data Hygiene
 
-- `gitleaks detect --source .` scanned 14 commits and reported 5,885 `generic-api-key` findings; `jq -r '.[].File' <report> | sort -u` returns only `data/gold/reviewed_pairs.json`. Those are SHA-256 narrative hashes under `key_a`/`key_b` in the reviewed-pair gold file, not credentials; no other file produced a finding. This is a false-positive classification, not a suppressed failure.
+- `gitleaks detect --source .` scanned the repository history and reported 5,885 `generic-api-key` findings; `jq -r '.[].File' <report> | sort -u` returns only `data/gold/reviewed_pairs.json`. Those are SHA-256 narrative hashes under `key_a`/`key_b` in the reviewed-pair gold file, not credentials; no other file produced a finding. This is a false-positive classification, not a suppressed failure.
 - Repo's committed secret scan (`artifacts/metrics/secret_scan.json`) remains 143 files / 0 hits; QA demo redaction scan remains 0 violations.
-- `git ls-files` = 157 tracked files; history/tracked raw/model/binary/secret path scan is clean; raw CFPB data and model binaries are not committed. No data, artifact, test, threshold, or gate file was modified by SHIP.
+- `git ls-files` = 158 tracked files; history/tracked raw/model/binary/secret path scan is clean; raw CFPB data and model binaries are not committed. No data, artifact, test, threshold, or gate file was modified by SHIP.
 
 ## 7. Provenance and Release Notes Summary
 
