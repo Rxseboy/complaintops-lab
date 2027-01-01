@@ -101,4 +101,4 @@ Host note: on this Windows host `127.0.0.1:8080` is shadowed by an unrelated lis
 
 ## Ownership migration (2027-01-01)
 
-Repository ownership was transferred from `apipidata/complaintops-lab` to `Rxseboy/complaintops-lab` on 2027-01-01; old repository and Pages URLs now redirect to `https://github.com/Rxseboy/complaintops-lab` and `https://rxseboy.github.io/complaintops-lab/`. Tag/release `v1.0.0` was preserved at `94c950da52973b43e173e557090480d17abf52c6` with its original publication timestamp; `docs/qa-report.md`, site outputs, metrics, raw-data policy, and frozen thresholds were not changed by the migration.
+Repository ownership was transferred from `apipidata/complaintops-lab` to `Rxseboy/complaintops-lab` on 2027-01-01; the old repository URL redirects to `https://github.com/Rxseboy/complaintops-lab`, the legacy Pages URL is retired, and the new Pages URL is `https://rxseboy.github.io/complaintops-lab/`. Tag/release `v1.0.0` was preserved at `94c950da52973b43e173e557090480d17abf52c6` with its original publication timestamp; `docs/qa-report.md`, site outputs, metrics, raw-data policy, and frozen thresholds were not changed by the migration.
